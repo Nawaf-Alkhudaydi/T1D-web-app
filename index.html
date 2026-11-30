@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="T1D">
+<title>T1D</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png?v=3">
+<link rel="shortcut icon" href="icon.png?v=3">
+<link rel="apple-touch-icon" href="apple-icon.png?v=3">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* DIN Next LT Arabic: used if installed, or if you upload the font files to /fonts next to this page */
+@font-face{font-family:"DIN Next LT Arabic";font-weight:400;font-display:swap;src:local("DIN Next LT Arabic"),local("DINNextLTArabic-Regular"),url("fonts/DINNextLTArabic-Regular.woff2") format("woff2")}
+@font-face{font-family:"DIN Next LT Arabic";font-weight:500;font-display:swap;src:local("DIN Next LT Arabic Medium"),local("DINNextLTArabic-Medium"),url("fonts/DINNextLTArabic-Medium.woff2") format("woff2")}
+@font-face{font-family:"DIN Next LT Arabic";font-weight:700;font-display:swap;src:local("DIN Next LT Arabic Bold"),local("DINNextLTArabic-Bold"),url("fonts/DINNextLTArabic-Bold.woff2") format("woff2")}
+
+:root{
+  --bg:#f5f6fa;--card:#fff;--text:#161a23;--muted:#7a8191;--line:#eceef3;--soft:#f0f2f7;
+  --accent:#4f46e5;--accent-soft:#eef0ff;--ok:#10b981;--ok-soft:#e7f8f1;--low:#ef4444;--low-soft:#fdecec;--high:#f59e0b;--high-soft:#fff5e1;
+  --radius:20px;--shadow:0 1px 2px #0000000a,0 4px 16px #0000000a;
+  --font:"DIN Next LT Arabic","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101318;--card:#191d24;--text:#eef0f4;--muted:#8d95a5;--line:#262b34;--soft:#22262e;
+  --accent:#818cf8;--accent-soft:#25284a;--ok-soft:#10392d;--low-soft:#3d1a1a;--high-soft:#3a2d10;--shadow:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:var(--font);font-feature-settings:"locl" 0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font-family:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.topbar h1{font-size:20px;font-weight:700;margin:0}
+.brand{display:flex;align-items:center;gap:8px}
+.logo{width:40px;height:40px;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 2px 3px #00000040);transition:transform .25s}
+.brand:hover .logo{transform:rotate(-8deg) scale(1.08)}
+.sync{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.dot.busy{background:var(--high)} .dot.bad{background:var(--low)}
+
+/* bottom nav */
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .wrap{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;height:68px}
+.tab{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:8px 0 10px;cursor:pointer}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--accent)}
+.fab{justify-self:center;width:60px;height:60px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 45%,transparent);cursor:pointer}
+.fab svg{width:28px;height:28px}
+
+/* cards & text */
+.card{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.title{font-size:17px;font-weight:700;margin:0 0 12px}
+.sub{font-size:13px;color:var(--muted)}
+.section-h{font-size:13px;color:var(--muted);font-weight:500;margin:22px 4px 8px}
+.hide{display:none!important}
+
+/* hero */
+.hero{text-align:center;padding:26px 18px 20px;border-radius:26px;transition:background .3s}
+.hero.ok{background:var(--ok-soft)} .hero.low{background:var(--low-soft)} .hero.high{background:var(--high-soft)}
+.hero .val{font-size:76px;font-weight:700;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.hero .arrow{font-size:40px;margin-inline-start:6px;vertical-align:10px}
+.hero .unit{font-size:14px;color:var(--muted)}
+.hero .age{font-size:13px;color:var(--muted);margin-top:8px}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.mini{background:var(--card);border-radius:16px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.mini b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.mini span{font-size:11px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.qbtn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.qbtn .ic{font-size:22px}
+canvas{width:100%;height:200px;display:block}
+.legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--muted);margin-top:6px}
+
+/* forms */
+label.l{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--text);font-size:16px;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);background:var(--card)}
+textarea{min-height:52px;resize:none}
+input[data-num]{direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
+input[type=datetime-local],input[type=date]{direction:ltr;min-width:0;-webkit-appearance:none;appearance:none;min-height:50px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;white-space:nowrap;border:0;background:none;border-radius:11px;padding:10px 4px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow);font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--text)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--text)}
+.btn.ok{background:var(--ok)}
+.btn.sm{width:auto;padding:10px 16px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.55}
+.link{background:none;border:0;color:var(--accent);font-size:14px;font-weight:500;cursor:pointer;padding:6px 0}
+.bigin{font-size:28px!important;font-weight:700;padding:10px!important}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{flex:0 0 52px;height:52px;border-radius:16px;border:0;background:var(--soft);color:var(--text);font-size:26px;cursor:pointer}
+.stepper input{font-size:26px;font-weight:700;padding:9px}
+
+/* meal steps */
+.step-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step-n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:0 0 auto}
+.step-h h2{font-size:17px;margin:0}
+.shot{position:relative;border:2px dashed var(--line);border-radius:18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--muted);overflow:hidden;background:var(--soft)}
+.shot .big{font-size:44px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot .retake{position:absolute;bottom:10px;left:10px;background:#000a;color:#fff;border:0;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pick2 .btn{width:100%}
+.label-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.label-thumb{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.total{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.total input{width:120px;font-size:34px;font-weight:700;padding:6px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;background:var(--soft);color:var(--muted)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.mid{background:var(--high-soft);color:#b45309} .pill.lowc{background:var(--low-soft);color:var(--low)}
+.items{margin-top:12px}
+.irow{display:grid;grid-template-columns:1fr 64px 64px 32px;gap:6px;align-items:center;margin-bottom:6px}
+.irow input{padding:9px 8px;font-size:14px;border-radius:10px}
+.irow .x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+.ihead{display:grid;grid-template-columns:1fr 64px 64px 32px;gap:6px;font-size:11px;color:var(--muted);padding:0 4px 4px}
+.note{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px}
+.dosebox{text-align:center;background:var(--accent-soft);border-radius:18px;padding:16px;margin:14px 0}
+.dosebox .n{font-size:54px;font-weight:700;color:var(--accent);line-height:1.1}
+.dosebox .u{font-size:14px;color:var(--muted)}
+details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font-size:14px;list-style:none} summary::-webkit-details-marker{display:none}
+.formula{font-size:14px;line-height:2;margin-top:8px;background:var(--soft);border-radius:12px;padding:10px 14px}
+.formula b{font-variant-numeric:tabular-nums}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+
+/* lists */
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.ico{width:48px;height:48px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--soft);object-fit:cover}
+.grow{flex:1;min-width:0}
+.row .t{font-weight:700;font-size:15px}
+.row .s{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .r{text-align:left;font-size:13px;color:var(--muted);flex:0 0 auto}
+.row .r b{display:block;font-size:16px;color:var(--text)}
+.tag{display:inline-block;font-size:11px;background:var(--soft);border-radius:6px;padding:1px 6px;margin-inline-start:4px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:18px 0;font-size:14px}
+.day-h{font-size:13px;color:var(--muted);font-weight:700;margin:18px 4px 6px}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--muted);font-weight:500;font-size:12px}
+td b{font-variant-numeric:tabular-nums}
+
+/* banner */
+.banner{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.banner h2{margin:0 0 6px;font-size:17px}
+.banner table th,.banner table td{color:#fff;border-color:#ffffff33}
+.banner .btn{background:#fff;color:var(--accent)} .banner .btn.ghost{background:#ffffff26;color:#fff}
+.banner .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+
+/* sheet & camera */
+.scrim{position:fixed;inset:0;background:#0006;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet .opt{display:flex;align-items:center;gap:14px;width:100%;border:0;background:var(--soft);border-radius:16px;padding:16px;margin-bottom:10px;font-size:17px;font-weight:700;color:var(--text);cursor:pointer}
+.sheet .opt .ic{font-size:26px}
+.sheet .opt>span:last-child{flex:1;text-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.sheet .opt small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.cam{position:fixed;inset:0;background:#000;z-index:40;display:flex;flex-direction:column}
+.cam video{flex:1;width:100%;object-fit:cover;min-height:0}
+.cam .hint{position:absolute;top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 4px #000}
+.cam .bar{display:flex;align-items:center;justify-content:space-around;padding:22px 16px calc(26px + env(safe-area-inset-bottom));background:#000}
+.cam .bar button{background:none;border:0;color:#fff;font-size:15px;cursor:pointer;width:70px}
+.shutter{width:76px!important;height:76px;border-radius:50%;border:5px solid #fff!important;background:#fff3!important}
+.shutter:active{background:#fff8!important}
+
+
+
+/* date/time fields: show our own Western-digit text, native picker underneath */
+.dt{position:relative}
+.dt-native{position:absolute!important;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;z-index:1}
+.dt-txt{text-align:center;cursor:pointer;font-variant-numeric:tabular-nums}
+
+.chartwrap{position:relative}
+#hChart{touch-action:pan-y;cursor:crosshair}
+.tip{position:absolute;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:14px;padding:6px 12px 5px;text-align:center;pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px #0000004d;z-index:2;line-height:1.2}
+.tip .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.tip .a{font-size:18px;margin-inline-start:4px}
+.tip small{display:block;font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+
+#dCard{display:flex;flex-direction:column}
+#dCard.past #dgPhoto{order:1} #dCard.past #dgTime{order:2} #dCard.past #dgBg{order:3} #dCard.past #dgDesc{order:4}
+#dCard.past #dgTags{order:5} #dCard.past #dgUnits{order:6} #dCard.past #dgSave{order:7} #dCard.past #dgNote{display:none}
+
+.welcome{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:6px 0 4px;box-shadow:var(--shadow)}
+.welcome img{width:96px;height:96px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 4px 6px #00000033)}
+.welcome b{display:block;font-size:17px;margin-bottom:4px}
+/* ---- hover & press feedback ---- */
+.btn,.qbtn,.chip,.seg button,.tab,.fab,.sheet .opt,.link,.stepper button,.shot,.irow .x,.retake,.mini{transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,box-shadow .18s,background-color .18s,color .18s,border-color .18s}
+@media (hover:hover){
+  .btn:not(:disabled):hover,.qbtn:hover,.sheet .opt:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 24px #00000026}
+  .chip:hover,.seg button:hover,.stepper button:hover,.irow .x:hover{transform:scale(1.06)}
+  .tab:hover{transform:translateY(-3px);color:var(--accent)}
+  .fab:hover{transform:scale(1.1) rotate(90deg)}
+  .link:hover{transform:scale(1.04);opacity:.8}
+  .shot:hover{border-color:var(--accent);transform:scale(1.01)}
+  .mini:hover{transform:translateY(-2px)}
+}
+.pressed,.btn:not(:disabled):active,.qbtn:active,.chip:active,.seg button:active,.tab:active,.sheet .opt:active,.stepper button:active,.link:active{transform:scale(.93)!important;filter:brightness(.85)}
+.fab.pressed,.fab:active{transform:scale(.88)!important;filter:brightness(.85)}
+#toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(10px);background:#161a23;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:50;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.spin{display:inline-block;width:18px;height:18px;border:2.5px solid #fff6;border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.err{color:var(--low)} .okc{color:var(--ok)}
+
+@media print{
+  .topbar,.tabbar,.noprint,#toast,.banner,#sheet,#cam{display:none!important}
+  body{background:#fff;color:#000;padding:0}
+  .card{box-shadow:none;padding:0}
+  section{display:none!important} section#tab-report{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><div class="brand"><img class="logo" src="icon.png?v=3" alt=""><h1 id="pageTitle">T1D</h1></div><div class="sync"><span id="syncTxt"></span><span class="dot" id="syncDot"></span></div></div></div>
+
+<main class="wrap">
+<div id="banner"></div>
+
+<!-- ============ HOME ============ -->
+<section id="tab-home">
+  <div class="hero" id="hHero">
+    <div><span class="val" id="hBg">--</span><span class="arrow" id="hArrow"></span></div>
+    <div class="unit">mg/dL</div>
+    <div class="age" id="hAge">—</div>
+  </div>
+  <div class="minis">
+    <div class="mini"><b id="hIob">0</b><span>إنسولين نشط</span></div>
+    <div class="mini"><b id="hCarbs">0</b><span>كارب اليوم</span></div>
+    <div class="mini"><b id="hIns">0</b><span>إنسولين اليوم</span></div>
+  </div>
+  <div class="quick">
+    <button class="qbtn" data-go="meal"><span class="ic">📷</span>وجبة</button>
+    <button class="qbtn" data-go="dose"><span class="ic">💉</span>جرعة</button>
+  </div>
+  <div class="card"><div class="title">آخر 24 ساعة</div><div class="chartwrap"><canvas id="hChart"></canvas><div class="tip hide" id="hTip"></div></div><div class="sub" style="text-align:center;margin-top:4px">مرّر على الخط لتشوف القراءة، واضغط لتثبيتها (اضغط مرة ثانية أو خارج الرسم لإلغائها)</div>
+    <div class="legend"><span>● وجبة</span><span>▲ جرعة</span><span>◆ لانتوس</span></div></div>
+  <div class="card"><div class="title">اليوم</div><div id="hToday"></div></div>
+  <button class="btn ghost noprint" id="btnExport">⬇️ تحميل كل بياناتي في ملف واحد</button>
+</section>
+
+<!-- ============ MEAL ============ -->
+<section id="tab-meal" class="hide">
+  <div class="card">
+    <div class="step-h"><span class="step-n">1</span><h2>صوّر وجبتك</h2></div>
+    <div class="shot" id="mShot"><span class="big">📷</span><b>اضغط هنا لفتح الكاميرا</b><span class="sub">تنفتح الكاميرا داخل الموقع</span></div>
+    <div class="pick2">
+      <button class="btn sm" id="mCamBtn">📷 صوّر الآن</button>
+      <button class="btn ghost sm" id="mGalBtn">🖼️ اختر من الصور</button>
+    </div>
+    <div class="label-row">
+      <img id="mLabelThumb" class="label-thumb hide" alt="">
+      <button class="link" id="mLabelBtn">🏷️ أضف صورة ملصق القيمة الغذائية (اختياري)</button>
+    </div>
+    <label class="l">نوع الوجبة</label>
+    <div class="seg" id="mType"><button data-v="breakfast">فطور</button><button data-v="lunch">غداء</button><button data-v="dinner">عشاء</button><button data-v="snack">وجبة خفيفة</button></div>
+    <label class="l">وصف (اختياري)</label>
+    <textarea id="mDesc" rows="1" placeholder="مثال: نص صحن رز ودجاج"></textarea>
+    <label class="l">🩸 سكرك الحالي (mg/dL) — هذا اللي يعتمد عليه الحساب</label>
+    <input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="mBg" inputmode="numeric" class="bigin" placeholder="مثال: 150">
+    <div class="sub" id="mBgNote" style="margin-top:6px"></div>
+    <div id="mFavWrap" class="hide"><label class="l">أو اختر وجبة محفوظة</label><div class="chips" id="mFavs"></div></div>
+    <label class="l">هل فيه شيء يأثر اليوم؟</label>
+    <div class="chips" id="mTags"></div>
+    <div style="margin-top:16px"><button class="btn" id="btnAnalyze">✨ احسب الكارب وجرعة الإنسولين المقترحة</button></div>
+    <div style="text-align:center"><button class="link" id="btnManual">أو أدخل الكارب يدوياً</button></div>
+  </div>
+
+  <div class="card hide" id="mItemsCard">
+    <div class="step-h"><span class="step-n">2</span><h2>الكارب</h2></div>
+    <div class="total">
+      <div><div class="sub">المجموع (جرام)</div><div id="mMeta" style="margin-top:4px"></div></div>
+      <input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="mCarbs" inputmode="numeric">
+    </div>
+    <div class="note hide" id="mAiNote"></div>
+    <details id="mItemsDet"><summary>عرض وتعديل المكونات ›</summary>
+      <div class="items"><div class="ihead"><span>الصنف</span><span>جرام</span><span>كارب</span><span></span></div><div id="mItems"></div>
+      <button class="link" id="btnAddItem">+ إضافة صنف</button></div>
+    </details>
+  </div>
+
+  <div class="card hide" id="mDoseCard">
+    <div class="step-h"><span class="step-n">3</span><h2>الجرعة</h2></div>
+    <div class="note" style="margin-top:0" id="mBgShow"></div>
+    <label class="l">الوقت</label><input type="datetime-local" lang="en" id="mTime">
+    <div class="dosebox"><div class="u">الجرعة المقترحة</div><div class="n" id="mSuggest">--</div><div class="u">وحدة</div>
+      <details><summary>كيف حسبتها؟</summary><div class="formula" id="mFormula" style="text-align:right"></div></details></div>
+    <label class="l">الجرعة التي أخذتها</label>
+    <div class="stepper"><button data-step="-">−</button><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="mTaken" step="0.5" min="0" inputmode="decimal"><button data-step="+">+</button></div>
+    <label class="check"><input type="checkbox" id="mSaveFav"> احفظها كوجبة مفضلة</label>
+    <input id="mFavName" class="hide" placeholder="اسم الوجبة، مثل: فطوري المعتاد" style="margin-top:8px">
+    <div style="margin-top:16px"><button class="btn ok" id="btnSaveMeal">حفظ</button></div>
+  </div>
+</section>
+
+<!-- ============ DOSE ============ -->
+<section id="tab-dose" class="hide">
+  <div class="card" id="dCard">
+    <div class="dg" id="dgType">
+      <label class="l" style="margin-top:0">نوع الجرعة</label>
+      <div class="seg" id="dType"><button data-v="correction" class="on">تصحيح</button><button data-v="basal">لانتوس</button><button data-v="pastmeal">وجبة سابقة</button></div>
+      <div class="sub" id="dHint" style="margin-top:6px"></div>
+    </div>
+    <div class="dg hide" id="dgPhoto">
+      <label class="l">📷 صورة الوجبة (اختياري)</label>
+      <div class="shot" id="dShot" style="min-height:150px"><span class="big">🍽️</span><b>صورة الأكلة</b><span class="sub">من الكاميرا أو من الصور</span></div>
+      <div class="pick2"><button class="btn sm" id="dCamBtn">📷 صوّر</button><button class="btn ghost sm" id="dGalBtn">🖼️ اختر من الصور</button></div>
+    </div>
+    <div class="dg" id="dgUnits">
+      <label class="l" id="dUnitsLbl">الوحدات</label>
+      <div class="stepper"><button data-step="-">−</button><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="dUnits" step="0.5" min="0" inputmode="decimal"><button data-step="+">+</button></div>
+      <div class="note hide" id="dFormula"></div>
+    </div>
+    <div class="dg" id="dgBg">
+      <label class="l" id="dBgLbl">السكر (اختياري)</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="dBg" inputmode="numeric">
+      <div class="sub hide" id="dBgNote" style="margin-top:6px"></div>
+    </div>
+    <div class="dg" id="dgTime"><label class="l" id="dTimeLbl">الوقت</label><input type="datetime-local" lang="en" id="dTime"></div>
+    <div class="dg hide" id="dgDesc"><label class="l">📝 وصف الوجبة</label><textarea id="dDesc" rows="1" placeholder="مثال: صحن كبسة ولبن"></textarea></div>
+    <div class="dg" id="dgTags"><label class="l">هل فيه شيء يأثر؟</label><div class="chips" id="dTags"></div></div>
+    <div class="dg" id="dgNote"><label class="l">ملاحظة</label><input id="dNote" placeholder="اختياري"></div>
+    <div class="dg" id="dgSave" style="margin-top:16px"><button class="btn ok" id="btnSaveDose">حفظ</button></div>
+  </div>
+</section>
+
+<!-- ============ LOG ============ -->
+<section id="tab-log" class="hide"><div id="logList"></div></section>
+
+<!-- ============ ANALYSIS ============ -->
+<section id="tab-analysis" class="hide">
+  <div class="card">
+    <div class="title">أرقامك من بياناتك</div>
+    <div class="sub" id="aInfo"></div>
+    <div id="aOut" style="margin-top:10px"></div>
+    <div class="grid2" style="margin-top:14px"><button class="btn ghost sm" id="btnAnalyzeNow" style="width:100%">🔄 احسب الآن</button><button class="btn ghost sm" id="btnExplain" style="width:100%">✨ اشرح لي</button></div>
+    <div id="aExplain" class="note hide" style="white-space:pre-wrap;line-height:1.9;font-size:14px;color:var(--text)"></div>
+  </div>
+  <div class="card"><div class="title">دقة التوقع بعد 3 ساعات</div><div id="aAcc"></div></div>
+  <div class="card"><div class="title">سجل تغيير الأرقام</div><div id="aHist"></div></div>
+  <button class="btn" data-go="report">📄 تقرير الطبيب</button>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section id="tab-report" class="hide">
+  <div class="card noprint">
+    <div class="grid2">
+      <div><label class="l" style="margin-top:0">من</label><input type="date" lang="en" id="rFrom"></div>
+      <div><label class="l" style="margin-top:0">إلى</label><input type="date" lang="en" id="rTo"></div>
+    </div>
+    <div class="grid2" style="margin-top:12px"><button class="btn sm" id="btnReport" style="width:100%">إنشاء</button><button class="btn ghost sm" id="btnPrint" style="width:100%">🖨️ حفظ PDF</button></div>
+    <div class="sub" style="margin-top:8px">"حفظ PDF" يفتح الطباعة، اختر Save as PDF.</div>
+  </div>
+  <div class="card" id="rOut"><div class="empty">اختر الفترة واضغط إنشاء</div></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="tab-settings" class="hide">
+  <div class="welcome" id="sWelcome"><img src="welcome.png?v=3" alt=""><div><b>أهلاً في T1D</b><span class="sub">اربط حساباتك مرة واحدة، وبعدها سجّل وجباتك وجرعاتك بسهولة.</span></div></div>
+  <div class="section-h" id="sMedH">الأرقام الطبية</div>
+  <div class="card" id="sMedical">
+    <div class="sub">نسبة الكارب: كم جرام كارب لكل وحدة إنسولين</div>
+    <div class="grid2">
+      <div><label class="l">فطور</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="sIcrB" step="0.5" inputmode="decimal"></div>
+      <div><label class="l">غداء</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="sIcrL" step="0.5" inputmode="decimal"></div>
+      <div><label class="l">عشاء</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="sIcrD" step="0.5" inputmode="decimal"></div>
+      <div><label class="l">خفيفة</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="sIcrS" step="0.5" inputmode="decimal"></div>
+    </div>
+    <div class="grid2">
+      <div><label class="l">حساسية الإنسولين (mg/dL لكل وحدة)</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="sIsf" inputmode="numeric"></div>
+      <div><label class="l">السكر المستهدف</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="sTarget" inputmode="numeric"></div>
+    </div>
+    <div class="grid2">
+      <div><label class="l">مدة عمل الإنسولين (ساعات)</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="sDia" step="0.5" inputmode="decimal"></div>
+      <div><label class="l">اسم الإنسولين السريع</label><input id="sIns"></div>
+    </div>
+    <div class="grid2">
+      <div><label class="l">تقريب الجرعة</label><select id="sStep"><option value="0.5">نص وحدة</option><option value="1">وحدة كاملة</option></select></div>
+      <div><label class="l">حد أقصى (اختياري)</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="sMax" step="0.5" inputmode="decimal"></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn ok" id="btnSaveSettings">حفظ الأرقام</button></div>
+  </div>
+  <div id="sFavBox"><div class="section-h">الوجبات المحفوظة</div>
+  <div class="card"><div id="sFavs"></div></div></div>
+  <div class="section-h">الاتصال (يُحفظ في هذا الجهاز فقط)</div>
+  <div class="card">
+    <label class="l" style="margin-top:0">مستودع البيانات</label><input id="sRepo" placeholder="username/dexcom-data" dir="ltr">
+    <label class="l">مفتاح GitHub</label><input id="sGh" type="password" placeholder="github_pat_..." dir="ltr">
+    <label class="l">مفتاح Claude API</label><input id="sKey" type="password" placeholder="sk-ant-..." dir="ltr">
+    <div style="margin-top:16px"><button class="btn" id="btnConnect">حفظ والاتصال</button></div>
+    <div id="sMsg" class="sub" style="margin-top:10px;text-align:center"></div>
+    <div style="text-align:center"><button class="link" id="btnLogout" style="color:var(--low)">تسجيل خروج من هذا الجهاز</button></div>
+  </div>
+</section>
+</main>
+
+<!-- bottom nav -->
+<nav class="tabbar"><div class="wrap" id="nav">
+  <button class="tab on" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+  <button class="tab" data-t="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>السجل</button>
+  <button class="fab" id="fab" aria-label="إضافة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="tab" data-t="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التحليل</button>
+  <button class="tab" data-t="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
+</div></nav>
+
+<!-- add sheet -->
+<div class="scrim hide" id="sheet"><div class="sheet">
+  <div class="grab"></div>
+  <button class="opt" data-go="meal"><span class="ic">📷</span><span>وجبة<small>صوّر واحسب الكارب والجرعة</small></span></button>
+  <button class="opt" data-go="dose"><span class="ic">💉</span><span>جرعة<small>تصحيح أو لانتوس</small></span></button>
+</div></div>
+
+<!-- in-site camera -->
+<div class="cam hide" id="cam">
+  <video id="camVideo" playsinline autoplay muted></video>
+  <div class="hint" id="camHint">وجّه الكاميرا على الوجبة</div>
+  <div class="bar">
+    <button id="camClose">إلغاء</button>
+    <button class="shutter" id="camShot" aria-label="التقاط"></button>
+    <button id="camGallery">الصور</button>
+  </div>
+</div>
+<input type="file" accept="image/*" id="filePick" class="hide">
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ================= constants ================= */
+const MODEL = "claude-sonnet-5-5";
+const DIARY = "log/diary.json", CSV = "data/glucose.csv";
+const TYPES = {breakfast:"فطور",lunch:"غداء",dinner:"عشاء",snack:"وجبة خفيفة"};
+const DTYPES = {meal:"وجبة",correction:"تصحيح",basal:"لانتوس"};
+const TAGS = {sick:"🤒 مرض",stress:"😣 توتر",sleep:"😴 نوم قليل"};
+const ARROWS = {DoubleUp:"⇈",SingleUp:"↑",FortyFiveUp:"↗",Flat:"→",FortyFiveDown:"↘",SingleDown:"↓",DoubleDown:"⇊"};
+const TITLES = {home:"T1D",meal:"وجبة جديدة",dose:"جرعة جديدة",log:"السجل",analysis:"التحليل",report:"تقرير الطبيب",settings:"الإعدادات"};
+const DAY = 864e5, H = 36e5, MIN = 6e4;
+const DEFAULT_SETTINGS = {icr:{breakfast:10,lunch:12,dinner:12,snack:12},isf:50,target:110,dia:4,insulin:"NovoRapid",step:0.5,maxDose:null,lastAnalysis:0,history:[]};
+
+/* ================= state ================= */
+const store = {get(k){try{return localStorage.getItem(k)||""}catch{return""}},set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+let CFG = {repo:store.get("sd_repo"), gh:store.get("sd_gh"), key:store.get("sd_key")};
+let diary = null, diarySha = null, cgm = [];
+let meal = null, curTab = "home";
+const photoCache = {};
+
+/* ================= helpers ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const num = v => { const n = parseFloat(String(v??"").replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x0660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x06F0).replace(/[\u066B\u060C,]/g,".")); return isFinite(n) ? n : null; };
+const r1 = n => Math.round(n*10)/10;
+const R = x => `${x} جم لكل وحدة`;   // carb ratio display
+const roundStep = (n, s) => Math.max(0, Math.round(n/s)*s);
+function toast(msg, ms=2600){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),ms); }
+function fmtT(ms){ return new Date(ms).toLocaleString("en-GB",{timeZone:"Asia/Riyadh",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}); }
+function fmtH(ms){ return new Date(ms).toLocaleTimeString("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit"}); }
+function fmtD(ms){ return new Date(ms).toLocaleDateString("en-CA",{timeZone:"Asia/Riyadh"}); }
+function fmtDay(ms){ const d=fmtD(ms); if(d===fmtD(Date.now())) return "اليوم"; if(d===fmtD(Date.now()-DAY)) return "أمس";
+  return new Date(ms).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory",{timeZone:"Asia/Riyadh",weekday:"long",day:"numeric",month:"long"}); }
+function localInput(ms){ return new Date(ms+3*H).toISOString().slice(0,16); }
+function fromLocalInput(v){ return v ? new Date(v+":00+03:00").getTime() : Date.now(); }
+function riyadhHour(ms){ return new Date(ms+3*H).getUTCHours(); }
+function guessType(ms){ const h=riyadhHour(ms); return h>=5&&h<11?"breakfast":h>=12&&h<16?"lunch":h>=19&&h<24?"dinner":"snack"; }
+function b64FromBytes(bytes){ let s=""; for(let i=0;i<bytes.length;i+=0x8000) s+=String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); return btoa(s); }
+const b64FromText = t => b64FromBytes(new TextEncoder().encode(t));
+function setSync(state, txt){ $("syncDot").className="dot"+(state==="busy"?" busy":state==="bad"?" bad":""); $("syncTxt").textContent=txt||""; }
+
+
+/* ---- always Western digits 0-9 ---- */
+const toLatin = v => String(v).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x0660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x06F0).replace(/[\u066B\u060C,]/g,".");
+document.addEventListener("input", e => { const t=e.target; if(t.matches?.("input[data-num]")){ const v=toLatin(t.value).replace(/[^0-9.\-]/g,""); if(v!==t.value){ const p=t.selectionStart; t.value=v; try{t.setSelectionRange(p,p)}catch{} } } }, true);
+/* ---- press feedback that is visible even on quick taps ---- */
+const PRESS = ".btn,.qbtn,.chip,.seg button,.tab,.fab,.sheet .opt,.link,.stepper button,.retake,.irow .x,.shot";
+document.addEventListener("pointerdown", e => { const el=e.target.closest(PRESS); if(!el||el.disabled) return; el.classList.add("pressed"); el._pt=Date.now(); }, {passive:true});
+const unpress = () => document.querySelectorAll(".pressed").forEach(el=>{ const w=Math.max(0,160-(Date.now()-(el._pt||0))); setTimeout(()=>el.classList.remove("pressed"),w); });
+["pointerup","pointercancel","pointerleave","dragstart"].forEach(ev=>document.addEventListener(ev,unpress,{passive:true}));
+
+
+/* ---- date/time inputs always shown with Western digits ---- */
+(function(){
+  const desc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
+  const fmt=(type,v)=>{ if(!v) return ""; const [d,t]=v.split("T"), [y,m,dd]=d.split("-"); return type==="date"?`${dd}/${m}/${y}`:`${dd}/${m}/${y}   ${(t||"").slice(0,5)}`; };
+  document.querySelectorAll('input[type=datetime-local],input[type=date]').forEach(nat=>{
+    const wrap=document.createElement("div"); wrap.className="dt"; nat.before(wrap);
+    const txt=document.createElement("input"); txt.type="text"; txt.readOnly=true; txt.tabIndex=-1; txt.className="dt-txt"; txt.dir="ltr"; txt.lang="en";
+    txt.placeholder= nat.type==="date" ? "اختر التاريخ" : "اختر الوقت";
+    wrap.append(txt, nat); nat.classList.add("dt-native");
+    const sync=()=>{ txt.value=fmt(nat.type, desc.get.call(nat)); };
+    Object.defineProperty(nat,"value",{configurable:true,get(){return desc.get.call(nat)},set(v){desc.set.call(nat,v); sync();}});
+    nat.addEventListener("input",sync); nat.addEventListener("change",sync);
+    nat.addEventListener("click",()=>{ try{ nat.showPicker(); }catch{} });
+    sync();
+  });
+})();
+
+
+
+
+
+/* ---- installable app (PWA) ---- */
+if("serviceWorker" in navigator && location.protocol!=="file:") window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+/* segmented controls & chips */
+function segSet(el, v){ [...el.children].forEach(b=>b.classList.toggle("on", b.dataset.v===v)); }
+function segVal(el){ return el.querySelector(".on")?.dataset.v; }
+document.querySelectorAll(".seg").forEach(el=>el.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; segSet(el,b.dataset.v); el.dispatchEvent(new Event("change")); }));
+function renderTagChips(el){ el.innerHTML=Object.entries(TAGS).map(([k,v])=>`<button class="chip" data-v="${k}">${v}</button>`).join("");
+  el.onclick=e=>{ const c=e.target.closest(".chip"); if(c){ c.classList.toggle("on"); el.dispatchEvent(new Event("change")); } }; }
+const tagVals = el => [...el.querySelectorAll(".chip.on")].map(c=>c.dataset.v);
+renderTagChips($("mTags")); renderTagChips($("dTags"));
+document.querySelectorAll(".stepper").forEach(st=>st.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  const inp=st.querySelector("input"), step=diary?.settings.step||0.5, v=num(inp.value)||0;
+  inp.value=Math.max(0, r1(v+(b.dataset.step==="+"?step:-step))); inp.dataset.touched="1"; inp.dispatchEvent(new Event("input")); }));
+
+/* ================= GitHub storage ================= */
+async function gh(path, opt={}){
+  return fetch(`https://api.github.com/repos/${CFG.repo}/contents/${path}${opt.method?"":"?ts="+Date.now()}`,{
+    method: opt.method||"GET", cache:"no-store",
+    headers:{Authorization:"Bearer "+CFG.gh, Accept: opt.raw?"application/vnd.github.raw+json":"application/vnd.github+json", ...(opt.body?{"Content-Type":"application/json"}:{})},
+    body: opt.body?JSON.stringify(opt.body):undefined });
+}
+async function ghText(path){ const r=await gh(path,{raw:true}); if(r.status===404) return null; if(!r.ok) throw new Error("GitHub "+r.status); return r.text(); }
+async function ghSha(path){ const r=await gh(path); if(r.status===404) return null; if(!r.ok) throw new Error("GitHub "+r.status); return (await r.json()).sha; }
+async function ghPut(path, b64, sha, msg){
+  const r = await gh(path,{method:"PUT",body:{message:msg||"update "+path, content:b64, ...(sha?{sha}:{})}});
+  if(!r.ok){ const e=new Error("GitHub "+r.status); e.status=r.status; throw e; }
+  return (await r.json()).content.sha;
+}
+async function ghBlobUrl(path){
+  if(photoCache[path]) return photoCache[path];
+  const r=await gh(path,{raw:true}); if(!r.ok) return null;
+  return photoCache[path]=URL.createObjectURL(await r.blob());
+}
+let saving = Promise.resolve();
+function saveDiary(){
+  saving = saving.then(async()=>{
+    setSync("busy","يحفظ…");
+    const body = b64FromText(JSON.stringify(diary,null,1));
+    try { diarySha = await ghPut(DIARY, body, diarySha, "diary update"); }
+    catch(e){ if(e.status===409||e.status===422){ diarySha=await ghSha(DIARY); diarySha=await ghPut(DIARY, body, diarySha, "diary update"); } else throw e; }
+    setSync("ok","محفوظ");
+  }).catch(e=>{ setSync("bad","لم يُحفظ"); toast("فشل الحفظ في GitHub: "+e.message,5000); });
+  return saving;
+}
+async function loadAll(){
+  setSync("busy","يحمّل…");
+  const [txt, sha, csv] = await Promise.all([ghText(DIARY), ghSha(DIARY), ghText(CSV)]);
+  diarySha = sha;
+  diary = txt ? JSON.parse(txt) : {version:1, settings:structuredClone(DEFAULT_SETTINGS), meals:[], doses:[], favorites:[]};
+  diary.settings = Object.assign(structuredClone(DEFAULT_SETTINGS), diary.settings||{});
+  diary.meals ||= []; diary.doses ||= []; diary.favorites ||= [];
+  cgm = parseCsv(csv||"");
+  setSync("ok","متصل");
+  if(!txt) await saveDiary();
+}
+function parseCsv(t){
+  const out=[]; const lines=t.trim().split(/\r?\n/); lines.shift();
+  for(const l of lines){ const [time,v,trend]=l.split(","); if(!time||!v) continue;
+    out.push({t:new Date(time.replace(" ","T")+":00+03:00").getTime(), v:+v, trend:(trend||"").trim()}); }
+  return out.sort((a,b)=>a.t-b.t);
+}
+async function refreshCgm(){ try{ const c=await ghText(CSV); if(c) cgm=parseCsv(c); }catch{} }
+
+/* ================= CGM + insulin math ================= */
+function bgAt(ms, tol=10*MIN){
+  let lo=0, hi=cgm.length-1, best=null;
+  while(lo<=hi){ const m=(lo+hi)>>1; if(cgm[m].t<ms) lo=m+1; else hi=m-1; }
+  for(const i of [lo-1,lo]) if(cgm[i] && Math.abs(cgm[i].t-ms)<=tol && (!best||Math.abs(cgm[i].t-ms)<Math.abs(best.t-ms))) best=cgm[i];
+  return best;
+}
+function iobFrac(tMin, diaH, peak=75){
+  const td=diaH*60, tp=Math.min(peak, td/2-1); if(tMin<=0) return 1; if(tMin>=td) return 0;
+  const tau=tp*(1-tp/td)/(1-2*tp/td), a=2*tau/td, S=1/(1-a+(1+a)*Math.exp(-td/tau));
+  return Math.max(0, 1 - S*(1-a)*((tMin*tMin/(tau*td*(1-a)) - tMin/tau - 1)*Math.exp(-tMin/tau)+1));
+}
+function iobAt(ms){
+  const dia=diary.settings.dia;
+  return diary.doses.filter(d=>d.type!=="basal" && d.time<=ms && ms-d.time<dia*H)
+    .reduce((s,d)=>s+d.units*iobFrac((ms-d.time)/MIN, dia),0);
+}
+function calcDose(carbs, bg, type, ms){
+  const s=diary.settings, icr=s.icr[type]||s.icr.lunch, iob=iobAt(ms);
+  const mealU = carbs>0 ? carbs/icr : 0, corrU = bg!=null ? (bg - s.target)/s.isf : 0;
+  const total = mealU + corrU - iob; let raw=Math.max(0,total), capped=false;
+  if(s.maxDose && raw>s.maxDose){ raw=s.maxDose; capped=true; }
+  return {icr, isf:s.isf, target:s.target, iob, mealU, corrU, total, suggested:roundStep(raw, s.step), capped};
+}
+
+/* ================= Claude ================= */
+async function claude(content, system, maxTokens=1200){
+  const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",
+    headers:{"x-api-key":CFG.key,"anthropic-version":"2023-06-01","content-type":"application/json","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:MODEL,max_tokens:maxTokens,system,messages:[{role:"user",content}]})});
+  const j = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(j.error?.message || ("Claude "+res.status));
+  return j.content.filter(c=>c.type==="text").map(c=>c.text).join("\n");
+}
+function parseJson(t){ const m=t.match(/\{[\s\S]*\}/); if(!m) throw new Error("رد غير مفهوم من Claude"); return JSON.parse(m[0]); }
+async function shrink(file, max=1024, q=0.8){
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, max/Math.max(img.width,img.height));
+  const c = document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  const blob = await new Promise(r=>c.toBlob(r,"image/jpeg",q));
+  return {blob, b64: b64FromBytes(new Uint8Array(await blob.arrayBuffer())), url: URL.createObjectURL(blob)};
+}
+const CARB_SYSTEM = `You are a precise nutrition estimator helping a person with type 1 diabetes count carbohydrates.
+Estimate available (net digestible) carbohydrates in grams. Use visible portion size, plate/utensil scale, and typical Saudi/Gulf and international recipes.
+If a nutrition label image is provided, read carbohydrates per serving/100g from it and use it as the primary source; use the description to know how much was eaten.
+Reply with ONLY a JSON object, no markdown:
+{"items":[{"name":"<Arabic name>","grams":<number>,"carbs":<number>}],"total":<number>,"low":<number>,"high":<number>,"confidence":"high|medium|low","notes":"<one short Arabic sentence: assumptions or what to verify>"}`;
+
+/* ================= camera ================= */
+let camStream=null, camTarget=null;
+async function openCamera(target){
+  camTarget=target;
+  $("camHint").textContent = target==="label" ? "وجّه الكاميرا على ملصق القيمة الغذائية" : "وجّه الكاميرا على الوجبة";
+  if(!navigator.mediaDevices?.getUserMedia){ $("filePick").click(); return; }
+  try{
+    camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1440}},audio:false});
+    $("camVideo").srcObject=camStream; $("cam").classList.remove("hide");
+  }catch(e){ toast("ما قدرت أفتح الكاميرا، اختر صورة"); $("filePick").click(); }
+}
+function closeCamera(){ camStream?.getTracks().forEach(t=>t.stop()); camStream=null; $("cam").classList.add("hide"); }
+$("camClose").onclick=closeCamera;
+$("camGallery").onclick=()=>{ closeCamera(); $("filePick").click(); };
+$("camShot").onclick=async()=>{
+  const v=$("camVideo"); if(!v.videoWidth) return;
+  const c=document.createElement("canvas"); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext("2d").drawImage(v,0,0);
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.9)); closeCamera(); gotPhoto(blob);
+};
+$("filePick").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) gotPhoto(f); };
+function gotPhoto(blob){
+  const url=URL.createObjectURL(blob);
+  if(camTarget==="past"){ pastPhoto=blob; $("dShot").innerHTML=`<img src="${url}" alt=""><button class="retake">📷 إعادة</button>`; return; }
+  if(camTarget==="label"){ meal.labelFile=blob; $("mLabelThumb").src=url; $("mLabelThumb").classList.remove("hide"); $("mLabelBtn").textContent="🏷️ تغيير صورة الملصق"; }
+  else { meal.photoFile=blob; $("mShot").innerHTML=`<img src="${url}" alt=""><button class="retake">📷 إعادة</button>`; }
+}
+$("mShot").onclick=()=>openCamera("meal");
+$("mCamBtn").onclick=()=>openCamera("meal");
+$("mGalBtn").onclick=()=>{ camTarget="meal"; $("filePick").click(); };
+$("mLabelBtn").onclick=()=>openCamera("label");
+
+/* ================= navigation ================= */
+function show(t){
+  if(!diary && t!=="settings") t="settings";
+  curTab=t;
+  document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hide", s.id!=="tab-"+t));
+  document.querySelectorAll("#nav .tab").forEach(b=>b.classList.toggle("on", b.dataset.t===t || (t==="report"&&b.dataset.t==="analysis")));
+  $("pageTitle").textContent=TITLES[t];
+  $("banner").classList.toggle("hide", t!=="home");
+  ({home:renderHome, log:renderLog, analysis:renderAnalysis, settings:renderSettings, meal:()=>{ if(!meal) newMeal(); }, dose:prepDose}[t]||(()=>{}))();
+  window.scrollTo(0,0);
+}
+$("nav").onclick = e => { const b=e.target.closest(".tab"); if(b) show(b.dataset.t); };
+$("fab").onclick = () => { if(diary) $("sheet").classList.remove("hide"); else show("settings"); };
+$("sheet").onclick = e => { if(e.target.id==="sheet") $("sheet").classList.add("hide"); };
+document.addEventListener("click", e => { const g=e.target.closest("[data-go]"); if(!g) return; $("sheet").classList.add("hide");
+  if(g.dataset.go==="meal") meal=null; show(g.dataset.go); });
+
+/* ================= HOME ================= */
+const latestCgm = () => cgm[cgm.length-1]||null;
+const bgClass = v => v<70?"low":v>180?"high":"ok";
+function renderHome(){
+  const L=latestCgm(), now=Date.now();
+  if(L){ $("hBg").textContent=L.v; $("hArrow").textContent=ARROWS[L.trend]||""; $("hHero").className="hero "+bgClass(L.v);
+    $("hAge").textContent=`آخر قراءة ${fmtH(L.t)} · قبل ${Math.round((now-L.t)/MIN)} دقيقة`; }
+  else { $("hHero").className="hero"; $("hAge").textContent="لا توجد قراءات Dexcom بعد"; }
+  $("hIob").textContent = r1(iobAt(now));
+  const start = new Date(fmtD(now)+"T00:00:00+03:00").getTime();
+  const tm = diary.meals.filter(m=>m.time>=start), td = diary.doses.filter(d=>d.time>=start);
+  $("hCarbs").textContent = Math.round(tm.reduce((s,m)=>s+(m.carbs||0),0));
+  $("hIns").textContent = r1(td.reduce((s,d)=>s+d.units,0));
+  drawChart($("hChart"), now-DAY, now);
+  const items=[...tm.map(m=>({t:m.time,ic:"🍽️",a:TYPES[m.type],b:`${m.carbs} جم كارب`,c:m.taken?m.taken+" وحدة":"",p:m.photo})),
+               ...td.filter(d=>!d.mealId).map(d=>({t:d.time,ic:d.type==="basal"?"🌙":"💉",a:DTYPES[d.type],b:d.bg!=null?"السكر "+d.bg:"",c:d.units+" وحدة"}))].sort((a,b)=>b.t-a.t);
+  $("hToday").innerHTML = items.length ? items.map(i=>`<div class="row"><span class="ico">${i.ic}</span><div class="grow"><div class="t">${esc(i.a)}</div><div class="s">${esc(i.b)}</div></div><div class="r"><b>${esc(i.c)}</b>${fmtH(i.t)}</div></div>`).join("") : `<div class="empty">ما سجّلت شيء اليوم</div>`;
+  checkMonthly();
+}
+let chartGeo=null;
+function drawChart(c, t0, t1, cur){
+  if(cur===undefined && typeof chartPin!=="undefined" && chartPin && chartPin.t>=t0) cur=chartPin;
+  const dpr=window.devicePixelRatio||1, W=c.clientWidth, Hh=c.clientHeight; if(!W) return; c.width=W*dpr; c.height=Hh*dpr;
+  const g=c.getContext("2d"); g.scale(dpr,dpr); const st=getComputedStyle(document.documentElement), col=n=>st.getPropertyValue(n).trim();
+  const pts=cgm.filter(p=>p.t>=t0&&p.t<=t1);
+  const pad={l:30,r:22,t:14,b:22}, maxV=Math.max(250,...pts.map(p=>p.v)), minV=40;
+  const x=ms=>pad.l+(ms-t0)/(t1-t0)*(W-pad.l-pad.r), y=v=>pad.t+(1-(v-minV)/(maxV-minV))*(Hh-pad.t-pad.b);
+  g.fillStyle=col("--ok-soft"); g.fillRect(pad.l,y(180),W-pad.l-pad.r,y(70)-y(180));
+  g.fillStyle=col("--muted"); g.font="11px "+getComputedStyle(document.body).fontFamily; g.textAlign="right";
+  [70,180].forEach(v=>g.fillText(v,pad.l-6,y(v)+4)); g.textAlign="center";
+  for(let i=0;i<=4;i++){ const ms=t0+(t1-t0)*i/4; g.fillText(fmtH(ms),x(ms),Hh-4); }
+  g.lineWidth=2.5; g.lineJoin="round";
+  for(let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i]; if(b.t-a.t>16*MIN) continue;
+    g.strokeStyle=col(b.v<70?"--low":b.v>180?"--high":"--ok"); g.beginPath(); g.moveTo(x(a.t),y(a.v)); g.lineTo(x(b.t),y(b.v)); g.stroke(); }
+  g.fillStyle=col("--accent");
+  diary.meals.filter(m=>m.time>=t0&&m.time<=t1).forEach(m=>{ g.beginPath(); g.arc(x(m.time),pad.t-4,5,0,7); g.fill(); });
+  diary.doses.filter(d=>d.time>=t0&&d.time<=t1).forEach(d=>{ const X=x(d.time), Y=Hh-pad.b-6; g.beginPath();
+    if(d.type==="basal"){ g.moveTo(X,Y-6);g.lineTo(X+5,Y);g.lineTo(X,Y+6);g.lineTo(X-5,Y); } else { g.moveTo(X,Y-6);g.lineTo(X+5,Y+4);g.lineTo(X-5,Y+4); } g.fill(); });
+  if(cur){ const X=x(cur.t), Y=y(cur.v);
+    g.strokeStyle=col("--muted"); g.lineWidth=1; g.setLineDash([4,4]); g.beginPath(); g.moveTo(X,pad.t); g.lineTo(X,Hh-pad.b); g.stroke(); g.setLineDash([]);
+    g.fillStyle=col(cur.v<70?"--low":cur.v>180?"--high":"--ok"); g.strokeStyle=col("--card"); g.lineWidth=3;
+    g.beginPath(); g.arc(X,Y,7,0,7); g.fill(); g.stroke(); }
+  chartGeo={c,t0,t1,pts,W,Hh,pad,x,y};
+  if(cur && cur===chartPin && window.placeTip) requestAnimationFrame(()=>placeTip(chartPin));
+}
+/* ---- touch / mouse readout on the chart (click / tap pins it) ---- */
+let chartPin=null;
+(function(){
+  const c=$("hChart"), tip=$("hTip"); let hideT=null, last=null, downAt=null;
+  function nearest(ms){ const P=chartGeo?.pts||[]; if(!P.length) return null;
+    let lo=0, hi=P.length-1; while(lo<hi){ const m=(lo+hi)>>1; if(P[m].t<ms) lo=m+1; else hi=m; }
+    const cand=[P[lo-1],P[lo]].filter(Boolean).sort((a,b)=>Math.abs(a.t-ms)-Math.abs(b.t-ms))[0];
+    return cand && Math.abs(cand.t-ms)<=30*MIN ? cand : null; }
+  function pointAt(e){ if(!chartGeo) return null; const {t0,t1,W,pad}=chartGeo, r=c.getBoundingClientRect(), mx=e.clientX-r.left;
+    return nearest(Math.min(t1,Math.max(t0,t0+(mx-pad.l)/(W-pad.l-pad.r)*(t1-t0)))); }
+  window.placeTip=function(p){
+    if(!p||!chartGeo){ tip.classList.add("hide"); return; }
+    const {W,x,y}=chartGeo, pinned=chartPin&&chartPin.t===p.t;
+    tip.innerHTML=`<span class="v" style="color:${p.v<70?"var(--low)":p.v>180?"var(--high)":"var(--ok)"}">${p.v}</span><span class="a">${ARROWS[p.trend]||""}</span><small>${pinned?"📌 ":""}${fmtH(p.t)}${fmtD(p.t)!==fmtD(Date.now())?" · أمس":""}</small>`;
+    tip.classList.remove("hide");
+    const tw=tip.offsetWidth, th=tip.offsetHeight, X=Math.min(Math.max(x(p.t),tw/2+2),W-tw/2-2);
+    let top=y(p.v)-th-14; if(top<0) top=y(p.v)+14;
+    tip.style.left=X+"px"; tip.style.top=top+"px";
+  };
+  function show(p){ if(!p){ if(!chartPin) hide(0); return; } clearTimeout(hideT); last=p; drawChart(c,chartGeo.t0,chartGeo.t1,p); placeTip(p); }
+  function hide(delay){ clearTimeout(hideT); hideT=setTimeout(()=>{ if(chartPin) return; tip.classList.add("hide"); if(chartGeo) drawChart(c,chartGeo.t0,chartGeo.t1); }, delay); }
+  function pin(p){ chartPin=p; show(p); }
+  function unpin(){ chartPin=null; tip.classList.add("hide"); if(chartGeo) drawChart(c,chartGeo.t0,chartGeo.t1); }
+  c.addEventListener("pointerdown", e=>{ downAt={x:e.clientX,y:e.clientY,type:e.pointerType}; if(e.pointerType!=="mouse"){ const p=pointAt(e); if(p) show(p); } });
+  c.addEventListener("pointermove", e=>{ if(chartPin && (e.pointerType==="mouse" || !downAt)) return; const p=pointAt(e); if(p) show(p); });
+  c.addEventListener("pointerup", e=>{
+    const p=pointAt(e) || last; const moved=downAt && Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>8; downAt=null;
+    if(!p) return;
+    if(chartPin && chartPin.t===p.t && !moved) unpin();   // tap the same spot again = unpin
+    else pin(p);                                           // click / tap / finish a drag = pin here
+  });
+  c.addEventListener("pointerleave", e=>{ if(!chartPin) hide(e.pointerType==="mouse"?0:1500); });
+  c.addEventListener("pointercancel", ()=>{ downAt=null; if(!chartPin) hide(800); });
+  document.addEventListener("pointerdown", e=>{ if(chartPin && !e.target.closest(".chartwrap")) unpin(); });
+})();
+
+/* ================= MEAL ================= */
+function newMeal(){
+  const now=Date.now();
+  meal = {id:uid(), time:now, type:guessType(now), items:[], carbs:0, low:null, high:null, confidence:"", notes:"", photoFile:null, labelFile:null, tags:[]};
+  segSet($("mType"), meal.type); [...$("mTags").children].forEach(c=>c.classList.remove("on"));
+  $("mShot").innerHTML=`<span class="big">📷</span><b>اضغط هنا لفتح الكاميرا</b><span class="sub">تنفتح الكاميرا داخل الموقع</span>`;
+  $("mLabelThumb").classList.add("hide"); $("mLabelBtn").textContent="🏷️ أضف صورة ملصق القيمة الغذائية (اختياري)";
+  ["mDesc","mTaken","mFavName"].forEach(i=>$(i).value=""); $("mTaken").dataset.touched=""; $("mSaveFav").checked=false; $("mFavName").classList.add("hide");
+  ["mItemsCard","mDoseCard","mAiNote"].forEach(i=>$(i).classList.add("hide"));
+  $("mTime").value=localInput(now);
+  $("mBg").value = ""; $("mBg").dataset.touched=""; fillMealBg();
+  refreshCgm().then(fillMealBg);   // pull the newest reading, then re-check
+  $("mFavWrap").classList.toggle("hide", !diary.favorites.length);
+  $("mFavs").innerHTML = diary.favorites.map(f=>`<button class="chip" data-id="${f.id}">${esc(f.name)} · ${Math.round(f.carbs)}g</button>`).join("");
+}
+
+/* use the latest Dexcom reading only if it is 5 minutes old or less */
+const FRESH = 5*MIN;
+function fillMealBg(){
+  if(!meal) return;
+  const L=latestCgm(), now=Date.now(), age=L?Math.round((now-L.t)/MIN):null;
+  if(L && now-L.t<=FRESH){
+    if(!$("mBg").dataset.touched){ $("mBg").value=L.v; $("mBg").dispatchEvent(new Event("input")); $("mBg").dataset.touched=""; }
+    $("mBgNote").innerHTML=`<span class="okc">✓ أخذتها من Dexcom (قبل ${age} دقيقة)</span> — تقدر تعدّلها`;
+  } else {
+    $("mBgNote").textContent = L ? `اكتب القراءة من تطبيق ONE+ الحين. (آخر قراءة وصلت الموقع: ${L.v} قبل ${age} دقيقة، وهي قديمة)` : "اكتب القراءة من تطبيق ONE+ الحين";
+  }
+}
+$("mBg").addEventListener("input", e=>{ if(e.isTrusted) e.target.dataset.touched="1"; });
+$("mType").addEventListener("change",()=>{ meal.type=segVal($("mType")); updateMealDose(); });
+$("mTags").addEventListener("change",()=>{ meal.tags=tagVals($("mTags")); });
+$("mFavs").onclick = e => { const c=e.target.closest(".chip"); if(!c) return; const f=diary.favorites.find(x=>x.id===c.dataset.id); if(!f) return;
+  [...$("mFavs").children].forEach(x=>x.classList.toggle("on",x===c));
+  meal.items=structuredClone(f.items); $("mDesc").value=f.desc||f.name; meal.confidence="محفوظة"; meal.low=meal.high=null; meal.notes=""; showItems(); };
+$("mSaveFav").onchange = e => $("mFavName").classList.toggle("hide", !e.target.checked);
+
+$("btnAnalyze").onclick = async () => {
+  if(!CFG.key) return toast("أضف مفتاح Claude من الإعدادات");
+  const desc=$("mDesc").value.trim();
+  if(!meal.photoFile && !meal.labelFile && !desc) return toast("صوّر الوجبة أو اكتب وصفها");
+  if(num($("mBg").value)==null){ $("mBg").focus(); return toast("اكتب سكرك الحالي أولاً"); }
+  const btn=$("btnAnalyze"); btn.disabled=true; btn.innerHTML='<span class="spin"></span> يحلل الوجبة…';
+  try{
+    const content=[];
+    if(meal.photoFile){ const s=await shrink(meal.photoFile); content.push({type:"text",text:"Meal photo:"},{type:"image",source:{type:"base64",media_type:"image/jpeg",data:s.b64}}); }
+    if(meal.labelFile){ const s=await shrink(meal.labelFile,1400,0.85); content.push({type:"text",text:"Nutrition label photo:"},{type:"image",source:{type:"base64",media_type:"image/jpeg",data:s.b64}}); }
+    content.push({type:"text",text:`Meal type: ${meal.type}. Description from the person: ${desc||"(none)"}`});
+    const j = parseJson(await claude(content, CARB_SYSTEM));
+    meal.items = (j.items||[]).map(i=>({name:i.name, grams:Math.round(+i.grams||0), carbs:Math.round(+i.carbs||0)}));
+    meal.low=j.low; meal.high=j.high; meal.confidence={high:"عالية",medium:"متوسطة",low:"منخفضة"}[j.confidence]||j.confidence; meal.notes=j.notes||"";
+    showItems(); $("mItemsCard").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){ toast("خطأ من Claude: "+e.message,6000); }
+  finally{ btn.disabled=false; btn.textContent="✨ احسب الكارب وجرعة الإنسولين المقترحة"; }
+};
+$("btnManual").onclick = () => { if(!meal.items.length) meal.items=[{name:$("mDesc").value.trim()||"الوجبة",grams:0,carbs:0}]; meal.confidence="يدوي"; showItems(); $("mItemsDet").open=true; $("mCarbs").focus(); };
+$("btnAddItem").onclick = () => { meal.items.push({name:"",grams:0,carbs:0}); showItems(); };
+function showItems(){
+  $("mItemsCard").classList.remove("hide"); $("mDoseCard").classList.remove("hide");
+  $("mItems").innerHTML = meal.items.map((it,i)=>`<div class="irow" data-i="${i}"><input data-k="name" value="${esc(it.name)}"><input type="text" data-num lang="en" dir="ltr" autocomplete="off" data-k="grams" value="${it.grams}" inputmode="numeric"><input type="text" data-num lang="en" dir="ltr" autocomplete="off" data-k="carbs" value="${it.carbs}" inputmode="numeric"><button class="x" data-del="${i}">×</button></div>`).join("");
+  $("mAiNote").classList.toggle("hide", !meal.notes); $("mAiNote").textContent = "💡 "+meal.notes;
+  recalcCarbs();
+}
+$("mItems").addEventListener("input", e=>{ const r=e.target.closest(".irow"), k=e.target.dataset.k; if(!r||!k) return;
+  meal.items[r.dataset.i][k] = k==="name"?e.target.value:(num(e.target.value)||0); recalcCarbs(); });
+$("mItems").addEventListener("click", e=>{ if(e.target.dataset.del!=null){ meal.items.splice(+e.target.dataset.del,1); showItems(); } });
+function recalcCarbs(){
+  meal.carbs = meal.items.reduce((s,i)=>s+(+i.carbs||0),0);
+  $("mCarbs").value = Math.round(meal.carbs);
+  const cls={"عالية":"ok","متوسطة":"mid","منخفضة":"lowc"}[meal.confidence]||"";
+  $("mMeta").innerHTML = (meal.confidence?`<span class="pill ${cls}">ثقة ${esc(meal.confidence)}</span> `:"") + (meal.low!=null&&meal.high!=null?`<span class="pill">بين ${Math.round(meal.low)} و ${Math.round(meal.high)}</span>`:"");
+  updateMealDose();
+}
+$("mCarbs").oninput = e => { meal.carbs = num(e.target.value)||0; updateMealDose(); };
+["mBg","mTime"].forEach(i=>$(i).addEventListener("input",updateMealDose));
+function updateMealDose(){
+  if(!meal || $("mDoseCard").classList.contains("hide")) return;
+  const bg=num($("mBg").value), ms=fromLocalInput($("mTime").value), d=calcDose(meal.carbs, bg, meal.type, ms);
+  $("mFormula").innerHTML = `
+    🍽️ الأكل: <bdi dir="ltr">${Math.round(meal.carbs)} ÷ ${d.icr} = <b>${r1(d.mealU)}</b></bdi><br>
+    ${bg!=null?`🩸 التصحيح: <bdi dir="ltr">(${bg} − ${d.target}) ÷ ${d.isf} = <b>${r1(d.corrU)}</b></bdi><br>`:`🩸 التصحيح: اكتب السكر الآن<br>`}
+    ⏳ الإنسولين النشط: <b>${d.iob>0.05?"−"+r1(d.iob):"0"}</b><br>
+    = <b>${r1(d.total)}</b> ← مقرّب <b>${d.suggested}</b>${d.capped?` <span class="err">(الحد الأقصى ${diary.settings.maxDose})</span>`:""}`;
+  $("mSuggest").textContent = d.suggested;
+  $("mBgShow").innerHTML = bg!=null ? `🩸 السكر المعتمد في الحساب: <b>${bg}</b> mg/dL <span class="sub">(تغيّره من الخطوة 1)</span>` : `<span class="err">🩸 اكتب سكرك الحالي في الخطوة 1</span>`;
+  if(!$("mTaken").dataset.touched) $("mTaken").value = d.suggested;
+}
+$("mTaken").addEventListener("input", e => e.target.dataset.touched="1");
+
+$("btnSaveMeal").onclick = async () => {
+  const btn=$("btnSaveMeal"); btn.disabled=true; btn.innerHTML='<span class="spin"></span> يحفظ…';
+  try{
+    const ms=fromLocalInput($("mTime").value), bg=num($("mBg").value), units=num($("mTaken").value)||0, d=calcDose(meal.carbs,bg,meal.type,ms);
+    const m = {id:meal.id, time:ms, type:meal.type, desc:$("mDesc").value.trim(), items:meal.items, carbs:Math.round(meal.carbs),
+      carbsLow:meal.low, carbsHigh:meal.high, confidence:meal.confidence, aiNotes:meal.notes, tags:meal.tags,
+      bgBefore:bg, iobAtMeal:r1(d.iob), icrUsed:d.icr, isfUsed:d.isf, targetUsed:d.target, suggested:d.suggested, taken:units,
+      expected3h: bg!=null ? Math.round(bg + (meal.carbs/d.icr - units - d.iob)*d.isf) : null,
+      bg3h:null, photo:null, label:null, doseId:null};
+    if(meal.photoFile){ const s=await shrink(meal.photoFile,640,0.7); m.photo=`log/photos/${m.id}.jpg`; await ghPut(m.photo,s.b64,null,"meal photo"); photoCache[m.photo]=s.url; }
+    if(meal.labelFile){ const s=await shrink(meal.labelFile,900,0.75); m.label=`log/photos/${m.id}_label.jpg`; await ghPut(m.label,s.b64,null,"label photo"); photoCache[m.label]=s.url; }
+    if(units>0){ const dose={id:uid(), time:ms, type:"meal", units, mealId:m.id, bg, note:"", tags:meal.tags}; diary.doses.push(dose); m.doseId=dose.id; }
+    diary.meals.push(m);
+    if($("mSaveFav").checked) diary.favorites.push({id:uid(), name:$("mFavName").value.trim()||m.desc||TYPES[m.type], desc:m.desc, items:structuredClone(m.items), carbs:m.carbs});
+    await saveDiary(); toast("تم حفظ الوجبة ✅"); meal=null; show("home");
+  }catch(e){ toast("فشل الحفظ: "+e.message,6000); }
+  finally{ btn.disabled=false; btn.textContent="حفظ"; }
+};
+
+/* ================= DOSE ================= */
+let pastPhoto=null, doseMode="correction";
+const DHINT={correction:"جرعة الوجبة تنسجل مع الوجبة نفسها من زر 📷 وجبة.", basal:"إبرة اللانتوس (القاعدية).", pastmeal:"🕐 لوجبة أكلتها ونسيت تسجّلها: صورتها، ومتى أكلت، وسكرك قبلها، وكم أخذت."};
+const EMPTY_DSHOT='<span class="big">🍽️</span><b>صورة الأكلة</b><span class="sub">من الكاميرا أو من الصور</span>';
+function prepDose(){
+  segSet($("dType"),"correction"); doseMode="";
+  const now=Date.now(); $("dTime").value=localInput(now); $("dUnits").value=""; $("dUnits").dataset.touched=""; $("dNote").value="";
+  $("dDesc").value=""; pastPhoto=null; $("dShot").innerHTML=EMPTY_DSHOT; $("dBg").dataset.touched="";
+  [...$("dTags").children].forEach(c=>c.classList.remove("on"));
+  applyDoseMode();
+}
+function applyDoseMode(){
+  const t=segVal($("dType")), past=t==="pastmeal", now=Date.now(), changed=t!==doseMode; doseMode=t;
+  $("dCard").classList.toggle("past",past);
+  ["dgPhoto","dgDesc"].forEach(i=>$(i).classList.toggle("hide",!past));
+  $("dHint").textContent=DHINT[t];
+  $("dUnitsLbl").textContent = past ? "💉 كم وحدة أخذت للوجبة؟ (اكتب 0 إذا ما أخذت)" : "الوحدات";
+  $("dBgLbl").textContent    = past ? "🩸 كم كان سكرك قبل الأكل؟" : "السكر (اختياري)";
+  $("dTimeLbl").textContent  = past ? "🕐 متى أكلت؟" : "الوقت";
+  $("dBgNote").classList.toggle("hide",!past);
+  if(changed){
+    $("dBg").dataset.touched=""; $("dUnits").dataset.touched=past?"1":""; if(past) $("dUnits").value="";
+    $("dTime").value = localInput(past ? now-30*MIN : now);
+    if(!past){ const L=latestCgm(); $("dBg").value = L&&now-L.t<=FRESH ? L.v : ""; }
+  }
+  if(past) fillPastBg();
+  updateDoseFormula();
+}
+function fillPastBg(){
+  const t=fromLocalInput($("dTime").value), p=bgAt(t,10*MIN);
+  if(p){ if(!$("dBg").dataset.touched) $("dBg").value=p.v; $("dBgNote").innerHTML=`<span class="okc">✓ من Dexcom الساعة ${fmtH(p.t)}</span> — تقدر تعدّلها`; }
+  else { if(!$("dBg").dataset.touched) $("dBg").value=""; $("dBgNote").textContent="ما لقيت قراءة Dexcom في هذا الوقت، اكتبها إذا تعرفها."; }
+  $("dgSave").querySelector("button").textContent="حفظ";
+}
+$("dBg").addEventListener("input", e=>{ if(e.isTrusted) e.target.dataset.touched="1"; });
+$("dTime").addEventListener("input", ()=>{ if(doseMode==="pastmeal") fillPastBg(); });
+$("dShot").onclick=()=>openCamera("past"); $("dCamBtn").onclick=()=>openCamera("past");
+$("dGalBtn").onclick=()=>{ camTarget="past"; $("filePick").click(); };
+$("dType").addEventListener("change",applyDoseMode); ["dBg","dTime"].forEach(i=>$(i).addEventListener("input",updateDoseFormula));
+function updateDoseFormula(){
+  const t=segVal($("dType")), bg=num($("dBg").value), el=$("dFormula");
+  if(t!=="correction"||bg==null){ el.classList.add("hide"); return; }
+  const d=calcDose(0,bg,"lunch",fromLocalInput($("dTime").value));
+  el.classList.remove("hide");
+  el.innerHTML=`المقترح للتصحيح: <b>${d.suggested} وحدة</b><br><span style="font-size:12px">التصحيح: <bdi dir="ltr">(${bg} − ${d.target}) ÷ ${d.isf} = ${r1(d.corrU)}</bdi><br>ناقص الإنسولين النشط: <bdi dir="ltr">${r1(d.iob)}</bdi></span>`;
+  if(!$("dUnits").dataset.touched) $("dUnits").value=d.suggested||"";
+}
+$("dUnits").addEventListener("input", e => e.target.dataset.touched="1");
+$("btnSaveDose").onclick = async () => {
+  if(segVal($("dType"))==="pastmeal") return savePastMeal();
+  const units=num($("dUnits").value); if(!units) return toast("اكتب عدد الوحدات");
+  diary.doses.push({id:uid(), time:fromLocalInput($("dTime").value), type:segVal($("dType")), units, bg:num($("dBg").value), note:$("dNote").value.trim(), tags:tagVals($("dTags"))});
+  await saveDiary(); toast("تم حفظ الجرعة ✅"); show("home");
+};
+
+
+/* ---- "وجبة سابقة": a meal you forgot to log ---- */
+async function savePastMeal(){
+  const units=num($("dUnits").value), desc=$("dDesc").value.trim();
+  if(!pastPhoto && !desc) return toast("أضف صورة أو وصف للوجبة");
+  if(units==null){ $("dUnits").focus(); return toast("اكتب كم وحدة أخذت (0 إذا ما أخذت)"); }
+  const btn=$("btnSaveDose"); btn.disabled=true; btn.innerHTML='<span class="spin"></span> يحفظ…';
+  try{
+    const time=fromLocalInput($("dTime").value), bg=num($("dBg").value), type=guessType(time), s=diary.settings, iob=iobAt(time), photo=pastPhoto;
+    const m={id:uid(), time, type, desc, items:[], carbs:0, carbsLow:null, carbsHigh:null, confidence:"", aiNotes:"", tags:tagVals($("dTags")),
+      bgBefore:bg, iobAtMeal:r1(iob), icrUsed:s.icr[type], isfUsed:s.isf, targetUsed:s.target, suggested:null, taken:units,
+      expected3h:null, bg3h:null, photo:null, label:null, doseId:null, loggedLate:true};
+    if(photo){ const sh=await shrink(photo,640,0.7); m.photo=`log/photos/${m.id}.jpg`; await ghPut(m.photo,sh.b64,null,"meal photo"); photoCache[m.photo]=sh.url; }
+    if(units>0){ const d={id:uid(), time, type:"meal", units, mealId:m.id, bg, note:"وجبة سابقة", tags:m.tags}; diary.doses.push(d); m.doseId=d.id; }
+    diary.meals.push(m); fillFollowups();
+    await saveDiary(); toast("تم حفظ الوجبة السابقة ✅"); show("home");
+    if(CFG.key) estimatePastCarbs(m, photo);
+  }catch(e){ toast("فشل الحفظ: "+e.message,6000); }
+  finally{ btn.disabled=false; btn.textContent="حفظ"; }
+}
+/* after saving, Claude estimates the carbs in the background so the meal counts in the monthly analysis */
+async function estimatePastCarbs(m, photo){
+  try{
+    const content=[];
+    if(photo){ const sh=await shrink(photo); content.push({type:"text",text:"Meal photo:"},{type:"image",source:{type:"base64",media_type:"image/jpeg",data:sh.b64}}); }
+    content.push({type:"text",text:`Meal type: ${m.type}. Description from the person: ${m.desc||"(none)"}`});
+    const j=parseJson(await claude(content, CARB_SYSTEM));
+    m.items=(j.items||[]).map(i=>({name:i.name, grams:Math.round(+i.grams||0), carbs:Math.round(+i.carbs||0)}));
+    m.carbs=Math.round(m.items.reduce((a,i)=>a+i.carbs,0)); m.carbsLow=j.low; m.carbsHigh=j.high;
+    m.confidence={high:"عالية",medium:"متوسطة",low:"منخفضة"}[j.confidence]||j.confidence; m.aiNotes=j.notes||"";
+    if(m.bgBefore!=null){
+      m.suggested=roundStep(Math.max(0, m.carbs/m.icrUsed + (m.bgBefore-m.targetUsed)/m.isfUsed - m.iobAtMeal), diary.settings.step);
+      m.expected3h=Math.round(m.bgBefore+(m.carbs/m.icrUsed-(m.taken||0)-(m.iobAtMeal||0))*m.isfUsed);
+    }
+    await saveDiary(); toast(`✨ Claude حسب كارب الوجبة السابقة: ${m.carbs} جم`,4000);
+    if(curTab==="home") renderHome(); if(curTab==="log") renderLog();
+  }catch(e){ toast("ما قدرت أحسب كارب الوجبة السابقة: "+e.message,5000); }
+}
+/* ================= 3h follow-up ================= */
+function fillFollowups(){
+  let changed=false; const now=Date.now();
+  for(const m of diary.meals){
+    if(m.bg3h!=null || now-m.time<3*H) continue;
+    const p=bgAt(m.time+3*H); if(p){ m.bg3h=p.v; m.bg3hTime=p.t; changed=true; }
+    if(m.bgBefore==null){ const b=bgAt(m.time); if(b){ m.bgBefore=b.v; m.bgBeforeFromCgm=true; changed=true; } }
+    if(m.expected3h==null && m.carbs>0 && m.bgBefore!=null && m.icrUsed && m.isfUsed){ m.expected3h=Math.round(m.bgBefore+(m.carbs/m.icrUsed-(m.taken||0)-(m.iobAtMeal||0))*m.isfUsed); changed=true; }
+  }
+  return changed;
+}
+
+/* ================= LOG ================= */
+function renderLog(){
+  const ev=[...diary.meals.map(m=>({k:"m",t:m.time,o:m})),...diary.doses.filter(d=>!d.mealId).map(d=>({k:"d",t:d.time,o:d}))].sort((a,b)=>b.t-a.t).slice(0,200);
+  if(!ev.length){ $("logList").innerHTML=`<div class="card"><div class="empty">السجل فاضي — ابدأ بإضافة وجبة أو جرعة</div></div>`; return; }
+  let html="", day="";
+  for(const e of ev){
+    const d=fmtDay(e.t); if(d!==day){ if(day) html+="</div>"; html+=`<div class="day-h">${esc(d)}</div><div class="card" style="padding:4px 16px">`; day=d; }
+    if(e.k==="m"){ const m=e.o, diff=m.bg3h!=null&&m.expected3h!=null?m.bg3h-m.expected3h:null;
+      html+=`<div class="row" data-m="${m.id}"><img class="ico" data-p="${esc(m.photo||"")}" alt="">
+        <div class="grow"><div class="t">${TYPES[m.type]}${m.loggedLate?`<span class="tag">🕐 سابقة</span>`:""}${(m.tags||[]).map(t=>`<span class="tag">${TAGS[t]}</span>`).join("")}</div>
+        <div class="s">${m.carbs} جم كارب · قبل ${m.bgBefore??"–"} · بعد 3س ${m.bg3h??"⏳"}${diff!=null?` <bdi dir="ltr">(${diff>0?"+":""}${diff})</bdi>`:""}</div>
+        <div class="s">${esc(m.desc||m.items.map(i=>i.name).join("، "))}</div></div>
+        <div class="r"><b>${m.taken??"–"} وحدة</b>${fmtH(m.time)}<br><button class="link" style="color:var(--low);font-size:12px;padding:0" data-delm="${m.id}">حذف</button></div></div>`;
+    } else { const d=e.o;
+      html+=`<div class="row"><span class="ico">${d.type==="basal"?"🌙":"💉"}</span><div class="grow"><div class="t">${DTYPES[d.type]}${(d.tags||[]).map(t=>`<span class="tag">${TAGS[t]}</span>`).join("")}</div>
+        <div class="s">${d.bg!=null?"السكر "+d.bg:""} ${esc(d.note||"")}</div></div>
+        <div class="r"><b>${d.units} وحدة</b>${fmtH(d.time)}<br><button class="link" style="color:var(--low);font-size:12px;padding:0" data-deld="${d.id}">حذف</button></div></div>`; }
+  }
+  $("logList").innerHTML = html+"</div>";
+  for(const img of $("logList").querySelectorAll("img[data-p]")){ if(img.dataset.p) ghBlobUrl(img.dataset.p).then(u=>{ if(u) img.src=u; }); else img.replaceWith(Object.assign(document.createElement("span"),{className:"ico",textContent:"🍽️"})); }
+}
+$("logList").onclick = async e => {
+  const m=e.target.dataset.delm, d=e.target.dataset.deld;
+  if(m && confirm("حذف هذه الوجبة وجرعتها؟")){ const ml=diary.meals.find(x=>x.id===m); diary.meals=diary.meals.filter(x=>x.id!==m); if(ml?.doseId) diary.doses=diary.doses.filter(x=>x.id!==ml.doseId); }
+  else if(d && confirm("حذف هذه الجرعة؟")) diary.doses=diary.doses.filter(x=>x.id!==d);
+  else return;
+  await saveDiary(); renderLog();
+};
+
+/* ================= ANALYSIS ================= */
+const median = a => { const s=[...a].sort((x,y)=>x-y), n=s.length; return n? (n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2) : null; };
+function analyze(){
+  const s=diary.settings, dia=s.dia, rapid=diary.doses.filter(d=>d.type!=="basal"), tagged=o=>(o.tags||[]).length>0;
+  const isfCases=[];
+  for(const d of rapid.filter(d=>d.type==="correction" && !tagged(d))){
+    const other = rapid.some(o=>o.id!==d.id && o.time>d.time-dia*H && o.time<d.time+3*H);
+    const food  = diary.meals.some(m=>m.time>d.time-2*H && m.time<d.time+3*H);
+    const b0=bgAt(d.time), b3=bgAt(d.time+3*H);
+    if(other||food||!b0||!b3||b0.v<140) continue;
+    const isf=(b0.v-b3.v)/d.units; if(isf>5&&isf<300) isfCases.push(isf);
+  }
+  const isfNew = isfCases.length>=5 ? Math.round(median(isfCases)) : null, isfForIcr = isfNew || s.isf;
+  const icr={}, icrN={};
+  for(const type of Object.keys(TYPES)){
+    const cases=[];
+    for(const m of diary.meals.filter(m=>m.type===type && !tagged(m) && m.carbs>=10 && m.taken>0)){
+      const b0 = m.bgBefore ?? bgAt(m.time)?.v, b3 = m.bg3h ?? bgAt(m.time+3*H)?.v;
+      if(b0==null||b3==null||b0<70||b0>250) continue;
+      const extra = rapid.some(o=>o.id!==m.doseId && o.time>m.time-dia*H && o.time<m.time+3*H);
+      const otherFood = diary.meals.some(o=>o.id!==m.id && o.time>m.time-1*H && o.time<m.time+3*H);
+      if(extra||otherFood) continue;
+      const needed = m.taken + (b3 - s.target)/isfForIcr, forCarbs = needed - (b0 - s.target)/isfForIcr;
+      if(forCarbs<=0.3) continue;
+      const r = m.carbs/forCarbs; if(r>2&&r<60) cases.push(r);
+    }
+    icrN[type]=cases.length; icr[type]= cases.length>=5 ? Math.round(median(cases)*2)/2 : null;
+  }
+  const first = Math.min(...[...diary.meals,...diary.doses].map(x=>x.time), cgm[0]?.t ?? Infinity);
+  return {isf:isfNew, isfN:isfCases.length, icr, icrN, days: isFinite(first)? Math.floor((Date.now()-first)/DAY) : 0};
+}
+function suggestions(a){
+  const s=diary.settings, out=[];
+  if(a.isf && Math.abs(a.isf-s.isf)/s.isf>=0.05) out.push({k:"isf", label:"حساسية الإنسولين", from:s.isf, to:a.isf, n:a.isfN});
+  for(const t of Object.keys(TYPES)) if(a.icr[t] && Math.abs(a.icr[t]-s.icr[t])/s.icr[t]>=0.05) out.push({k:"icr."+t, label:"كارب "+TYPES[t], from:R(s.icr[t]), to:R(a.icr[t]), val:a.icr[t], n:a.icrN[t]});
+  return out;
+}
+function applySug(list){
+  const s=diary.settings, rec={date:Date.now(), changes:[]};
+  for(const x of list){ if(x.k==="isf"){ rec.changes.push(`حساسية الإنسولين ${s.isf} ← ${x.to}`); s.isf=x.to; }
+    else { const t=x.k.split(".")[1]; rec.changes.push(`كارب ${TYPES[t]} ${R(s.icr[t])} ← ${R(x.val)}`); s.icr[t]=x.val; } }
+  s.history.push(rec); s.lastAnalysis=Date.now();
+}
+const sugTable = list => `<table><tr><th></th><th>الحالي</th><th>الجديد</th><th>حالات</th></tr>${list.map(x=>`<tr><td>${x.label}</td><td>${x.from}</td><td><b>${x.to}</b></td><td>${x.n}</td></tr>`).join("")}</table>`;
+function checkMonthly(){
+  const s=diary.settings, a=analyze(); $("banner").innerHTML="";
+  if(a.days<30 || Date.now()-(s.lastAnalysis||0) < 30*DAY) return;
+  const list=suggestions(a);
+  if(!list.length){ s.lastAnalysis=Date.now(); saveDiary(); return; }
+  $("banner").innerHTML = `<div class="banner"><h2>🔔 تحديث أرقامك الشهري</h2><div style="font-size:14px;opacity:.9">حسبتها من بياناتك في آخر ${a.days} يوم:</div>${sugTable(list)}
+    <div class="acts"><button class="btn sm" id="bApply" style="width:100%">اعتماد</button><button class="btn ghost sm" id="bLater" style="width:100%">بعد شهر</button></div></div>`;
+  $("bApply").onclick=async()=>{ applySug(list); await saveDiary(); $("banner").innerHTML=""; toast("تم تحديث الأرقام ✅"); };
+  $("bLater").onclick=async()=>{ s.lastAnalysis=Date.now(); await saveDiary(); $("banner").innerHTML=""; };
+}
+let lastAn=null;
+function renderAnalysis(){
+  const a=analyze(), s=diary.settings; lastAn=a;
+  $("aInfo").innerHTML = `عندك بيانات ${a.days} يوم. التحديث الشهري التالي: <bdi dir="ltr">${s.lastAnalysis?fmtD(s.lastAnalysis+30*DAY):"بعد اكتمال 30 يوم"}</bdi>`;
+  const rows=[`<tr><td>حساسية الإنسولين</td><td>${s.isf}</td><td><b>${a.isf??"—"}</b></td><td>${a.isfN}${a.isfN<5?" <span class='sub'>من 5</span>":""}</td></tr>`,
+    ...Object.keys(TYPES).map(t=>`<tr><td>كارب ${TYPES[t]}</td><td>${R(s.icr[t])}</td><td><b>${a.icr[t]?R(a.icr[t]):"—"}</b></td><td>${a.icrN[t]}${a.icrN[t]<5?" <span class='sub'>من 5</span>":""}</td></tr>`)];
+  const list=suggestions(a);
+  $("aOut").innerHTML = `<table><tr><th></th><th>الحالي</th><th>المحسوب</th><th>حالات</th></tr>${rows.join("")}</table>
+    ${list.length?`<div style="margin-top:12px"><button class="btn ok sm" id="aApply" style="width:100%">اعتماد المحسوب</button></div>`:""}
+    <div class="sub" style="margin-top:10px">يحتاج كل رقم 5 حالات "نظيفة" على الأقل: بدون مرض أو توتر أو نوم قليل، وبدون أكل أو إنسولين ثاني خلال 3 ساعات.</div>`;
+  if(list.length) $("aApply").onclick=async()=>{ if(!confirm("اعتماد الأرقام الجديدة؟")) return; applySug(list); await saveDiary(); renderAnalysis(); toast("تم ✅"); };
+  const done=diary.meals.filter(m=>m.bg3h!=null&&m.expected3h!=null);
+  if(done.length){ const byMonth={};
+    for(const m of done){ const k=fmtD(m.time).slice(0,7); (byMonth[k]||=[]).push(Math.abs(m.bg3h-m.expected3h)); }
+    $("aAcc").innerHTML=`<table><tr><th>الشهر</th><th>وجبات</th><th>متوسط الفرق</th><th>ضمن ±30</th></tr>${Object.entries(byMonth).sort().reverse().map(([k,v])=>
+      `<tr><td><bdi dir="ltr">${k}</bdi></td><td>${v.length}</td><td>${Math.round(v.reduce((a,b)=>a+b,0)/v.length)}</td><td>${Math.round(v.filter(x=>x<=30).length/v.length*100)}%</td></tr>`).join("")}</table>
+      <div class="sub" style="margin-top:8px">كل ما قلّ الفرق، صارت تقديراتك وأرقامك أدق.</div>`; }
+  else $("aAcc").innerHTML=`<div class="empty">تظهر بعد أول وجبة يمر عليها 3 ساعات</div>`;
+  $("aHist").innerHTML = s.history.length ? s.history.slice().reverse().map(h=>`<div class="row"><div class="grow"><div class="s" style="white-space:normal">${h.changes.map(esc).join("، ")}</div></div><div class="r"><bdi dir="ltr">${fmtD(h.date)}</bdi></div></div>`).join("") : `<div class="empty">ما تغيّر شيء بعد</div>`;
+}
+$("btnAnalyzeNow").onclick=()=>{ renderAnalysis(); toast("تم الحساب"); };
+$("btnExplain").onclick=async()=>{
+  if(!CFG.key) return toast("أضف مفتاح Claude من الإعدادات");
+  const a=lastAn||analyze(), s=diary.settings, since=Date.now()-30*DAY;
+  const meals=diary.meals.filter(m=>m.time>since).map(m=>({type:m.type,hour:riyadhHour(m.time),carbs:m.carbs,bg0:m.bgBefore,units:m.taken,bg3h:m.bg3h,expected:m.expected3h,tags:m.tags}));
+  const doses=diary.doses.filter(d=>d.time>since&&!d.mealId).map(d=>({type:d.type,hour:riyadhHour(d.time),units:d.units,bg:d.bg,tags:d.tags}));
+  const btn=$("btnExplain"); btn.disabled=true; btn.innerHTML='<span class="spin" style="border-color:#8886;border-top-color:var(--text)"></span>';
+  try{ const t = await claude([{type:"text",text:JSON.stringify({settings:{icr:s.icr,isf:s.isf,target:s.target},computed:a,last30days:{meals,doses},cgmStats:cgmStats(since,Date.now())})}],
+    "You help a person with type 1 diabetes understand their own logged data. Write in clear Saudi-friendly Arabic, short paragraphs, no markdown. Explain what the computed ratios mean, patterns by meal type and time of day, how reliable the numbers are given the case counts, and what to discuss with their doctor. Do not invent numbers that are not in the data.",1500);
+    $("aExplain").textContent=t; $("aExplain").classList.remove("hide"); }
+  catch(e){ toast("خطأ: "+e.message,6000); }
+  finally{ btn.disabled=false; btn.textContent="✨ اشرح لي"; }
+};
+
+/* ================= REPORT ================= */
+function cgmStats(t0,t1){
+  const v=cgm.filter(p=>p.t>=t0&&p.t<t1).map(p=>p.v); if(!v.length) return null;
+  const avg=v.reduce((a,b)=>a+b,0)/v.length, pct=f=>Math.round(v.filter(f).length/v.length*1000)/10;
+  const sd=Math.sqrt(v.reduce((s,x)=>s+(x-avg)**2,0)/v.length);
+  return {n:v.length, avg:Math.round(avg), gmi:r1(3.31+0.02392*avg), cv:Math.round(sd/avg*100), tir:pct(x=>x>=70&&x<=180), below:pct(x=>x<70), vlow:pct(x=>x<54), above:pct(x=>x>180), vhigh:pct(x=>x>250)};
+}
+$("btnReport").onclick=()=>{
+  const t0=new Date(($("rFrom").value||fmtD(Date.now()-30*DAY))+"T00:00:00+03:00").getTime(), t1=new Date(($("rTo").value||fmtD(Date.now()))+"T23:59:59+03:00").getTime();
+  const days=Math.max(1,Math.round((t1-t0)/DAY)), st=cgmStats(t0,t1), s=diary.settings, a=analyze();
+  const ds=diary.doses.filter(d=>d.time>=t0&&d.time<=t1), ms=diary.meals.filter(m=>m.time>=t0&&m.time<=t1);
+  const sum=f=>r1(ds.filter(f).reduce((x,d)=>x+d.units,0)/days);
+  $("rOut").innerHTML=`<div class="title">تقرير السكر</div><div class="sub"><bdi dir="ltr">${fmtD(t0)}</bdi> إلى <bdi dir="ltr">${fmtD(t1)}</bdi></div>
+    <div class="section-h">قراءات Dexcom</div>${st?`<table>
+      <tr><td>متوسط السكر</td><td><b>${st.avg} mg/dL</b></td></tr><tr><td>مؤشر GMI (تقدير التراكمي)</td><td><b>${st.gmi}%</b></td></tr>
+      <tr><td>داخل النطاق 70–180</td><td><b>${st.tir}%</b></td></tr><tr><td>أقل من 70 / أقل من 54</td><td>${st.below}% / ${st.vlow}%</td></tr>
+      <tr><td>أعلى من 180 / أعلى من 250</td><td>${st.above}% / ${st.vhigh}%</td></tr><tr><td>التذبذب CV</td><td>${st.cv}%</td></tr><tr><td>عدد القراءات</td><td>${st.n}</td></tr></table>`:"<div class='empty'>لا توجد قراءات في هذه الفترة</div>"}
+    <div class="section-h">الإنسولين (متوسط يومي)</div><table>
+      <tr><td>وجبات</td><td>${sum(d=>d.type==="meal")} وحدة</td></tr><tr><td>تصحيح</td><td>${sum(d=>d.type==="correction")} وحدة</td></tr>
+      <tr><td>لانتوس</td><td>${sum(d=>d.type==="basal")} وحدة</td></tr><tr><td><b>المجموع</b></td><td><b>${sum(()=>true)} وحدة</b></td></tr>
+      <tr><td>الكارب اليومي</td><td>${Math.round(ms.reduce((x,m)=>x+m.carbs,0)/days)} جم (${ms.length} وجبة)</td></tr></table>
+    <div class="section-h">الأرقام</div><table><tr><th></th><th>الحالي</th><th>المحسوب من البيانات</th></tr>
+      <tr><td>حساسية الإنسولين</td><td>${s.isf}</td><td>${a.isf??"—"} (${a.isfN} حالة)</td></tr>
+      ${Object.keys(TYPES).map(t=>`<tr><td>كارب ${TYPES[t]}</td><td>${R(s.icr[t])}</td><td>${a.icr[t]?R(a.icr[t]):"—"} (${a.icrN[t]} حالة)</td></tr>`).join("")}
+      <tr><td>الهدف</td><td>${s.target}</td><td></td></tr></table>
+    <div class="sub" style="margin-top:12px">${esc(s.insulin)} · مدة العمل ${s.dia} ساعات · أُنشئ <bdi dir="ltr">${fmtT(Date.now())}</bdi></div>`;
+};
+$("btnPrint").onclick=()=>{ if(!$("rOut").querySelector("table")) $("btnReport").click(); setTimeout(()=>window.print(),100); };
+
+/* ================= EXPORT (one file) ================= */
+$("btnExport").onclick=async()=>{
+  const btn=$("btnExport"); btn.disabled=true; btn.innerHTML='<span class="spin" style="border-color:#8886;border-top-color:var(--text)"></span> يجهّز الملف…';
+  try{
+    const img={};
+    for(const m of diary.meals) for(const p of [m.photo,m.label]) if(p&&!img[p]){
+      const r=await gh(p,{raw:true}); if(r.ok){ img[p]="data:image/jpeg;base64,"+b64FromBytes(new Uint8Array(await r.arrayBuffer())); } }
+    const s=diary.settings;
+    const mealsRows=diary.meals.slice().sort((a,b)=>b.time-a.time).map(m=>`<tr>
+      <td>${fmtT(m.time)}<br>${TYPES[m.type]}${(m.tags||[]).map(t=>" · "+TAGS[t]).join("")}</td>
+      <td>${m.photo&&img[m.photo]?`<img src="${img[m.photo]}">`:""}${m.label&&img[m.label]?`<img src="${img[m.label]}">`:""}</td>
+      <td>${esc(m.desc)}<ul>${m.items.map(i=>`<li>${esc(i.name)}: ${i.grams} جم ← ${i.carbs} كارب</li>`).join("")}</ul>${m.aiNotes?`<small>${esc(m.aiNotes)}</small>`:""}</td>
+      <td><b>${m.carbs}</b>${m.carbsLow!=null?`<br><small>بين ${Math.round(m.carbsLow)} و ${Math.round(m.carbsHigh)}</small>`:""}<br><small>${esc(m.confidence||"")}</small></td>
+      <td>${m.bgBefore??"-"}</td><td>${m.suggested} / <b>${m.taken}</b></td><td>${m.bg3h??"-"}<br><small>متوقع ${m.expected3h??"-"}</small></td>
+      <td>${R(m.icrUsed)}<br>حساسية الإنسولين ${m.isfUsed}<br>هدف ${m.targetUsed}</td><td>${m.iobAtMeal}</td></tr>`).join("");
+    const doseRows=diary.doses.slice().sort((a,b)=>b.time-a.time).map(d=>`<tr><td>${fmtT(d.time)}</td><td>${DTYPES[d.type]}</td><td>${d.units}</td><td>${d.bg??"-"}</td><td>${(d.tags||[]).map(t=>TAGS[t]).join("، ")}</td><td>${esc(d.note||"")}</td></tr>`).join("");
+    const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T1D ${fmtD(Date.now())}<\/title>
+<style>body{font-family:"DIN Next LT Arabic","Tajawal",system-ui,Tahoma,sans-serif;margin:20px;color:#111}table{border-collapse:collapse;width:100%;margin-bottom:24px;font-size:13px}th,td{border:1px solid #ddd;padding:6px;vertical-align:top;text-align:right}th{background:#f3f4f8}img{width:110px;border-radius:8px;display:block;margin-bottom:4px}ul{margin:4px 0;padding-inline-start:18px}small{color:#666}<\/style><\/head><body>
+<h1>T1D — كل البيانات</h1><p>تاريخ التصدير: ${fmtT(Date.now())} · ${diary.meals.length} وجبة · ${diary.doses.length} جرعة</p>
+<h2>الإعدادات الحالية</h2><table><tr><th>حساسية الإنسولين</th><th>الهدف</th><th>كارب فطور</th><th>كارب غداء</th><th>كارب عشاء</th><th>كارب خفيفة</th><th>الإنسولين</th><th>مدة العمل</th></tr>
+<tr><td>${s.isf}</td><td>${s.target}</td><td>${R(s.icr.breakfast)}</td><td>${R(s.icr.lunch)}</td><td>${R(s.icr.dinner)}</td><td>${R(s.icr.snack)}</td><td>${esc(s.insulin)}</td><td>${s.dia} س</td></tr></table>
+<h2>الوجبات</h2><table><tr><th>التاريخ والنوع</th><th>الصورة</th><th>المكونات</th><th>الكارب</th><th>السكر قبل</th><th>الجرعة (مقترح/مأخوذ)</th><th>بعد 3 ساعات</th><th>الكارب/حساسية الإنسولين المستخدمة</th><th>إنسولين نشط</th></tr>${mealsRows}</table>
+<h2>كل الجرعات</h2><table><tr><th>التاريخ</th><th>النوع</th><th>الوحدات</th><th>السكر</th><th>علامات</th><th>ملاحظة</th></tr>${doseRows}</table>
+<h2>سجل تغيير الأرقام</h2><ul>${s.history.map(h=>`<li>${fmtD(h.date)}: ${h.changes.map(esc).join("، ")}</li>`).join("")||"<li>لا يوجد</li>"}</ul>
+<script type="application/json" id="raw">${JSON.stringify(diary).replace(/</g,"\\u003c")}<\/script><\/body><\/html>`;
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([html],{type:"text/html"})); a.download=`diabetes-diary-${fmtD(Date.now())}.html`; a.click();
+    toast("تم تحميل الملف ✅");
+  }catch(e){ toast("فشل التصدير: "+e.message,5000); }
+  finally{ btn.disabled=false; btn.textContent="⬇️ تحميل كل بياناتي في ملف واحد"; }
+};
+
+/* ================= SETTINGS ================= */
+function renderSettings(){
+  $("sWelcome").classList.toggle("hide", !!diary); $("sMedH").classList.toggle("hide", !diary); $("sFavBox").classList.toggle("hide", !diary);
+  $("sRepo").value=CFG.repo; $("sGh").value=CFG.gh?"••••••••":""; $("sKey").value=CFG.key?"••••••••":"";
+  $("sMedical").classList.toggle("hide", !diary);
+  if(!diary){ $("sFavs").innerHTML=`<div class="empty">اتصل أولاً</div>`; return; }
+  const s=diary.settings;
+  $("sIcrB").value=s.icr.breakfast; $("sIcrL").value=s.icr.lunch; $("sIcrD").value=s.icr.dinner; $("sIcrS").value=s.icr.snack;
+  $("sIsf").value=s.isf; $("sTarget").value=s.target; $("sDia").value=s.dia; $("sIns").value=s.insulin; $("sStep").value=String(s.step); $("sMax").value=s.maxDose??"";
+  $("sFavs").innerHTML = diary.favorites.length ? diary.favorites.map(f=>`<div class="row"><span class="ico">⭐</span><div class="grow"><div class="t">${esc(f.name)}</div><div class="s">${Math.round(f.carbs)} جم كارب</div></div><button class="link" style="color:var(--low)" data-delf="${f.id}">حذف</button></div>`).join("") : `<div class="empty">احفظ وجبة من شاشة الوجبة</div>`;
+}
+$("sFavs").onclick=async e=>{ const id=e.target.dataset.delf; if(!id) return; diary.favorites=diary.favorites.filter(f=>f.id!==id); await saveDiary(); renderSettings(); };
+$("btnSaveSettings").onclick=async()=>{
+  const s=diary.settings, v=id=>num($(id).value);
+  const vals={b:v("sIcrB"),l:v("sIcrL"),d:v("sIcrD"),sn:v("sIcrS"),isf:v("sIsf"),t:v("sTarget"),dia:v("sDia")};
+  if(Object.values(vals).some(x=>!x||x<=0)) return toast("كل الأرقام لازم تكون أكبر من صفر");
+  const before=JSON.stringify([s.icr,s.isf,s.target]);
+  s.icr={breakfast:vals.b,lunch:vals.l,dinner:vals.d,snack:vals.sn}; s.isf=vals.isf; s.target=vals.t; s.dia=vals.dia;
+  s.insulin=$("sIns").value.trim()||s.insulin; s.step=+$("sStep").value; s.maxDose=v("sMax");
+  if(before!==JSON.stringify([s.icr,s.isf,s.target])) s.history.push({date:Date.now(), changes:["تعديل يدوي: حساسية الإنسولين "+s.isf+"، كارب "+Object.values(s.icr).map(R).join(" / ")+"، الهدف "+s.target]});
+  await saveDiary(); toast("تم حفظ الأرقام ✅");
+};
+$("btnConnect").onclick=async()=>{
+  const repo=$("sRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,"");
+  const gk=$("sGh").value.trim(), ck=$("sKey").value.trim();
+  if(repo) CFG.repo=repo; if(gk&&!gk.startsWith("•")) CFG.gh=gk; if(ck&&!ck.startsWith("•")) CFG.key=ck;
+  store.set("sd_repo",CFG.repo); store.set("sd_gh",CFG.gh); store.set("sd_key",CFG.key);
+  $("sMsg").textContent="⏳ يتصل…";
+  try{ await start(); $("sMsg").innerHTML='<span class="okc">✅ تم الاتصال</span>'; }
+  catch(e){ $("sMsg").innerHTML=`<span class="err">❌ ${esc(e.message)}<br>تأكد من اسم المستودع وأن المفتاح له صلاحية Contents: Read and write</span>`; }
+};
+$("btnLogout").onclick=()=>{ if(!confirm("حذف المفاتيح من هذا الجهاز؟")) return; ["sd_repo","sd_gh","sd_key"].forEach(k=>store.del(k)); CFG={repo:"",gh:"",key:""}; diary=null; show("settings"); toast("تم"); };
+
+/* ================= start ================= */
+async function start(){
+  if(!CFG.repo||!CFG.gh) throw new Error("أدخل اسم المستودع ومفتاح GitHub");
+  await loadAll();
+  if(fillFollowups()) await saveDiary();
+  show("home");
+}
+setInterval(async()=>{ if(!diary) return; await refreshCgm(); if(fillFollowups()) saveDiary(); if(curTab==="home") renderHome(); }, 5*MIN);
+window.addEventListener("resize",()=>{ if(diary&&curTab==="home") drawChart($("hChart"),Date.now()-DAY,Date.now()); });
+(async()=>{ if(CFG.repo&&CFG.gh){ try{ await start(); }catch(e){ show("settings"); $("sMsg").innerHTML=`<span class="err">❌ ${esc(e.message)}</span>`; } } else show("settings"); })();
+</script>
+</body>
+</html>

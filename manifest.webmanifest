@@ -1,0 +1,27 @@
+{
+ "name": "T1D",
+ "short_name": "T1D",
+ "description": "مذكرة السكر الخاصة: الوجبات والجرعات وقراءات Dexcom",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f5f6fa",
+ "theme_color": "#4f46e5",
+ "icons": [
+  {
+   "src": "app-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "app-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
