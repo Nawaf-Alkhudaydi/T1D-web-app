@@ -24,14 +24,15 @@
 @font-face{font-family:"DIN Next LT Arabic";font-weight:700;font-display:swap;src:local("DIN Next LT Arabic Bold"),local("DINNextLTArabic-Bold"),url("fonts/DINNextLTArabic-Bold.woff2") format("woff2")}
 
 :root{
-  --bg:#f5f6fa;--card:#fff;--text:#161a23;--muted:#7a8191;--line:#eceef3;--soft:#f0f2f7;
-  --accent:#4f46e5;--accent-soft:#eef0ff;--ok:#10b981;--ok-soft:#e7f8f1;--low:#ef4444;--low-soft:#fdecec;--high:#f59e0b;--high-soft:#fff5e1;
-  --radius:20px;--shadow:0 1px 2px #0000000a,0 4px 16px #0000000a;
+  --bg:#f3f4fa;--card:#fff;--text:#14172b;--muted:#767c93;--line:#e7e9f2;--soft:#f1f2f8;
+  --accent:#5b4ff5;--accent-2:#8b5cf6;--accent-soft:#efedff;--ok:#10b07f;--ok-soft:#e5f7f0;--low:#ef4444;--low-soft:#fdeded;--high:#f59e0b;--high-soft:#fff4df;
+  --fat:#ea6c12;--fat-soft:#fff0e3;
+  --radius:22px;--shadow:0 1px 2px #14172b0a,0 8px 24px #14172b0d;
   --font:"DIN Next LT Arabic","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#101318;--card:#191d24;--text:#eef0f4;--muted:#8d95a5;--line:#262b34;--soft:#22262e;
-  --accent:#818cf8;--accent-soft:#25284a;--ok-soft:#10392d;--low-soft:#3d1a1a;--high-soft:#3a2d10;--shadow:none}}
+  --bg:#0f1117;--card:#181b23;--text:#eef0f6;--muted:#8d94a7;--line:#262a35;--soft:#20242e;
+  --accent:#8b83ff;--accent-2:#a78bfa;--accent-soft:#262446;--ok-soft:#10372b;--low-soft:#3d1a1a;--high-soft:#3a2d10;--fat-soft:#3b2412;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{font-family:var(--font);font-feature-settings:"locl" 0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -50,35 +51,36 @@ button,input,select,textarea{font-family:inherit}
 .dot.busy{background:var(--high)} .dot.bad{background:var(--low)}
 
 /* bottom nav */
-.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:10;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar .wrap{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;height:68px}
 .tab{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:8px 0 10px;cursor:pointer}
 .tab svg{width:24px;height:24px}
 .tab.on{color:var(--accent)}
-.fab{justify-self:center;width:60px;height:60px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 45%,transparent);cursor:pointer}
+.fab{justify-self:center;width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 45%,transparent);cursor:pointer}
 .fab svg{width:28px;height:28px}
 
 /* cards & text */
-.card{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
-.title{font-size:17px;font-weight:700;margin:0 0 12px}
+.card{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.title{font-size:17px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.ti{width:30px;height:30px;border-radius:10px;background:var(--accent-soft);display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto}
 .sub{font-size:13px;color:var(--muted)}
 .section-h{font-size:13px;color:var(--muted);font-weight:500;margin:22px 4px 8px}
 .hide{display:none!important}
 
 /* hero */
-.hero{text-align:center;padding:26px 18px 20px;border-radius:26px;transition:background .3s}
-.hero.ok{background:var(--ok-soft)} .hero.low{background:var(--low-soft)} .hero.high{background:var(--high-soft)}
+.hero{text-align:center;padding:26px 18px 20px;border-radius:28px;transition:background .3s;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:var(--card)}
+.hero.ok{background:linear-gradient(160deg,var(--ok-soft),color-mix(in srgb,var(--ok-soft) 40%,var(--card)))} .hero.low{background:linear-gradient(160deg,var(--low-soft),color-mix(in srgb,var(--low-soft) 40%,var(--card)))} .hero.high{background:linear-gradient(160deg,var(--high-soft),color-mix(in srgb,var(--high-soft) 40%,var(--card)))}
 .hero .val{font-size:76px;font-weight:700;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
 .hero .arrow{font-size:40px;margin-inline-start:6px;vertical-align:10px}
 .hero .unit{font-size:14px;color:var(--muted)}
 .hero .age{font-size:13px;color:var(--muted);margin-top:8px}
 .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.mini{background:var(--card);border-radius:16px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.mini{background:var(--card);border-radius:18px;padding:12px 8px;text-align:center;box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .mini b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .mini span{font-size:11px;color:var(--muted)}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.qbtn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
-.qbtn .ic{font-size:22px}
+.qbtn{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:20px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.qbtn .ic{font-size:20px;width:38px;height:38px;border-radius:12px;background:var(--accent-soft);display:inline-flex;align-items:center;justify-content:center}
 canvas{width:100%;height:200px;display:block}
 .legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--muted);margin-top:6px}
 
@@ -89,7 +91,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);background:va
 textarea{min-height:52px;resize:none}
 input[data-num]{direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
 input[type=datetime-local],input[type=date]{direction:ltr;min-width:0;-webkit-appearance:none;appearance:none;min-height:50px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
 .seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
 .seg button{flex:1;white-space:nowrap;border:0;background:none;border-radius:11px;padding:10px 4px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer}
 .seg button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow);font-weight:700}
@@ -97,20 +99,22 @@ input[type=datetime-local],input[type=date]{direction:ltr;min-width:0;-webkit-ap
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--text)}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff}
-.btn.ghost{background:var(--soft);color:var(--text)}
-.btn.ok{background:var(--ok)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 28%,transparent)}
+.btn.ghost{background:var(--soft);color:var(--text);box-shadow:none}
+.btn.ok{background:linear-gradient(135deg,#10b07f,#0ea5a0);box-shadow:0 6px 16px #10b07f40}
+.btn.fatb{background:linear-gradient(135deg,#f08a24,#ea6c12);box-shadow:0 6px 16px #ea6c1240}
+.btn.danger{background:var(--low-soft);color:var(--low);box-shadow:none}
 .btn.sm{width:auto;padding:10px 16px;font-size:14px;border-radius:12px}
 .btn:disabled{opacity:.55}
 .link{background:none;border:0;color:var(--accent);font-size:14px;font-weight:500;cursor:pointer;padding:6px 0}
 .bigin{font-size:28px!important;font-weight:700;padding:10px!important}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepper button{flex:0 0 52px;height:52px;border-radius:16px;border:0;background:var(--soft);color:var(--text);font-size:26px;cursor:pointer}
-.stepper input{font-size:26px;font-weight:700;padding:9px}
+.stepper input{font-size:26px;font-weight:700;padding:9px;flex:1;min-width:0}
 
 /* meal steps */
 .step-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.step-n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:0 0 auto}
+.step-n{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:0 0 auto}
 .step-h h2{font-size:17px;margin:0}
 .shot{position:relative;border:2px dashed var(--line);border-radius:18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--muted);overflow:hidden;background:var(--soft)}
 .shot .big{font-size:44px}
@@ -130,9 +134,11 @@ input[type=datetime-local],input[type=date]{direction:ltr;min-width:0;-webkit-ap
 .irow .x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
 .ihead{display:grid;grid-template-columns:1fr 64px 64px 32px;gap:6px;font-size:11px;color:var(--muted);padding:0 4px 4px}
 .note{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px}
-.dosebox{text-align:center;background:var(--accent-soft);border-radius:18px;padding:16px;margin:14px 0}
-.dosebox .n{font-size:54px;font-weight:700;color:var(--accent);line-height:1.1}
-.dosebox .u{font-size:14px;color:var(--muted)}
+.dosebox{text-align:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 30%,transparent)}
+.dosebox .n{font-size:56px;font-weight:700;line-height:1.1}
+.dosebox .u{font-size:14px;opacity:.85}
+.dosebox summary{color:#fff;opacity:.9}
+.dosebox .formula{color:var(--text)}
 details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font-size:14px;list-style:none} summary::-webkit-details-marker{display:none}
 .formula{font-size:14px;line-height:2;margin-top:8px;background:var(--soft);border-radius:12px;padding:10px 14px}
 .formula b{font-variant-numeric:tabular-nums}
@@ -141,6 +147,11 @@ details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font-size:14p
 
 /* lists */
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row.click{cursor:pointer;border-radius:14px;transition:background .15s}
+@media (hover:hover){.row.click:hover{background:var(--soft)}}
+.chev{color:var(--muted);font-size:18px;flex:0 0 auto}
+.curve{font-size:12px;color:var(--muted);margin-top:2px}
+.curve b{font-variant-numeric:tabular-nums}
 .row:last-child{border-bottom:0}
 .ico{width:48px;height:48px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--soft);object-fit:cover}
 .grow{flex:1;min-width:0}
@@ -148,7 +159,8 @@ details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font-size:14p
 .row .s{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .r{text-align:left;font-size:13px;color:var(--muted);flex:0 0 auto}
 .row .r b{display:block;font-size:16px;color:var(--text)}
-.tag{display:inline-block;font-size:11px;background:var(--soft);border-radius:6px;padding:1px 6px;margin-inline-start:4px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;background:var(--soft);border-radius:6px;padding:1px 6px;margin-inline-start:4px;color:var(--muted);font-weight:500}
+.tag.fat{background:var(--fat-soft);color:var(--fat)} .tag.wait{background:var(--accent-soft);color:var(--accent)}
 .empty{text-align:center;color:var(--muted);padding:18px 0;font-size:14px}
 .day-h{font-size:13px;color:var(--muted);font-weight:700;margin:18px 4px 6px}
 
@@ -221,6 +233,52 @@ td b{font-variant-numeric:tabular-nums}
 @keyframes s{to{transform:rotate(360deg)}}
 .err{color:var(--low)} .okc{color:var(--ok)}
 
+/* ---- alerts ---- */
+.alert{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:12px}
+.alert .ai{font-size:18px;line-height:1.5;flex:0 0 auto}
+.alert.warn{background:var(--high-soft);color:#8a4b06} .alert.fat{background:var(--fat-soft);color:#9a3c08} .alert.info{background:var(--accent-soft);color:var(--text)} .alert.good{background:var(--ok-soft);color:#0b6b4f} .alert.bad{background:var(--low-soft);color:#a12323}
+@media (prefers-color-scheme:dark){.alert.warn{color:#fcd38a}.alert.fat{color:#fdba8c}.alert.good{color:#7de3bf}.alert.bad{color:#fca5a5}}
+.alert b{font-variant-numeric:tabular-nums}
+/* ---- trend arrows ---- */
+.trend{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.trend button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-size:10.5px;padding:0;transition:transform .18s,background .18s,color .18s,border-color .18s}
+.trend button svg{width:24px;height:24px}
+.trend button.on{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+@media (hover:hover){.trend button:hover{transform:scale(1.05);border-color:var(--accent)}}
+.trend button:active{transform:scale(.93)}
+.tnote{font-size:12.5px;color:var(--muted);margin-top:6px}
+/* ---- timer & fat-dose cards ---- */
+.tcard{border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 30%,transparent)}
+.tcard.go{background:linear-gradient(135deg,#10b07f,#0ea5a0);box-shadow:0 10px 26px #10b07f45}
+.tcard.fatc{background:linear-gradient(135deg,#f08a24,#ea6c12);box-shadow:0 10px 26px #ea6c1245}
+.tcard .tt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.tcard .big{font-size:44px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr;text-align:center;margin:6px 0 2px}
+.tcard .sm{font-size:13px;opacity:.9;text-align:center}
+.tcard .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tcard .btn{background:#fff;color:var(--text);box-shadow:none;font-size:14px;padding:12px}
+.tcard .btn.ghost{background:#ffffff2e;color:#fff}
+.tcard .x{background:none;border:0;color:#fff;opacity:.8;font-size:20px;cursor:pointer}
+.fatdue{background:var(--card);color:var(--text);border-radius:18px;padding:14px;margin-top:12px}
+.fatdue .sugg{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:10px 0 4px}
+.fatdue .sugg b{font-size:44px;color:var(--fat);line-height:1}
+.fatdue input{background:var(--soft)}
+.tcard .fatdue .btn.fatb{background:linear-gradient(135deg,#f08a24,#ea6c12);color:#fff}
+.tcard .fatdue .btn.ghost{background:var(--soft);color:var(--text)}
+.fatplan{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.fatplan .stepper{gap:8px}
+.fatplan .stepper button{flex-basis:44px;height:46px}
+.fatplan .stepper input{font-size:20px;padding:8px}
+.chip.fatchip.on{background:var(--fat-soft);border-color:var(--fat);color:var(--fat)}
+.order{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;border:1.5px dashed var(--line);background:none;border-radius:16px;padding:12px 14px;color:var(--text);font-size:14px;cursor:pointer;text-align:start}
+.order.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.order .ic{font-size:22px}
+.sim{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed color-mix(in srgb,var(--accent) 30%,transparent);font-size:13.5px}
+.sim:first-of-type{border-top:0}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;margin:8px 0}
+.cmp b{font-size:26px;display:block}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.helpsteps{font-size:13.5px;line-height:1.9;padding-inline-start:18px;margin:8px 0 0}
+
 @media print{
   .topbar,.tabbar,.noprint,#toast,.banner,#sheet,#cam{display:none!important}
   body{background:#fff;color:#000;padding:0}
@@ -238,6 +296,7 @@ td b{font-variant-numeric:tabular-nums}
 
 <!-- ============ HOME ============ -->
 <section id="tab-home">
+  <div id="hTimer"></div><div id="hFat"></div>
   <div class="hero" id="hHero">
     <div><span class="val" id="hBg">--</span><span class="arrow" id="hArrow"></span></div>
     <div class="unit">mg/dL</div>
@@ -252,9 +311,9 @@ td b{font-variant-numeric:tabular-nums}
     <button class="qbtn" data-go="meal"><span class="ic">📷</span>وجبة</button>
     <button class="qbtn" data-go="dose"><span class="ic">💉</span>جرعة</button>
   </div>
-  <div class="card"><div class="title">آخر 24 ساعة</div><div class="chartwrap"><canvas id="hChart"></canvas><div class="tip hide" id="hTip"></div></div><div class="sub" style="text-align:center;margin-top:4px">مرّر على الخط لتشوف القراءة، واضغط لتثبيتها (اضغط مرة ثانية أو خارج الرسم لإلغائها)</div>
+  <div class="card"><div class="title"><span class="ti">📈</span>آخر 24 ساعة</div><div class="chartwrap"><canvas id="hChart"></canvas><div class="tip hide" id="hTip"></div></div><div class="sub" style="text-align:center;margin-top:4px">مرّر على الخط لتشوف القراءة، واضغط لتثبيتها (اضغط مرة ثانية أو خارج الرسم لإلغائها)</div>
     <div class="legend"><span>● وجبة</span><span>▲ جرعة</span><span>◆ لانتوس</span></div></div>
-  <div class="card"><div class="title">اليوم</div><div id="hToday"></div></div>
+  <div class="card"><div class="title"><span class="ti">🗓️</span>اليوم</div><div id="hToday"></div></div>
   <button class="btn ghost noprint" id="btnExport">⬇️ تحميل كل بياناتي في ملف واحد</button>
 </section>
 
@@ -267,6 +326,7 @@ td b{font-variant-numeric:tabular-nums}
       <button class="btn sm" id="mCamBtn">📷 صوّر الآن</button>
       <button class="btn ghost sm" id="mGalBtn">🖼️ اختر من الصور</button>
     </div>
+    <button class="order" id="mOrderBtn"><span class="ic">🛵</span><span><b>طلب ما وصل؟ احسب من الوصف</b><br><span class="sub">اكتب الطلب الحين، وأضف الصورة لما يوصل من السجل</span></span></button>
     <div class="label-row">
       <img id="mLabelThumb" class="label-thumb hide" alt="">
       <button class="link" id="mLabelBtn">🏷️ أضف صورة ملصق القيمة الغذائية (اختياري)</button>
@@ -278,6 +338,8 @@ td b{font-variant-numeric:tabular-nums}
     <label class="l">🩸 سكرك الحالي (mg/dL) — هذا اللي يعتمد عليه الحساب</label>
     <input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="mBg" inputmode="numeric" class="bigin" placeholder="مثال: 150">
     <div class="sub" id="mBgNote" style="margin-top:6px"></div>
+    <label class="l">↗️ اتجاه السكر (السهم في تطبيق Dexcom)</label>
+    <div class="trend" id="mTrend"></div><div class="tnote" id="mTrendNote"></div>
     <div id="mFavWrap" class="hide"><label class="l">أو اختر وجبة محفوظة</label><div class="chips" id="mFavs"></div></div>
     <label class="l">هل فيه شيء يأثر اليوم؟</label>
     <div class="chips" id="mTags"></div>
@@ -291,6 +353,7 @@ td b{font-variant-numeric:tabular-nums}
       <div><div class="sub">المجموع (جرام)</div><div id="mMeta" style="margin-top:4px"></div></div>
       <input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="mCarbs" inputmode="numeric">
     </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="chip fatchip" id="mFatChip">🍔 وجبة دسمة</button><span class="sub" id="mFatInfo"></span></div>
     <div class="note hide" id="mAiNote"></div>
     <details id="mItemsDet"><summary>عرض وتعديل المكونات ›</summary>
       <div class="items"><div class="ihead"><span>الصنف</span><span>جرام</span><span>كارب</span><span></span></div><div id="mItems"></div>
@@ -304,8 +367,14 @@ td b{font-variant-numeric:tabular-nums}
     <label class="l">الوقت</label><input type="datetime-local" lang="en" id="mTime">
     <div class="dosebox"><div class="u">الجرعة المقترحة</div><div class="n" id="mSuggest">--</div><div class="u">وحدة</div>
       <details><summary>كيف حسبتها؟</summary><div class="formula" id="mFormula" style="text-align:right"></div></details></div>
+    <div id="mWarn"></div>
+    <div id="mFatBox"></div>
+    <div id="mSimilar"></div>
     <label class="l">الجرعة التي أخذتها</label>
     <div class="stepper"><button data-step="-">−</button><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="mTaken" step="0.5" min="0" inputmode="decimal"><button data-step="+">+</button></div>
+    <label class="l">💉 متى بتاخذ الإبرة؟</label>
+    <div class="seg" id="mInj"><button data-v="pre" class="on">الحين، قبل الأكل</button><button data-v="with">مع الأكل</button><button data-v="after">بعد الأكل</button></div>
+    <div id="mTimerHint"></div>
     <label class="check"><input type="checkbox" id="mSaveFav"> احفظها كوجبة مفضلة</label>
     <input id="mFavName" class="hide" placeholder="اسم الوجبة، مثل: فطوري المعتاد" style="margin-top:8px">
     <div style="margin-top:16px"><button class="btn ok" id="btnSaveMeal">حفظ</button></div>
@@ -333,6 +402,8 @@ td b{font-variant-numeric:tabular-nums}
     <div class="dg" id="dgBg">
       <label class="l" id="dBgLbl">السكر (اختياري)</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="dBg" inputmode="numeric">
       <div class="sub hide" id="dBgNote" style="margin-top:6px"></div>
+      <div id="dTrendWrap"><label class="l">↗️ اتجاه السكر</label><div class="trend" id="dTrend"></div><div class="tnote" id="dTrendNote"></div></div>
+      <div id="dWarn"></div>
     </div>
     <div class="dg" id="dgTime"><label class="l" id="dTimeLbl">الوقت</label><input type="datetime-local" lang="en" id="dTime"></div>
     <div class="dg hide" id="dgDesc"><label class="l">📝 وصف الوجبة</label><textarea id="dDesc" rows="1" placeholder="مثال: صحن كبسة ولبن"></textarea></div>
@@ -348,14 +419,15 @@ td b{font-variant-numeric:tabular-nums}
 <!-- ============ ANALYSIS ============ -->
 <section id="tab-analysis" class="hide">
   <div class="card">
-    <div class="title">أرقامك من بياناتك</div>
+    <div class="title"><span class="ti">🧮</span>أرقامك من بياناتك</div>
     <div class="sub" id="aInfo"></div>
     <div id="aOut" style="margin-top:10px"></div>
     <div class="grid2" style="margin-top:14px"><button class="btn ghost sm" id="btnAnalyzeNow" style="width:100%">🔄 احسب الآن</button><button class="btn ghost sm" id="btnExplain" style="width:100%">✨ اشرح لي</button></div>
     <div id="aExplain" class="note hide" style="white-space:pre-wrap;line-height:1.9;font-size:14px;color:var(--text)"></div>
   </div>
-  <div class="card"><div class="title">دقة التوقع بعد 3 ساعات</div><div id="aAcc"></div></div>
-  <div class="card"><div class="title">سجل تغيير الأرقام</div><div id="aHist"></div></div>
+  <div class="card"><div class="title"><span class="ti">🍽️</span>بعد الوجبات (5 ساعات)</div><div id="aPost"></div></div>
+  <div class="card"><div class="title"><span class="ti">🎯</span>دقة التوقع بعد 3 ساعات</div><div id="aAcc"></div></div>
+  <div class="card"><div class="title"><span class="ti">🕑</span>سجل تغيير الأرقام</div><div id="aHist"></div></div>
   <button class="btn" data-go="report">📄 تقرير الطبيب</button>
 </section>
 
@@ -370,6 +442,34 @@ td b{font-variant-numeric:tabular-nums}
     <div class="sub" style="margin-top:8px">"حفظ PDF" يفتح الطباعة، اختر Save as PDF.</div>
   </div>
   <div class="card" id="rOut"><div class="empty">اختر الفترة واضغط إنشاء</div></div>
+</section>
+
+<!-- ============ EDIT MEAL ============ -->
+<section id="tab-edit" class="hide">
+  <div class="card">
+    <div class="shot" id="eShot" style="min-height:170px"></div>
+    <div class="pick2"><button class="btn sm" id="eCamBtn">📷 صوّر</button><button class="btn ghost sm" id="eGalBtn">🖼️ اختر من الصور</button></div>
+    <div id="eCmp"></div>
+    <label class="l">🕐 وقت الإبرة / الوجبة</label><input type="datetime-local" lang="en" id="eTime">
+    <label class="l">نوع الوجبة</label>
+    <div class="seg" id="eType"><button data-v="breakfast">فطور</button><button data-v="lunch">غداء</button><button data-v="dinner">عشاء</button><button data-v="snack">وجبة خفيفة</button></div>
+    <label class="l">📝 الوصف</label><textarea id="eDesc" rows="1"></textarea>
+    <div class="grid2">
+      <div><label class="l">🍞 الكارب (جم)</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="eCarbs" inputmode="numeric"></div>
+      <div><label class="l">🩸 السكر قبل</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="eBg" inputmode="numeric"></div>
+    </div>
+    <label class="l">↗️ اتجاه السكر وقتها</label><div class="trend" id="eTrend"></div>
+    <label class="l">💉 الوحدات اللي أخذتها للوجبة</label>
+    <div class="stepper"><button data-step="-">−</button><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="eUnits" inputmode="decimal"><button data-step="+">+</button></div>
+    <label class="l">متى أخذت الإبرة؟</label>
+    <div class="seg" id="eInj"><button data-v="pre">قبل الأكل</button><button data-v="with">مع الأكل</button><button data-v="after">بعد الأكل</button></div>
+    <div class="grid2" id="ePreWrap"><div><label class="l">كم دقيقة قبل الأكل؟</label><input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="ePre" inputmode="numeric"></div><div></div></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><button class="chip fatchip" id="eFatChip">🍔 وجبة دسمة</button><span class="sub" id="eFatInfo"></span></div>
+    <label class="l">هل فيه شيء أثّر؟</label><div class="chips" id="eTags"></div>
+    <div id="eFatDose"></div>
+    <div style="margin-top:18px"><button class="btn ok" id="eSave">حفظ التعديل</button></div>
+    <div class="grid2" style="margin-top:10px"><button class="btn ghost sm" id="eFav" style="width:100%">⭐ احفظها في المحفوظة</button><button class="btn danger sm" id="eDel" style="width:100%">🗑️ حذف</button></div>
+  </div>
 </section>
 
 <!-- ============ SETTINGS ============ -->
@@ -398,6 +498,54 @@ td b{font-variant-numeric:tabular-nums}
     </div>
     <div style="margin-top:16px"><button class="btn ok" id="btnSaveSettings">حفظ الأرقام</button></div>
   </div>
+  <div id="sMore">
+  <div class="section-h">اتجاه السكر (السهم)</div>
+  <div class="card">
+    <div class="sub">كم يضيف أو ينقص كل سهم من السكر في الحساب (السكر المتوقع بعد نص ساعة). راجعها مع طبيبك.</div>
+    <div class="kv" style="grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px" id="sTrendAdj"></div>
+  </div>
+  <div class="section-h">مؤقّت الأكل بعد الإبرة</div>
+  <div class="card">
+    <div class="sub">مدة الانتظار بين الإبرة والأكل حسب السكر المتوقع (السكر + السهم).</div>
+    <div class="grid2">
+      <div><label class="l">إذا السكر من</label><input type="text" data-num lang="en" dir="ltr" id="sPreHiBg" inputmode="numeric"></div>
+      <div><label class="l">انتظر (دقيقة)</label><input type="text" data-num lang="en" dir="ltr" id="sPreHiMin" inputmode="numeric"></div>
+      <div><label class="l">إذا السكر من</label><input type="text" data-num lang="en" dir="ltr" id="sPreMidBg" inputmode="numeric"></div>
+      <div><label class="l">انتظر (دقيقة)</label><input type="text" data-num lang="en" dir="ltr" id="sPreMidMin" inputmode="numeric"></div>
+    </div>
+    <div class="sub" style="margin-top:8px">أقل من ذلك: "كل الحين". وتحت 80 ينبّهك تفكّر تاخذ الإبرة مع الأكل أو بعده.</div>
+    <label class="l">اسم اختصار المؤقّت في الآيفون</label><input id="sScTimer" dir="auto">
+    <label class="l">اسم اختصار المنبّه في الآيفون</label><input id="sScAlarm" dir="auto">
+    <details style="margin-top:10px"><summary>كيف أسوي الاختصارين في الآيفون؟ ›</summary>
+      <ol class="helpsteps">
+        <li>افتح تطبيق <b>الاختصارات (Shortcuts)</b> ← <b>+</b> اختصار جديد، وسمّه بنفس اسم "اختصار المؤقّت" فوق.</li>
+        <li>أضف إجراء <b>بدء المؤقت (Start Timer)</b>، واضغط على المدة واختر <b>مدخلات الاختصار (Shortcut Input)</b>، والوحدة <b>دقائق</b>.</li>
+        <li>من إعدادات الاختصار (ⓘ) فعّل <b>استقبال النص</b> كمدخلات.</li>
+        <li>اختصار ثاني بنفس اسم "اختصار المنبّه": إجراء <b>إنشاء منبّه (Create Alarm)</b>، الوقت = <b>مدخلات الاختصار</b>، والتسمية "جرعة الدسم".</li>
+        <li>جرّبها من زر المؤقّت في الرئيسية. أول مرة يسألك الآيفون "السماح؟" اختر <b>سماح دائماً</b>.</li>
+      </ol></details>
+  </div>
+  <div class="section-h">الوجبة الدسمة</div>
+  <div class="card">
+    <label class="check" style="margin-top:0"><input type="checkbox" id="sFatOn"> اقترح تذكير "جرعة الدسم" للوجبات الدسمة</label>
+    <div class="grid2">
+      <div><label class="l">دسمة إذا الدهون من (جم)</label><input type="text" data-num lang="en" dir="ltr" id="sFatG" inputmode="numeric"></div>
+      <div><label class="l">جرعة الدسم (%)</label><input type="text" data-num lang="en" dir="ltr" id="sFatPct" inputmode="numeric"></div>
+      <div><label class="l">بعد الأكل بـ (دقيقة)</label><input type="text" data-num lang="en" dir="ltr" id="sFatAfter" inputmode="numeric"></div>
+      <div></div>
+    </div>
+    <div class="sub" style="margin-top:6px">نسبة جرعة الدسم من جرعة الكارب (بدون جزء التصحيح).</div>
+    <div class="sub" style="margin-top:12px">وقت المنبّه، الجرعة تتعدّل حسب السكر المتوقع (السكر + السهم):</div>
+    <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
+      <div><label class="l">لا تاخذ تحت</label><input type="text" data-num lang="en" dir="ltr" id="sFatT1" inputmode="numeric"></div>
+      <div><label class="l">الثلثين من</label><input type="text" data-num lang="en" dir="ltr" id="sFatT2" inputmode="numeric"></div>
+      <div><label class="l">كاملة من</label><input type="text" data-num lang="en" dir="ltr" id="sFatT3" inputmode="numeric"></div>
+    </div>
+    <div class="sub" style="margin-top:6px">بين الحد الأول والثاني: ثلث الجرعة.</div>
+    <div class="sub" style="margin-top:6px">هذي قيم مبدئية للتجربة، اعرضها على طبيبك وعدّلها حسب كلامه.</div>
+    <div style="margin-top:16px"><button class="btn ok" id="btnSaveMore">حفظ</button></div>
+  </div>
+  </div>
   <div id="sFavBox"><div class="section-h">الوجبات المحفوظة</div>
   <div class="card"><div id="sFavs"></div></div></div>
   <div class="section-h">الاتصال (يُحفظ في هذا الجهاز فقط)</div>
@@ -425,7 +573,7 @@ td b{font-variant-numeric:tabular-nums}
 <div class="scrim hide" id="sheet"><div class="sheet">
   <div class="grab"></div>
   <button class="opt" data-go="meal"><span class="ic">📷</span><span>وجبة<small>صوّر واحسب الكارب والجرعة</small></span></button>
-  <button class="opt" data-go="dose"><span class="ic">💉</span><span>جرعة<small>تصحيح أو لانتوس</small></span></button>
+  <button class="opt" data-go="dose"><span class="ic">💉</span><span>جرعة<small>تصحيح، لانتوس، أو وجبة سابقة</small></span></button>
 </div></div>
 
 <!-- in-site camera -->
@@ -447,12 +595,22 @@ td b{font-variant-numeric:tabular-nums}
 const MODEL = "claude-sonnet-5-5";
 const DIARY = "log/diary.json", CSV = "data/glucose.csv";
 const TYPES = {breakfast:"فطور",lunch:"غداء",dinner:"عشاء",snack:"وجبة خفيفة"};
-const DTYPES = {meal:"وجبة",correction:"تصحيح",basal:"لانتوس"};
-const TAGS = {sick:"🤒 مرض",stress:"😣 توتر",sleep:"😴 نوم قليل"};
+const DTYPES = {meal:"وجبة",correction:"تصحيح",basal:"لانتوس",fat:"جرعة الدسم",extra:"إضافية للوجبة"};
+const TAGS = {sick:"🤒 مرض",stress:"😣 توتر",sleep:"😴 نوم قليل",exercise:"🚶 مشي/رياضة"};
 const ARROWS = {DoubleUp:"⇈",SingleUp:"↑",FortyFiveUp:"↗",Flat:"→",FortyFiveDown:"↘",SingleDown:"↓",DoubleDown:"⇊"};
-const TITLES = {home:"T1D",meal:"وجبة جديدة",dose:"جرعة جديدة",log:"السجل",analysis:"التحليل",report:"تقرير الطبيب",settings:"الإعدادات"};
+const TITLES = {home:"T1D",meal:"وجبة جديدة",dose:"جرعة جديدة",log:"السجل",analysis:"التحليل",report:"تقرير الطبيب",settings:"الإعدادات",edit:"تعديل الوجبة"};
+/* 5 trend arrows: key, rotation of a → arrow, label */
+const TRENDS = [["uu",-90,"يرتفع بسرعة"],["u",-45,"يرتفع"],["f",0,"ثابت"],["d",45,"ينزل"],["dd",90,"ينزل بسرعة"]];
+const TLABEL = Object.fromEntries(TRENDS.map(t=>[t[0],t[2]]));
+const TCHAR = {uu:"↑",u:"↗",f:"→",d:"↘",dd:"↓"};
+const DEX2T = {DoubleUp:"uu",SingleUp:"uu",FortyFiveUp:"u",Flat:"f",FortyFiveDown:"d",SingleDown:"dd",DoubleDown:"dd"};
 const DAY = 864e5, H = 36e5, MIN = 6e4;
-const DEFAULT_SETTINGS = {icr:{breakfast:10,lunch:12,dinner:12,snack:12},isf:50,target:110,dia:4,insulin:"NovoRapid",step:0.5,maxDose:null,lastAnalysis:0,history:[]};
+const DEFAULT_SETTINGS = {icr:{breakfast:10,lunch:12,dinner:12,snack:12},isf:50,target:110,dia:4,insulin:"NovoRapid",step:0.5,maxDose:null,lastAnalysis:0,history:[],
+  trendAdj:{uu:60,u:30,f:0,d:-30,dd:-60},
+  pre:{hiBg:150,hiMin:15,midBg:100,midMin:10},
+  fat:{on:true,g:20,pct:20,after:120,t1:150,t2:180,t3:220},
+  sc:{timer:"T1D مؤقت",alarm:"T1D منبه"}};
+const NESTED = ["trendAdj","pre","fat","sc"];
 
 /* ================= state ================= */
 const store = {get(k){try{return localStorage.getItem(k)||""}catch{return""}},set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
@@ -525,7 +683,27 @@ document.querySelectorAll(".seg").forEach(el=>el.addEventListener("click",e=>{ c
 function renderTagChips(el){ el.innerHTML=Object.entries(TAGS).map(([k,v])=>`<button class="chip" data-v="${k}">${v}</button>`).join("");
   el.onclick=e=>{ const c=e.target.closest(".chip"); if(c){ c.classList.toggle("on"); el.dispatchEvent(new Event("change")); } }; }
 const tagVals = el => [...el.querySelectorAll(".chip.on")].map(c=>c.dataset.v);
-renderTagChips($("mTags")); renderTagChips($("dTags"));
+renderTagChips($("mTags")); renderTagChips($("dTags")); renderTagChips($("eTags"));
+function setTags(el, list){ [...el.children].forEach(c=>c.classList.toggle("on",(list||[]).includes(c.dataset.v))); }
+
+/* ---- trend arrow picker (5 boxes) ---- */
+const arrowSvg = (deg, sz=24) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${deg}deg)"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
+const trendIcon = (k, sz=16) => { const t=TRENDS.find(x=>x[0]===k); return t ? `<bdi style="display:inline-flex;vertical-align:-3px">${arrowSvg(t[1],sz)}</bdi>` : ""; };
+function renderTrend(el){
+  el.innerHTML = TRENDS.map(([k,deg,lab])=>`<button type="button" data-v="${k}" title="${lab}">${arrowSvg(deg)}<span>${lab}</span></button>`).join("");
+  el.onclick = e => { const b=e.target.closest("button"); if(!b) return; const on=!b.classList.contains("on");
+    [...el.children].forEach(x=>x.classList.remove("on")); if(on) b.classList.add("on"); el.dataset.touched="1"; el.dispatchEvent(new Event("change")); };
+}
+const trendVal = el => el.querySelector(".on")?.dataset.v || "";
+function trendSet(el, k){ [...el.children].forEach(x=>x.classList.toggle("on", x.dataset.v===k)); }
+["mTrend","dTrend","eTrend"].forEach(id=>renderTrend($(id)));
+const adjOf = k => (k && diary?.settings.trendAdj[k]) || 0;
+const sgn = n => (n>0?"+":n<0?"−":"")+Math.abs(n);
+function trendNote(k, bg){
+  if(!k) return "بدون سهم يُحسب كأنه ثابت.";
+  const a=adjOf(k); if(!a) return `${TLABEL[k]}: بدون تعديل.`;
+  return `${TLABEL[k]}: الحساب يعتبر سكرك <bdi dir="ltr">${bg!=null?`${bg} ${sgn(a)} = <b>${bg+a}</b>`:sgn(a)}</bdi> (المتوقع بعد نص ساعة).`;
+}
 document.querySelectorAll(".stepper").forEach(st=>st.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
   const inp=st.querySelector("input"), step=diary?.settings.step||0.5, v=num(inp.value)||0;
   inp.value=Math.max(0, r1(v+(b.dataset.step==="+"?step:-step))); inp.dataset.touched="1"; inp.dispatchEvent(new Event("input")); }));
@@ -565,7 +743,9 @@ async function loadAll(){
   const [txt, sha, csv] = await Promise.all([ghText(DIARY), ghSha(DIARY), ghText(CSV)]);
   diarySha = sha;
   diary = txt ? JSON.parse(txt) : {version:1, settings:structuredClone(DEFAULT_SETTINGS), meals:[], doses:[], favorites:[]};
-  diary.settings = Object.assign(structuredClone(DEFAULT_SETTINGS), diary.settings||{});
+  const saved = diary.settings||{};
+  diary.settings = Object.assign(structuredClone(DEFAULT_SETTINGS), saved);
+  for(const k of NESTED) diary.settings[k] = Object.assign(structuredClone(DEFAULT_SETTINGS[k]), saved[k]||{});
   diary.meals ||= []; diary.doses ||= []; diary.favorites ||= [];
   cgm = parseCsv(csv||"");
   setSync("ok","متصل");
@@ -596,13 +776,38 @@ function iobAt(ms){
   return diary.doses.filter(d=>d.type!=="basal" && d.time<=ms && ms-d.time<dia*H)
     .reduce((s,d)=>s+d.units*iobFrac((ms-d.time)/MIN, dia),0);
 }
-function calcDose(carbs, bg, type, ms){
-  const s=diary.settings, icr=s.icr[type]||s.icr.lunch, iob=iobAt(ms);
-  const mealU = carbs>0 ? carbs/icr : 0, corrU = bg!=null ? (bg - s.target)/s.isf : 0;
+function calcDose(carbs, bg, type, ms, trend){
+  const s=diary.settings, icr=s.icr[type]||s.icr.lunch, iob=iobAt(ms), adj=bg!=null?adjOf(trend):0, bgEff=bg!=null?bg+adj:null;
+  const mealU = carbs>0 ? carbs/icr : 0, corrU = bgEff!=null ? (bgEff - s.target)/s.isf : 0;
   const total = mealU + corrU - iob; let raw=Math.max(0,total), capped=false;
   if(s.maxDose && raw>s.maxDose){ raw=s.maxDose; capped=true; }
-  return {icr, isf:s.isf, target:s.target, iob, mealU, corrU, total, suggested:roundStep(raw, s.step), capped};
+  return {icr, isf:s.isf, target:s.target, iob, mealU, corrU, total, adj, bgEff, suggested:roundStep(raw, s.step), capped};
 }
+/* minutes to wait between injection and eating, from expected BG (BG + arrow) */
+function preTimer(bg, trend){
+  if(bg==null) return null; const p=diary.settings.pre, e=bg+adjOf(trend);
+  return {e, min: e>=p.hiBg ? p.hiMin : e>=p.midBg ? p.midMin : 0, low: e<80};
+}
+/* stacking: active insulin, or a correction in the last 3 hours */
+function stackWarn(ms){
+  const iob=iobAt(ms), c=diary.doses.filter(d=>d.type==="correction" && d.time<=ms && ms-d.time<3*H).sort((a,b)=>b.time-a.time)[0];
+  if(iob<=2 && !c) return "";
+  const parts=[]; if(iob>2) parts.push(`عندك إنسولين نشط <b>${r1(iob)}</b> وحدة`);
+  if(c) parts.push(`أخذت تصحيح ${c.units} وحدة قبل <b>${Math.round((ms-c.time)/MIN)}</b> دقيقة`);
+  return `<div class="alert warn"><span class="ai">⚠️</span><div><b>انتبه من تكدّس الإنسولين</b><br>${parts.join("، و")}. الحساب خصم الإنسولين النشط، لكن الهبوط يصير غالباً بعد 3–4 ساعات. راقب سكرك.</div></div>`;
+}
+/* fat dose at alarm time, scaled by expected BG (BG + arrow) */
+function fatSuggest(plan, bg, trend){
+  const f=diary.settings.fat, step=diary.settings.step, e=bg+adjOf(trend);
+  let k, why;
+  if(e<f.t1){ k=0; why=`السكر المتوقع ${e} أقل من ${f.t1}: لا تاخذ`; }
+  else if(e<f.t2){ k=1/3; why=`السكر المتوقع ${e} (بين ${f.t1} و ${f.t2}): ثلث الجرعة`; }
+  else if(e<f.t3){ k=2/3; why=`السكر المتوقع ${e} (بين ${f.t2} و ${f.t3}): ثلثين الجرعة`; }
+  else { k=1; why=`السكر المتوقع ${e} (${f.t3} وفوق): الجرعة كاملة`; }
+  let u = k ? Math.max(step, roundStep(plan*k, step)) : 0; u=Math.min(u, plan);
+  return {e, units:u, why};
+}
+function fatPlanUnits(mealU){ const f=diary.settings.fat; if(!f.on) return 0; return roundStep(mealU*f.pct/100, diary.settings.step); }
 
 /* ================= Claude ================= */
 async function claude(content, system, maxTokens=1200){
@@ -625,8 +830,11 @@ async function shrink(file, max=1024, q=0.8){
 const CARB_SYSTEM = `You are a precise nutrition estimator helping a person with type 1 diabetes count carbohydrates.
 Estimate available (net digestible) carbohydrates in grams. Use visible portion size, plate/utensil scale, and typical Saudi/Gulf and international recipes.
 If a nutrition label image is provided, read carbohydrates per serving/100g from it and use it as the primary source; use the description to know how much was eaten.
+Also estimate total fat and protein in grams (fatty meals such as fried food, cheese pastries, burgers, creamy pasta delay carb absorption).
 Reply with ONLY a JSON object, no markdown:
-{"items":[{"name":"<Arabic name>","grams":<number>,"carbs":<number>}],"total":<number>,"low":<number>,"high":<number>,"confidence":"high|medium|low","notes":"<one short Arabic sentence: assumptions or what to verify>"}`;
+{"items":[{"name":"<Arabic name>","grams":<number>,"carbs":<number>,"fat":<number>,"protein":<number>}],"total":<number>,"low":<number>,"high":<number>,"fat":<total fat g>,"protein":<total protein g>,"confidence":"high|medium|low","notes":"<one short Arabic sentence: assumptions or what to verify>"}`;
+function applyFat(o, j){ o.fat = j.fat!=null ? Math.round(+j.fat) : null; o.protein = j.protein!=null ? Math.round(+j.protein) : null;
+  o.fatty = o.fat!=null && o.fat >= diary.settings.fat.g; o.fatAuto = true; }
 
 /* ================= camera ================= */
 let camStream=null, camTarget=null;
@@ -650,6 +858,7 @@ $("camShot").onclick=async()=>{
 $("filePick").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) gotPhoto(f); };
 function gotPhoto(blob){
   const url=URL.createObjectURL(blob);
+  if(camTarget==="edit"){ editPhoto(blob, url); return; }
   if(camTarget==="past"){ pastPhoto=blob; $("dShot").innerHTML=`<img src="${url}" alt=""><button class="retake">📷 إعادة</button>`; return; }
   if(camTarget==="label"){ meal.labelFile=blob; $("mLabelThumb").src=url; $("mLabelThumb").classList.remove("hide"); $("mLabelBtn").textContent="🏷️ تغيير صورة الملصق"; }
   else { meal.photoFile=blob; $("mShot").innerHTML=`<img src="${url}" alt=""><button class="retake">📷 إعادة</button>`; }
@@ -664,10 +873,10 @@ function show(t){
   if(!diary && t!=="settings") t="settings";
   curTab=t;
   document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hide", s.id!=="tab-"+t));
-  document.querySelectorAll("#nav .tab").forEach(b=>b.classList.toggle("on", b.dataset.t===t || (t==="report"&&b.dataset.t==="analysis")));
+  document.querySelectorAll("#nav .tab").forEach(b=>b.classList.toggle("on", b.dataset.t===t || (t==="report"&&b.dataset.t==="analysis") || (t==="edit"&&b.dataset.t==="log")));
   $("pageTitle").textContent=TITLES[t];
   $("banner").classList.toggle("hide", t!=="home");
-  ({home:renderHome, log:renderLog, analysis:renderAnalysis, settings:renderSettings, meal:()=>{ if(!meal) newMeal(); }, dose:prepDose}[t]||(()=>{}))();
+  ({home:renderHome, log:renderLog, analysis:renderAnalysis, settings:renderSettings, meal:()=>{ if(!meal) newMeal(); }, dose:prepDose, edit:renderEdit}[t]||(()=>{}))();
   window.scrollTo(0,0);
 }
 $("nav").onclick = e => { const b=e.target.closest(".tab"); if(b) show(b.dataset.t); };
@@ -690,11 +899,100 @@ function renderHome(){
   $("hCarbs").textContent = Math.round(tm.reduce((s,m)=>s+(m.carbs||0),0));
   $("hIns").textContent = r1(td.reduce((s,d)=>s+d.units,0));
   drawChart($("hChart"), now-DAY, now);
-  const items=[...tm.map(m=>({t:m.time,ic:"🍽️",a:TYPES[m.type],b:`${m.carbs} جم كارب`,c:m.taken?m.taken+" وحدة":"",p:m.photo})),
+  const items=[...tm.map(m=>({t:m.time,ic:"🍽️",a:TYPES[m.type]+(m.fatty?` <span class="tag fat">🍔 دسمة</span>`:"")+(m.awaitPhoto?` <span class="tag wait">📷 بانتظار الصورة</span>`:""),b:`${m.carbs} جم كارب`,c:m.taken?m.taken+" وحدة":"",p:m.photo,id:m.id})),
                ...td.filter(d=>!d.mealId).map(d=>({t:d.time,ic:d.type==="basal"?"🌙":"💉",a:DTYPES[d.type],b:d.bg!=null?"السكر "+d.bg:"",c:d.units+" وحدة"}))].sort((a,b)=>b.t-a.t);
-  $("hToday").innerHTML = items.length ? items.map(i=>`<div class="row"><span class="ico">${i.ic}</span><div class="grow"><div class="t">${esc(i.a)}</div><div class="s">${esc(i.b)}</div></div><div class="r"><b>${esc(i.c)}</b>${fmtH(i.t)}</div></div>`).join("") : `<div class="empty">ما سجّلت شيء اليوم</div>`;
+  $("hToday").innerHTML = items.length ? items.map(i=>`<div class="row${i.id?" click":""}" ${i.id?`data-edit="${i.id}"`:""}><span class="ico">${i.ic}</span><div class="grow"><div class="t">${i.id?i.a:esc(i.a)}</div><div class="s">${esc(i.b)}</div></div><div class="r"><b>${esc(i.c)}</b>${fmtH(i.t)}</div></div>`).join("") : `<div class="empty">ما سجّلت شيء اليوم</div>`;
+  renderTimer(); renderFat(true);
   checkMonthly();
 }
+/* ================= timer (eat after X min) + fat-dose reminders ================= */
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+function runShortcut(name, text){
+  if(!isIOS){ toast("الاختصار يشتغل على الآيفون. هنا العدّاد يشتغل داخل الموقع."); return; }
+  location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(text)}`;
+}
+const getTimer = () => { try{ return JSON.parse(store.get("sd_timer")||"null"); }catch{ return null; } };
+function setTimer(t){ store.set("sd_timer", JSON.stringify(t)); }
+function clearTimer(){ store.del("sd_timer"); }
+const hms = ms => { const s=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(s/3600), m=Math.floor(s%3600/60); return h? `${h}:${String(m).padStart(2,"0")}:${String(s%60).padStart(2,"0")}` : mmss(ms); };
+const mmss = ms => { const s=Math.max(0,Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+function beep(){ try{ navigator.vibrate?.([300,150,300]); const a=new (window.AudioContext||window.webkitAudioContext)(), o=a.createOscillator(), g=a.createGain();
+  o.frequency.value=880; g.gain.value=.15; o.connect(g); g.connect(a.destination); o.start(); setTimeout(()=>{o.frequency.value=1175},180); setTimeout(()=>{o.stop();a.close()},420); }catch{} }
+let timerState="";
+function renderTimer(){
+  const t=getTimer(), el=$("hTimer"), now=Date.now();
+  if(!t || !diary){ el.innerHTML=""; timerState=""; return; }
+  const m=diary.meals.find(x=>x.id===t.mealId);
+  if(!m || now>t.eatAt+45*MIN){ clearTimer(); el.innerHTML=""; timerState=""; return; }
+  const due=now>=t.eatAt, st=due?"due":"run";
+  if(st!==timerState){
+    if(timerState==="run" && due){ beep(); toast("🍽️ ابدأ الأكل الحين",5000); }
+    timerState=st;
+    el.innerHTML = due
+      ? `<div class="tcard go"><div class="tt"><span>🍽️ ابدأ الأكل الحين</span><button class="x" id="tHide" aria-label="إخفاء">×</button></div>
+          <div class="big" id="tBig">00:00</div><div class="sm">خلص الانتظار (${t.min} دقيقة) · ${esc(t.label||"")}</div>
+          <div class="acts" style="grid-template-columns:1fr"><button class="btn" id="tAte">🍽️ بدأت الأكل</button></div></div>`
+      : `<div class="tcard"><div class="tt"><span>💉 أخذت الإبرة ${fmtH(t.start)}</span><button class="x" id="tHide" aria-label="إلغاء">×</button></div>
+          <div class="big" id="tBig">${mmss(t.eatAt-now)}</div><div class="sm">ابدأ الأكل الساعة <b>${fmtH(t.eatAt)}</b> · ${esc(t.label||"")}</div>
+          <div class="acts"><button class="btn" id="tIos">⏱️ مؤقّت الآيفون</button><button class="btn ghost" id="tAte">🍽️ بدأت الأكل</button></div></div>`;
+    $("tHide").onclick=()=>{ clearTimer(); renderTimer(); };
+    $("tAte").onclick=async()=>{ m.eatTime=Date.now(); m.preMin=Math.max(0,Math.round((m.eatTime-m.time)/MIN));
+      if(m.fatPlan && m.fatDose?.status==="pending") m.fatPlan.at=m.eatTime+m.fatPlan.after*MIN;
+      clearTimer(); renderTimer(); renderFat(true); await saveDiary(); toast(`تم: الإبرة قبل الأكل بـ ${m.preMin} دقيقة ✅`); };
+    $("tIos") && ($("tIos").onclick=()=>runShortcut(diary.settings.sc.timer, String(Math.max(1,Math.ceil((t.eatAt-Date.now())/MIN)))));
+  }
+  const big=$("tBig"); if(big) big.textContent = due ? "+"+mmss(now-t.eatAt) : mmss(t.eatAt-now);
+}
+let fatState="";
+function renderFat(force){
+  const el=$("hFat"), now=Date.now(); if(!diary){ el.innerHTML=""; return; }
+  const list=diary.meals.filter(m=>m.fatDose?.status==="pending" && m.fatPlan && now<m.fatPlan.at+3*H).sort((a,b)=>a.fatPlan.at-b.fatPlan.at);
+  const key=list.map(m=>m.id+(now>=m.fatPlan.at?"D":"W")+m.fatPlan.at).join("|");
+  if(key===fatState && !force){ list.forEach(m=>{ const c=$("fLeft_"+m.id); if(c) c.textContent=hms(m.fatPlan.at-now); }); return; }
+  if(fatState && key!==fatState && list.some(m=>now>=m.fatPlan.at && !fatState.includes(m.id+"D"))){ beep(); toast("🍔 حان وقت جرعة الدسم",5000); }
+  fatState=key;
+  el.innerHTML = list.map(m=>{ const pl=m.fatPlan, due=now>=pl.at, lab=esc((m.desc||TYPES[m.type]).slice(0,30));
+    if(!due) return `<div class="tcard fatc"><div class="tt"><span>🍔 جرعة الدسم · ${lab}</span><button class="x" data-fcancel="${m.id}" aria-label="إلغاء">×</button></div>
+      <div class="sm" style="margin-top:6px;font-size:15px">الساعة <b>${fmtH(pl.at)}</b> · باقي <b id="fLeft_${m.id}" dir="ltr">${hms(pl.at-now)}</b></div>
+      <div class="sm">المخطط ${pl.units} وحدة، وتتعدّل وقتها حسب سكرك والسهم</div>
+      <div class="acts" style="grid-template-columns:1fr"><button class="btn" data-falarm="${m.id}">⏰ منبّه الآيفون ${fmtH(pl.at)}</button></div></div>`;
+    return `<div class="tcard fatc"><div class="tt"><span>🍔 حان وقت جرعة الدسم · ${lab}</span><button class="x" data-fcancel="${m.id}" aria-label="إلغاء">×</button></div>
+      <div class="fatdue" data-fm="${m.id}">
+        <div class="grid2"><div><label class="l" style="margin-top:0">🩸 سكرك الحين</label><input type="text" data-num lang="en" dir="ltr" class="fBg" inputmode="numeric" placeholder="مثال: 220"></div>
+          <div><label class="l" style="margin-top:0">⏳ إنسولين نشط</label><input disabled value="${r1(iobAt(now))}" dir="ltr" style="text-align:center"></div></div>
+        <div class="fNote sub" style="margin-top:6px"></div>
+        <div class="trend fTrend"></div>
+        <div class="fOut"></div>
+        <label class="l">💉 كم أخذت؟</label>
+        <div class="stepper"><button type="button" data-fs="-">−</button><input type="text" data-num lang="en" dir="ltr" class="fU" inputmode="decimal"><button type="button" data-fs="+">+</button></div>
+        <div class="grid2" style="margin-top:12px"><button class="btn fatb fTake" style="width:100%">💉 أخذتها</button><button class="btn ghost fSkip" style="width:100%">تخطيت</button></div>
+      </div></div>`; }).join("");
+  el.querySelectorAll(".fatdue").forEach(box=>{
+    const m=diary.meals.find(x=>x.id===box.dataset.fm), pl=m.fatPlan, bgI=box.querySelector(".fBg"), tr=box.querySelector(".fTrend"), out=box.querySelector(".fOut"), u=box.querySelector(".fU");
+    renderTrend(tr); const L=latestCgm();
+    if(L && now-L.t<=FRESH){ bgI.value=L.v; trendSet(tr, DEX2T[L.trend]||""); box.querySelector(".fNote").innerHTML=`<span class="okc">✓ من Dexcom قبل ${Math.round((now-L.t)/MIN)} دقيقة</span>`; }
+    else box.querySelector(".fNote").textContent="اكتب سكرك واختر السهم من تطبيق Dexcom.";
+    let touched=false;
+    const upd=()=>{ const bg=num(bgI.value); if(bg==null){ out.innerHTML=`<div class="sub" style="margin-top:8px">المخطط ${pl.units} وحدة. اكتب سكرك عشان أعدّلها.</div>`; if(!touched) u.value=""; return; }
+      const f=fatSuggest(pl.units, bg, trendVal(tr));
+      out.innerHTML=`<div class="sugg"><b>${f.units}</b><span>وحدة</span></div><div class="sub" style="text-align:center">${f.units===0?"⚠️ ":""}${esc(f.why)}${f.units&&f.units<pl.units?` (بدل ${pl.units})`:""}</div>
+        ${f.e>=diary.settings.fat.t3+80?`<div class="alert warn"><span class="ai">ℹ️</span><div>سكرك عالي. إذا تحتاج تصحيح استخدم شاشة <b>جرعة ← تصحيح</b>، لأنها تحسب الإنسولين النشط.</div></div>`:""}`;
+      if(!touched) u.value=f.units; box._sug=f; };
+    bgI.addEventListener("input",upd); tr.addEventListener("change",upd); u.addEventListener("input",()=>touched=true);
+    box.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{ touched=true; u.value=Math.max(0,r1((num(u.value)||0)+(b.dataset.fs==="+"?1:-1)*diary.settings.step)); });
+    upd();
+    box.querySelector(".fTake").onclick=async()=>{ const units=num(u.value), bg=num(bgI.value); if(!units) return toast("اكتب كم وحدة أخذت، أو اضغط تخطيت");
+      const t=Date.now(), d={id:uid(), time:t, type:"fat", units, mealId:m.id, bg, trend:trendVal(tr)||null, note:"جرعة الدسم", tags:[]}; diary.doses.push(d);
+      m.fatDose={status:"taken", suggested:box._sug?.units??null, taken:units, bg, trend:trendVal(tr)||null, time:t, doseId:d.id};
+      await saveDiary(); toast("تم حفظ جرعة الدسم ✅"); renderFat(true); renderHome(); };
+    box.querySelector(".fSkip").onclick=async()=>{ m.fatDose={status:"skipped", suggested:box._sug?.units??null, taken:0, bg:num(bgI.value), trend:trendVal(tr)||null, time:Date.now()};
+      await saveDiary(); toast("تم التسجيل: تخطيت جرعة الدسم"); renderFat(true); };
+  });
+  el.querySelectorAll("[data-fcancel]").forEach(b=>b.onclick=async()=>{ if(!confirm("إلغاء تذكير جرعة الدسم لهذي الوجبة؟")) return; const m=diary.meals.find(x=>x.id===b.dataset.fcancel); m.fatDose={status:"cancelled"}; await saveDiary(); renderFat(true); });
+  el.querySelectorAll("[data-falarm]").forEach(b=>b.onclick=()=>{ const m=diary.meals.find(x=>x.id===b.dataset.falarm); runShortcut(diary.settings.sc.alarm, fmtH(m.fatPlan.at)); });
+}
+setInterval(()=>{ if(diary && curTab==="home"){ renderTimer(); renderFat(); } }, 1000);
+
 let chartGeo=null;
 function drawChart(c, t0, t1, cur){
   if(cur===undefined && typeof chartPin!=="undefined" && chartPin && chartPin.t>=t0) cur=chartPin;
@@ -760,7 +1058,9 @@ let chartPin=null;
 /* ================= MEAL ================= */
 function newMeal(){
   const now=Date.now();
-  meal = {id:uid(), time:now, type:guessType(now), items:[], carbs:0, low:null, high:null, confidence:"", notes:"", photoFile:null, labelFile:null, tags:[]};
+  meal = {id:uid(), time:now, type:guessType(now), items:[], carbs:0, low:null, high:null, confidence:"", notes:"", photoFile:null, labelFile:null, tags:[], fat:null, protein:null, fatty:false, fatAuto:false, order:false, fatPlan:null};
+  $("mOrderBtn").classList.remove("on"); $("mDesc").placeholder="مثال: نص صحن رز ودجاج";
+  trendSet($("mTrend"),""); $("mTrend").dataset.touched=""; segSet($("mInj"),"pre");
   segSet($("mType"), meal.type); [...$("mTags").children].forEach(c=>c.classList.remove("on"));
   $("mShot").innerHTML=`<span class="big">📷</span><b>اضغط هنا لفتح الكاميرا</b><span class="sub">تنفتح الكاميرا داخل الموقع</span>`;
   $("mLabelThumb").classList.add("hide"); $("mLabelBtn").textContent="🏷️ أضف صورة ملصق القيمة الغذائية (اختياري)";
@@ -780,17 +1080,30 @@ function fillMealBg(){
   const L=latestCgm(), now=Date.now(), age=L?Math.round((now-L.t)/MIN):null;
   if(L && now-L.t<=FRESH){
     if(!$("mBg").dataset.touched){ $("mBg").value=L.v; $("mBg").dispatchEvent(new Event("input")); $("mBg").dataset.touched=""; }
+    if(!$("mTrend").dataset.touched && DEX2T[L.trend]){ trendSet($("mTrend"), DEX2T[L.trend]); $("mTrend").dataset.touched=""; }
     $("mBgNote").innerHTML=`<span class="okc">✓ أخذتها من Dexcom (قبل ${age} دقيقة)</span> — تقدر تعدّلها`;
   } else {
     $("mBgNote").textContent = L ? `اكتب القراءة من تطبيق ONE+ الحين. (آخر قراءة وصلت الموقع: ${L.v} قبل ${age} دقيقة، وهي قديمة)` : "اكتب القراءة من تطبيق ONE+ الحين";
   }
 }
-$("mBg").addEventListener("input", e=>{ if(e.isTrusted) e.target.dataset.touched="1"; });
+$("mBg").addEventListener("input", e=>{ if(e.isTrusted) e.target.dataset.touched="1"; mTrendNote(); });
+function mTrendNote(){ $("mTrendNote").innerHTML = trendNote(trendVal($("mTrend")), num($("mBg").value)); }
+$("mTrend").addEventListener("change", ()=>{ mTrendNote(); updateMealDose(); });
+$("mOrderBtn").onclick = () => { meal.order=!meal.order; $("mOrderBtn").classList.toggle("on",meal.order);
+  $("mDesc").placeholder = meal.order ? "اكتب الطلب بالتفصيل: المطعم، الحجم، الإضافات. مثال: وجبة برقر البيك مع بطاطس وسط وكاتشب" : "مثال: نص صحن رز ودجاج";
+  if(meal.order){ $("mDesc").focus(); toast("اكتب الطلب، وبعد ما يوصل أضف صورته من السجل"); } };
+$("mFatChip").onclick = () => { meal.fatty=!meal.fatty; meal.fatAuto=false; showFat(); updateMealDose(); };
+function showFat(){
+  $("mFatChip").classList.toggle("on", !!meal.fatty);
+  $("mFatInfo").innerHTML = meal.fat!=null ? `دهون <b>${meal.fat}</b> جم · بروتين <b>${meal.protein??"–"}</b> جم${meal.fatAuto?" (من Claude)":""}` : "اضغطها إذا الأكل دسم (مقلي، جبن، صوصات)";
+}
+$("mInj").addEventListener("change", updateMealDose);
 $("mType").addEventListener("change",()=>{ meal.type=segVal($("mType")); updateMealDose(); });
 $("mTags").addEventListener("change",()=>{ meal.tags=tagVals($("mTags")); });
 $("mFavs").onclick = e => { const c=e.target.closest(".chip"); if(!c) return; const f=diary.favorites.find(x=>x.id===c.dataset.id); if(!f) return;
   [...$("mFavs").children].forEach(x=>x.classList.toggle("on",x===c));
-  meal.items=structuredClone(f.items); $("mDesc").value=f.desc||f.name; meal.confidence="محفوظة"; meal.low=meal.high=null; meal.notes=""; showItems(); };
+  meal.items=structuredClone(f.items); $("mDesc").value=f.desc||f.name; meal.confidence="محفوظة"; meal.low=meal.high=null; meal.notes="";
+  meal.fat=f.fat??null; meal.protein=f.protein??null; meal.fatty=!!f.fatty; meal.fatAuto=false; meal.fatPlan=null; showItems(); };
 $("mSaveFav").onchange = e => $("mFavName").classList.toggle("hide", !e.target.checked);
 
 $("btnAnalyze").onclick = async () => {
@@ -807,6 +1120,7 @@ $("btnAnalyze").onclick = async () => {
     const j = parseJson(await claude(content, CARB_SYSTEM));
     meal.items = (j.items||[]).map(i=>({name:i.name, grams:Math.round(+i.grams||0), carbs:Math.round(+i.carbs||0)}));
     meal.low=j.low; meal.high=j.high; meal.confidence={high:"عالية",medium:"متوسطة",low:"منخفضة"}[j.confidence]||j.confidence; meal.notes=j.notes||"";
+    applyFat(meal, j); meal.fatPlan=null;
     showItems(); $("mItemsCard").scrollIntoView({behavior:"smooth",block:"start"});
   }catch(e){ toast("خطأ من Claude: "+e.message,6000); }
   finally{ btn.disabled=false; btn.textContent="✨ احسب الكارب وجرعة الإنسولين المقترحة"; }
@@ -817,7 +1131,7 @@ function showItems(){
   $("mItemsCard").classList.remove("hide"); $("mDoseCard").classList.remove("hide");
   $("mItems").innerHTML = meal.items.map((it,i)=>`<div class="irow" data-i="${i}"><input data-k="name" value="${esc(it.name)}"><input type="text" data-num lang="en" dir="ltr" autocomplete="off" data-k="grams" value="${it.grams}" inputmode="numeric"><input type="text" data-num lang="en" dir="ltr" autocomplete="off" data-k="carbs" value="${it.carbs}" inputmode="numeric"><button class="x" data-del="${i}">×</button></div>`).join("");
   $("mAiNote").classList.toggle("hide", !meal.notes); $("mAiNote").textContent = "💡 "+meal.notes;
-  recalcCarbs();
+  showFat(); recalcCarbs();
 }
 $("mItems").addEventListener("input", e=>{ const r=e.target.closest(".irow"), k=e.target.dataset.k; if(!r||!k) return;
   meal.items[r.dataset.i][k] = k==="name"?e.target.value:(num(e.target.value)||0); recalcCarbs(); });
@@ -833,32 +1147,89 @@ $("mCarbs").oninput = e => { meal.carbs = num(e.target.value)||0; updateMealDose
 ["mBg","mTime"].forEach(i=>$(i).addEventListener("input",updateMealDose));
 function updateMealDose(){
   if(!meal || $("mDoseCard").classList.contains("hide")) return;
-  const bg=num($("mBg").value), ms=fromLocalInput($("mTime").value), d=calcDose(meal.carbs, bg, meal.type, ms);
+  const bg=num($("mBg").value), tr=trendVal($("mTrend")), ms=fromLocalInput($("mTime").value), d=calcDose(meal.carbs, bg, meal.type, ms, tr);
   $("mFormula").innerHTML = `
     🍽️ الأكل: <bdi dir="ltr">${Math.round(meal.carbs)} ÷ ${d.icr} = <b>${r1(d.mealU)}</b></bdi><br>
-    ${bg!=null?`🩸 التصحيح: <bdi dir="ltr">(${bg} − ${d.target}) ÷ ${d.isf} = <b>${r1(d.corrU)}</b></bdi><br>`:`🩸 التصحيح: اكتب السكر الآن<br>`}
+    ${bg!=null?`🩸 التصحيح: <bdi dir="ltr">(${d.adj?`${bg} ${sgn(d.adj)}`:bg} − ${d.target}) ÷ ${d.isf} = <b>${r1(d.corrU)}</b></bdi>${d.adj?`<br><span class="sub">السهم ${TLABEL[tr]}: ${d.adj>0?"زاد":"نقص"} الجرعة ${r1(Math.abs(d.adj/d.isf))} وحدة</span>`:""}<br>`:`🩸 التصحيح: اكتب السكر الآن<br>`}
     ⏳ الإنسولين النشط: <b>${d.iob>0.05?"−"+r1(d.iob):"0"}</b><br>
     = <b>${r1(d.total)}</b> ← مقرّب <b>${d.suggested}</b>${d.capped?` <span class="err">(الحد الأقصى ${diary.settings.maxDose})</span>`:""}`;
   $("mSuggest").textContent = d.suggested;
-  $("mBgShow").innerHTML = bg!=null ? `🩸 السكر المعتمد في الحساب: <b>${bg}</b> mg/dL <span class="sub">(تغيّره من الخطوة 1)</span>` : `<span class="err">🩸 اكتب سكرك الحالي في الخطوة 1</span>`;
+  $("mBgShow").innerHTML = bg!=null ? `🩸 السكر المعتمد: <b>${bg}</b>${tr?` ${trendIcon(tr)} ${TLABEL[tr]}`:""} <span class="sub">(تغيّره من الخطوة 1)</span>` : `<span class="err">🩸 اكتب سكرك الحالي في الخطوة 1</span>`;
   if(!$("mTaken").dataset.touched) $("mTaken").value = d.suggested;
+  $("mWarn").innerHTML = stackWarn(ms);
+  // fatty meal: warning + separate reminder for the 2nd dose
+  const f=diary.settings.fat;
+  if(meal.fatty){
+    const auto=fatPlanUnits(d.mealU);
+    if(!meal.fatPlan) meal.fatPlan={units:auto, after:f.after, auto:true};
+    else if(meal.fatPlan.auto) meal.fatPlan.units=auto;
+    const pl=meal.fatPlan, has=f.on && pl.units>=1;
+    $("mFatBox").innerHTML = `<div class="alert fat"><span class="ai">🍔</span><div><b>وجبة دسمة: السكر غالباً يرتفع متأخر</b> (بعد 3–5 ساعات).<br>الجرعة فوق ما تغيّرت.
+      ${has?`<div class="fatplan"><div><div class="sub">تذكير جرعة الدسم (وحدة)</div><div class="stepper"><button type="button" data-fs="-">−</button><input type="text" data-num lang="en" dir="ltr" id="mFatU" value="${pl.units}" inputmode="decimal"><button type="button" data-fs="+">+</button></div></div>
+        <div><div class="sub">بعد الأكل بـ</div><select id="mFatAfter">${[60,90,120,150,180,240].map(m=>`<option value="${m}" ${m===pl.after?"selected":""}>${m>=60&&m%60===0?(m/60)+" ساعة":(m/60).toFixed(1)+" ساعة"}</option>`).join("")}</select></div></div>
+        <div class="sub" style="margin-top:6px">وقت المنبّه الموقع يعيد الحساب حسب سكرك والسهم، وممكن يقللها أو يقول لا تاخذ.</div>`
+      : (f.on?`<div class="sub" style="margin-top:4px">جرعة الدسم أقل من وحدة، ما فيه تذكير.</div>`:"")}</div></div>`;
+    const fu=$("mFatU"); if(fu){ fu.oninput=()=>{ pl.units=num(fu.value)||0; pl.auto=false; };
+      $("mFatBox").querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{ pl.units=Math.max(0,r1((num(fu.value)||0)+(b.dataset.fs==="+"?1:-1)*diary.settings.step)); pl.auto=false; fu.value=pl.units; });
+      $("mFatAfter").onchange=e=>{ pl.after=+e.target.value; }; }
+  } else $("mFatBox").innerHTML="";
+  // timer hint
+  const inj=segVal($("mInj")), pt=preTimer(bg,tr);
+  $("mTimerHint").innerHTML = inj!=="pre" ? `<div class="sub" style="margin-top:8px">ما فيه مؤقّت. ينحفظ إنك أخذتها ${inj==="with"?"مع الأكل":"بعد الأكل"}.</div>`
+    : !pt ? `<div class="sub" style="margin-top:8px">اكتب سكرك عشان أحسب وقت الانتظار.</div>`
+    : pt.low ? `<div class="alert bad"><span class="ai">🍽️</span><div><b>كل الحين</b>: سكرك المتوقع <b>${pt.e}</b> منخفض. فكّر تاخذ الإبرة مع الأكل أو بعده.</div></div>`
+    : pt.min ? `<div class="alert info"><span class="ai">⏱️</span><div>بعد الحفظ يبدأ مؤقّت: <b>ابدأ الأكل بعد ${pt.min} دقيقة</b> (سكرك المتوقع ${pt.e}).</div></div>`
+    : `<div class="alert good"><span class="ai">🍽️</span><div><b>كل الحين</b>، سكرك المتوقع ${pt.e}.</div></div>`;
+  renderSimilar();
 }
+/* ---- "last time you ate something similar" ---- */
+const STOP=new Set("مع فيه في على صحن حبه حبتين كبير صغير وسط نص ربع شريحه شرحتين كاس كاسه قطعه قطعتين واحد وحده تقريبا عليه عليهم معه".split(" "));
+function words(t){ return new Set(String(t||"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064B-\u0652]/g,"")
+  .replace(/[^\u0600-\u06FFa-zA-Z ]/g," ").split(/\s+/).map(w=>w.replace(/^(وال|بال|ال)(?=...)/,"").replace(/^و(?=....)/,"")).filter(w=>w.length>=3&&!STOP.has(w))); }
+function similarMeals(desc, items, excludeId){
+  const A=words(desc+" "+(items||[]).map(i=>i.name).join(" ")); if(!A.size) return [];
+  return diary.meals.filter(m=>m.id!==excludeId && m.carbs>0).map(m=>{ const B=words((m.desc||"")+" "+(m.items||[]).map(i=>i.name).join(" "));
+    const c=[...A].filter(w=>B.has(w)).length; return {m, c, sc:c/Math.max(1,Math.min(A.size,B.size))}; })
+    .filter(x=>x.c>=2||(x.c>=1&&x.sc>=0.5)).sort((a,b)=>b.sc-a.sc||b.m.time-a.m.time).slice(0,2).map(x=>x.m);
+}
+function curveLine(m){
+  const c=mealCurve(m); if(!c) return `<span class="sub">ما فيه قراءات كافية بعدها</span>`;
+  return (c.peakMin<=15 ? `🔺 ما ارتفع بعد الأكل` : `🔺 أعلى <b>${c.peak}</b> بعد ${dur(c.peakMin)}`) + ` · 🔻 أقل <b class="${c.low<70?"err":""}">${c.low}</b> بعد ${dur(c.lowMin)}${c.done?"":" (حتى الآن)"}`;
+}
+function renderSimilar(){
+  const list=similarMeals($("mDesc").value, meal.items, meal.id);
+  $("mSimilar").innerHTML = list.length ? `<div class="alert info" style="display:block"><b>🔁 آخر مرة أكلت شي مشابه</b>${list.map(m=>`<div class="sim"><div class="grow"><b>${esc((m.desc||m.items.map(i=>i.name).join("، ")).slice(0,40))}</b> <span class="sub">· ${fmtDay(m.time)}</span><br>
+    ${m.carbs} جم · <b>${m.taken??0}</b> وحدة${m.fatDose?.status==="taken"?` + ${m.fatDose.taken} دسم`:""} · السكر قبل ${m.bgBefore??"–"}<br>${curveLine(m)}</div></div>`).join("")}</div>` : "";
+}
+const curveShort = c => (c.peakMin<=15 ? `🔺 ما ارتفع` : `🔺 <b>${c.peak}</b> (${dur(c.peakMin)})`) + ` · 🔻 <b class="${c.low<70?"err":""}">${c.low}</b> (${dur(c.lowMin)})` + (c.done?"":" · حتى الآن");
+const dur = mn => mn<60 ? `${mn} د` : `${r1(mn/60)} س`;
 $("mTaken").addEventListener("input", e => e.target.dataset.touched="1");
 
 $("btnSaveMeal").onclick = async () => {
   const btn=$("btnSaveMeal"); btn.disabled=true; btn.innerHTML='<span class="spin"></span> يحفظ…';
   try{
-    const ms=fromLocalInput($("mTime").value), bg=num($("mBg").value), units=num($("mTaken").value)||0, d=calcDose(meal.carbs,bg,meal.type,ms);
+    const ms=fromLocalInput($("mTime").value), bg=num($("mBg").value), tr=trendVal($("mTrend")), units=num($("mTaken").value)||0, d=calcDose(meal.carbs,bg,meal.type,ms,tr);
+    const inj=segVal($("mInj")), pt=preTimer(bg,tr), pl=meal.fatty&&meal.fatPlan&&diary.settings.fat.on&&meal.fatPlan.units>=1 ? meal.fatPlan : null;
     const m = {id:meal.id, time:ms, type:meal.type, desc:$("mDesc").value.trim(), items:meal.items, carbs:Math.round(meal.carbs),
       carbsLow:meal.low, carbsHigh:meal.high, confidence:meal.confidence, aiNotes:meal.notes, tags:meal.tags,
-      bgBefore:bg, iobAtMeal:r1(d.iob), icrUsed:d.icr, isfUsed:d.isf, targetUsed:d.target, suggested:d.suggested, taken:units,
+      bgBefore:bg, trend:tr||null, trendAdj:d.adj, iobAtMeal:r1(d.iob), icrUsed:d.icr, isfUsed:d.isf, targetUsed:d.target, suggested:d.suggested, taken:units,
       expected3h: bg!=null ? Math.round(bg + (meal.carbs/d.icr - units - d.iob)*d.isf) : null,
-      bg3h:null, photo:null, label:null, doseId:null};
+      inj, preMin: inj==="pre" ? (pt?.min ?? null) : 0,
+      fat:meal.fat, protein:meal.protein, fatty:!!meal.fatty, fatAuto:!!meal.fatAuto,
+      fatPlan: pl ? {units:pl.units, after:pl.after, at: ms + ((inj==="pre"&&pt?.min)||0)*MIN + pl.after*MIN} : null,
+      fatDose: pl ? {status:"pending"} : null,
+      awaitPhoto: !!meal.order && !meal.photoFile,
+      bg3h:null, curve:null, photo:null, label:null, doseId:null};
     if(meal.photoFile){ const s=await shrink(meal.photoFile,640,0.7); m.photo=`log/photos/${m.id}.jpg`; await ghPut(m.photo,s.b64,null,"meal photo"); photoCache[m.photo]=s.url; }
     if(meal.labelFile){ const s=await shrink(meal.labelFile,900,0.75); m.label=`log/photos/${m.id}_label.jpg`; await ghPut(m.label,s.b64,null,"label photo"); photoCache[m.label]=s.url; }
     if(units>0){ const dose={id:uid(), time:ms, type:"meal", units, mealId:m.id, bg, note:"", tags:meal.tags}; diary.doses.push(dose); m.doseId=dose.id; }
     diary.meals.push(m);
-    if($("mSaveFav").checked) diary.favorites.push({id:uid(), name:$("mFavName").value.trim()||m.desc||TYPES[m.type], desc:m.desc, items:structuredClone(m.items), carbs:m.carbs});
+    if($("mSaveFav").checked) diary.favorites.push({id:uid(), name:$("mFavName").value.trim()||m.desc||TYPES[m.type], desc:m.desc, items:structuredClone(m.items), carbs:m.carbs, fat:m.fat, protein:m.protein, fatty:m.fatty});
+    // start the "eat after X minutes" timer (only if the dose is now-ish)
+    if(units>0 && inj==="pre" && pt && Math.abs(Date.now()-ms)<20*MIN){
+      if(pt.min>0) setTimer({mealId:m.id, start:ms, eatAt:ms+pt.min*MIN, min:pt.min, label:m.desc||TYPES[m.type]});
+      else { clearTimer(); m.preMin=0; toast(pt.low?"🍽️ كل الحين، سكرك منخفض":"🍽️ كل الحين",4000); }
+    }
     await saveDiary(); toast("تم حفظ الوجبة ✅"); meal=null; show("home");
   }catch(e){ toast("فشل الحفظ: "+e.message,6000); }
   finally{ btn.disabled=false; btn.textContent="حفظ"; }
@@ -873,6 +1244,7 @@ function prepDose(){
   const now=Date.now(); $("dTime").value=localInput(now); $("dUnits").value=""; $("dUnits").dataset.touched=""; $("dNote").value="";
   $("dDesc").value=""; pastPhoto=null; $("dShot").innerHTML=EMPTY_DSHOT; $("dBg").dataset.touched="";
   [...$("dTags").children].forEach(c=>c.classList.remove("on"));
+  trendSet($("dTrend"),""); $("dTrend").dataset.touched="";
   applyDoseMode();
 }
 function applyDoseMode(){
@@ -884,10 +1256,11 @@ function applyDoseMode(){
   $("dBgLbl").textContent    = past ? "🩸 كم كان سكرك قبل الأكل؟" : "السكر (اختياري)";
   $("dTimeLbl").textContent  = past ? "🕐 متى أكلت؟" : "الوقت";
   $("dBgNote").classList.toggle("hide",!past);
+  $("dTrendWrap").classList.toggle("hide", t==="basal");
   if(changed){
     $("dBg").dataset.touched=""; $("dUnits").dataset.touched=past?"1":""; if(past) $("dUnits").value="";
     $("dTime").value = localInput(past ? now-30*MIN : now);
-    if(!past){ const L=latestCgm(); $("dBg").value = L&&now-L.t<=FRESH ? L.v : ""; }
+    if(!past){ const L=latestCgm(), fresh=L&&now-L.t<=FRESH; $("dBg").value = fresh ? L.v : ""; if(!$("dTrend").dataset.touched) trendSet($("dTrend"), fresh?DEX2T[L.trend]||"":""); }
   }
   if(past) fillPastBg();
   updateDoseFormula();
@@ -903,19 +1276,23 @@ $("dTime").addEventListener("input", ()=>{ if(doseMode==="pastmeal") fillPastBg(
 $("dShot").onclick=()=>openCamera("past"); $("dCamBtn").onclick=()=>openCamera("past");
 $("dGalBtn").onclick=()=>{ camTarget="past"; $("filePick").click(); };
 $("dType").addEventListener("change",applyDoseMode); ["dBg","dTime"].forEach(i=>$(i).addEventListener("input",updateDoseFormula));
+$("dTrend").addEventListener("change",updateDoseFormula);
 function updateDoseFormula(){
-  const t=segVal($("dType")), bg=num($("dBg").value), el=$("dFormula");
+  const t=segVal($("dType")), bg=num($("dBg").value), tr=trendVal($("dTrend")), el=$("dFormula"), ms=fromLocalInput($("dTime").value);
+  $("dTrendNote").innerHTML = t==="correction" ? trendNote(tr,bg) : "للتسجيل فقط";
+  $("dWarn").innerHTML = t==="correction" ? stackWarn(ms) : "";
   if(t!=="correction"||bg==null){ el.classList.add("hide"); return; }
-  const d=calcDose(0,bg,"lunch",fromLocalInput($("dTime").value));
+  const d=calcDose(0,bg,"lunch",ms,tr);
   el.classList.remove("hide");
-  el.innerHTML=`المقترح للتصحيح: <b>${d.suggested} وحدة</b><br><span style="font-size:12px">التصحيح: <bdi dir="ltr">(${bg} − ${d.target}) ÷ ${d.isf} = ${r1(d.corrU)}</bdi><br>ناقص الإنسولين النشط: <bdi dir="ltr">${r1(d.iob)}</bdi></span>`;
+  el.innerHTML=`المقترح للتصحيح: <b>${d.suggested} وحدة</b><br><span style="font-size:12px">التصحيح: <bdi dir="ltr">(${d.adj?`${bg} ${sgn(d.adj)}`:bg} − ${d.target}) ÷ ${d.isf} = ${r1(d.corrU)}</bdi><br>ناقص الإنسولين النشط: <bdi dir="ltr">${r1(d.iob)}</bdi></span>`;
   if(!$("dUnits").dataset.touched) $("dUnits").value=d.suggested||"";
 }
 $("dUnits").addEventListener("input", e => e.target.dataset.touched="1");
 $("btnSaveDose").onclick = async () => {
   if(segVal($("dType"))==="pastmeal") return savePastMeal();
   const units=num($("dUnits").value); if(!units) return toast("اكتب عدد الوحدات");
-  diary.doses.push({id:uid(), time:fromLocalInput($("dTime").value), type:segVal($("dType")), units, bg:num($("dBg").value), note:$("dNote").value.trim(), tags:tagVals($("dTags"))});
+  const ty=segVal($("dType"));
+  diary.doses.push({id:uid(), time:fromLocalInput($("dTime").value), type:ty, units, bg:num($("dBg").value), trend:ty==="correction"?trendVal($("dTrend"))||null:null, note:$("dNote").value.trim(), tags:tagVals($("dTags"))});
   await saveDiary(); toast("تم حفظ الجرعة ✅"); show("home");
 };
 
@@ -929,7 +1306,7 @@ async function savePastMeal(){
   try{
     const time=fromLocalInput($("dTime").value), bg=num($("dBg").value), type=guessType(time), s=diary.settings, iob=iobAt(time), photo=pastPhoto;
     const m={id:uid(), time, type, desc, items:[], carbs:0, carbsLow:null, carbsHigh:null, confidence:"", aiNotes:"", tags:tagVals($("dTags")),
-      bgBefore:bg, iobAtMeal:r1(iob), icrUsed:s.icr[type], isfUsed:s.isf, targetUsed:s.target, suggested:null, taken:units,
+      bgBefore:bg, trend:trendVal($("dTrend"))||null, iobAtMeal:r1(iob), icrUsed:s.icr[type], isfUsed:s.isf, targetUsed:s.target, suggested:null, taken:units,
       expected3h:null, bg3h:null, photo:null, label:null, doseId:null, loggedLate:true};
     if(photo){ const sh=await shrink(photo,640,0.7); m.photo=`log/photos/${m.id}.jpg`; await ghPut(m.photo,sh.b64,null,"meal photo"); photoCache[m.photo]=sh.url; }
     if(units>0){ const d={id:uid(), time, type:"meal", units, mealId:m.id, bg, note:"وجبة سابقة", tags:m.tags}; diary.doses.push(d); m.doseId=d.id; }
@@ -948,7 +1325,7 @@ async function estimatePastCarbs(m, photo){
     const j=parseJson(await claude(content, CARB_SYSTEM));
     m.items=(j.items||[]).map(i=>({name:i.name, grams:Math.round(+i.grams||0), carbs:Math.round(+i.carbs||0)}));
     m.carbs=Math.round(m.items.reduce((a,i)=>a+i.carbs,0)); m.carbsLow=j.low; m.carbsHigh=j.high;
-    m.confidence={high:"عالية",medium:"متوسطة",low:"منخفضة"}[j.confidence]||j.confidence; m.aiNotes=j.notes||"";
+    m.confidence={high:"عالية",medium:"متوسطة",low:"منخفضة"}[j.confidence]||j.confidence; m.aiNotes=j.notes||""; applyFat(m,j);
     if(m.bgBefore!=null){
       m.suggested=roundStep(Math.max(0, m.carbs/m.icrUsed + (m.bgBefore-m.targetUsed)/m.isfUsed - m.iobAtMeal), diary.settings.step);
       m.expected3h=Math.round(m.bgBefore+(m.carbs/m.icrUsed-(m.taken||0)-(m.iobAtMeal||0))*m.isfUsed);
@@ -957,10 +1334,19 @@ async function estimatePastCarbs(m, photo){
     if(curTab==="home") renderHome(); if(curTab==="log") renderLog();
   }catch(e){ toast("ما قدرت أحسب كارب الوجبة السابقة: "+e.message,5000); }
 }
-/* ================= 3h follow-up ================= */
+/* ================= follow-ups: 3h value + 5h curve (peak / lowest) ================= */
+function mealCurve(m){
+  if(m.curve) return {...m.curve, done:true};
+  const t0=m.time, now=Date.now(), end=Math.min(now, t0+5*H), pts=cgm.filter(p=>p.t>=t0&&p.t<=end);
+  if(pts.length<6) return null;
+  let pk=pts[0], lo=null; for(const p of pts){ if(p.v>pk.v) pk=p; if(p.t>=t0+30*MIN && (!lo||p.v<lo.v)) lo=p; }
+  lo ||= pts.reduce((a,b)=>b.v<a.v?b:a);
+  return {peak:pk.v, peakMin:Math.round((pk.t-t0)/MIN), low:lo.v, lowMin:Math.round((lo.t-t0)/MIN), done: now-t0>=5*H};
+}
 function fillFollowups(){
   let changed=false; const now=Date.now();
   for(const m of diary.meals){
+    if(!m.curve && now-m.time>=5*H){ const c=mealCurve(m); if(c && cgm.filter(p=>p.t>=m.time&&p.t<=m.time+5*H).length>=36){ delete c.done; m.curve=c; changed=true; } }
     if(m.bg3h!=null || now-m.time<3*H) continue;
     const p=bgAt(m.time+3*H); if(p){ m.bg3h=p.v; m.bg3hTime=p.t; changed=true; }
     if(m.bgBefore==null){ const b=bgAt(m.time); if(b){ m.bgBefore=b.v; m.bgBeforeFromCgm=true; changed=true; } }
@@ -976,12 +1362,15 @@ function renderLog(){
   let html="", day="";
   for(const e of ev){
     const d=fmtDay(e.t); if(d!==day){ if(day) html+="</div>"; html+=`<div class="day-h">${esc(d)}</div><div class="card" style="padding:4px 16px">`; day=d; }
-    if(e.k==="m"){ const m=e.o, diff=m.bg3h!=null&&m.expected3h!=null?m.bg3h-m.expected3h:null;
-      html+=`<div class="row" data-m="${m.id}"><img class="ico" data-p="${esc(m.photo||"")}" alt="">
-        <div class="grow"><div class="t">${TYPES[m.type]}${m.loggedLate?`<span class="tag">🕐 سابقة</span>`:""}${(m.tags||[]).map(t=>`<span class="tag">${TAGS[t]}</span>`).join("")}</div>
-        <div class="s">${m.carbs} جم كارب · قبل ${m.bgBefore??"–"} · بعد 3س ${m.bg3h??"⏳"}${diff!=null?` <bdi dir="ltr">(${diff>0?"+":""}${diff})</bdi>`:""}</div>
+    if(e.k==="m"){ const m=e.o, diff=m.bg3h!=null&&m.expected3h!=null?m.bg3h-m.expected3h:null, c=Date.now()-m.time>=30*MIN?mealCurve(m):null;
+      const fd=m.fatDose, extra=diary.doses.filter(d=>d.mealId===m.id&&d.type==="extra").reduce((a,d)=>a+d.units,0);
+      html+=`<div class="row click" data-edit="${m.id}"><img class="ico" data-p="${esc(m.photo||"")}" alt="">
+        <div class="grow"><div class="t">${TYPES[m.type]}${m.loggedLate?`<span class="tag">🕐 سابقة</span>`:""}${m.fatty?`<span class="tag fat">🍔 دسمة</span>`:""}${m.awaitPhoto?`<span class="tag wait">📷 بانتظار الصورة</span>`:""}${(m.tags||[]).map(t=>`<span class="tag">${TAGS[t]}</span>`).join("")}</div>
+        <div class="s" style="white-space:normal">${m.carbs} جم كارب · قبل ${m.bgBefore??"–"}${m.trend?" "+TCHAR[m.trend]:""} · بعد 3س ${m.bg3h??"⏳"}${diff!=null?` <bdi dir="ltr">(${diff>0?"+":""}${diff})</bdi>`:""}</div>
+        ${c?`<div class="curve">${curveShort(c)}</div>`:""}
+        ${fd&&fd.status!=="pending"&&fd.status!=="cancelled"?`<div class="curve">🍔 جرعة الدسم: ${fd.status==="taken"?`<b>${fd.taken}</b> وحدة`:"تخطيت"}${fd.suggested!=null?` (المقترح ${fd.suggested})`:""}</div>`:""}
         <div class="s">${esc(m.desc||m.items.map(i=>i.name).join("، "))}</div></div>
-        <div class="r"><b>${m.taken??"–"} وحدة</b>${fmtH(m.time)}<br><button class="link" style="color:var(--low);font-size:12px;padding:0" data-delm="${m.id}">حذف</button></div></div>`;
+        <div class="r"><b>${m.taken??"–"}${extra?"+"+extra:""} وحدة</b>${fmtH(m.time)}${m.inj==="pre"&&m.preMin!=null?`<br><span style="font-size:11px">قبل الأكل ${m.preMin}د</span>`:m.inj==="with"?`<br><span style="font-size:11px">مع الأكل</span>`:m.inj==="after"?`<br><span style="font-size:11px">بعد الأكل</span>`:""}</div><span class="chev">‹</span></div>`;
     } else { const d=e.o;
       html+=`<div class="row"><span class="ico">${d.type==="basal"?"🌙":"💉"}</span><div class="grow"><div class="t">${DTYPES[d.type]}${(d.tags||[]).map(t=>`<span class="tag">${TAGS[t]}</span>`).join("")}</div>
         <div class="s">${d.bg!=null?"السكر "+d.bg:""} ${esc(d.note||"")}</div></div>
@@ -991,14 +1380,85 @@ function renderLog(){
   for(const img of $("logList").querySelectorAll("img[data-p]")){ if(img.dataset.p) ghBlobUrl(img.dataset.p).then(u=>{ if(u) img.src=u; }); else img.replaceWith(Object.assign(document.createElement("span"),{className:"ico",textContent:"🍽️"})); }
 }
 $("logList").onclick = async e => {
-  const m=e.target.dataset.delm, d=e.target.dataset.deld;
-  if(m && confirm("حذف هذه الوجبة وجرعتها؟")){ const ml=diary.meals.find(x=>x.id===m); diary.meals=diary.meals.filter(x=>x.id!==m); if(ml?.doseId) diary.doses=diary.doses.filter(x=>x.id!==ml.doseId); }
-  else if(d && confirm("حذف هذه الجرعة؟")) diary.doses=diary.doses.filter(x=>x.id!==d);
-  else return;
-  await saveDiary(); renderLog();
+  const d=e.target.dataset.deld;
+  if(d && confirm("حذف هذه الجرعة؟")){ diary.doses=diary.doses.filter(x=>x.id!==d); await saveDiary(); renderLog(); }
 };
+document.addEventListener("click", e=>{ if(e.target.closest("[data-deld]")) return; const r=e.target.closest("[data-edit]"); if(r){ editId=r.dataset.edit; show("edit"); } });
+
+/* ================= EDIT MEAL ================= */
+let editId=null, editM=null, editNew=null, editFat=false;
+const EMPTY_ESHOT = '<span class="big">📷</span><b>أضف صورة الوجبة</b><span class="sub">من الكاميرا أو من الصور</span>';
+function renderEdit(){
+  const m=editM=diary.meals.find(x=>x.id===editId); if(!m){ show("log"); return; }
+  editNew=null; editFat=!!m.fatty; $("eCmp").innerHTML="";
+  $("eShot").innerHTML = m.photo ? '<span class="spin" style="border-color:#8886;border-top-color:var(--text)"></span>' : (m.awaitPhoto?'<span class="big">🛵</span><b>وصل الطلب؟ صوّره</b><span class="sub">Claude يقارن الصورة مع الوصف</span>':EMPTY_ESHOT);
+  if(m.photo) ghBlobUrl(m.photo).then(u=>{ if(editM===m && !editNew) $("eShot").innerHTML=u?`<img src="${u}" alt=""><button class="retake">📷 تغيير</button>`:EMPTY_ESHOT; });
+  $("eTime").value=localInput(m.time); segSet($("eType"),m.type); $("eDesc").value=m.desc||"";
+  $("eCarbs").value=m.carbs??""; $("eBg").value=m.bgBefore??""; trendSet($("eTrend"),m.trend||""); $("eUnits").value=m.taken??0;
+  segSet($("eInj"), m.inj||""); $("ePre").value=m.preMin??""; $("ePreWrap").classList.toggle("hide", m.inj!=="pre");
+  setTags($("eTags"), m.tags); eFatShow();
+  const fd=m.fatDose;
+  $("eFatDose").innerHTML = fd&&fd.status!=="cancelled" ? `<div class="alert fat"><span class="ai">🍔</span><div>جرعة الدسم: ${fd.status==="pending"?`مخطط ${m.fatPlan.units} وحدة الساعة ${fmtH(m.fatPlan.at)}`:fd.status==="taken"?`أخذت <b>${fd.taken}</b> وحدة الساعة ${fmtH(fd.time)} (المقترح ${fd.suggested??"–"}، السكر ${fd.bg??"–"} ${fd.trend?TCHAR[fd.trend]:""})`:`تخطيت (السكر ${fd.bg??"–"} ${fd.trend?TCHAR[fd.trend]:""})`}</div></div>` : "";
+  const c=mealCurve(m);
+  if(c) $("eFatDose").innerHTML += `<div class="alert info"><span class="ai">📈</span><div>بعد الوجبة: 🔺 أعلى <b>${c.peak}</b> بعد ${dur(c.peakMin)} · 🔻 أقل <b>${c.low}</b> بعد ${dur(c.lowMin)}${c.done?"":" (حتى الآن)"}</div></div>`;
+}
+function eFatShow(){ const m=editM; $("eFatChip").classList.toggle("on",editFat); $("eFatInfo").innerHTML = m?.fat!=null?`دهون ${m.fat} جم · بروتين ${m.protein??"–"} جم`:""; }
+$("eFatChip").onclick=()=>{ editFat=!editFat; eFatShow(); };
+$("eInj").addEventListener("change",()=>$("ePreWrap").classList.toggle("hide", segVal($("eInj"))!=="pre"));
+$("eShot").onclick=()=>openCamera("edit"); $("eCamBtn").onclick=()=>openCamera("edit"); $("eGalBtn").onclick=()=>{ camTarget="edit"; $("filePick").click(); };
+async function editPhoto(blob, url){
+  const m=editM; if(!m) return; editNew=blob;
+  $("eShot").innerHTML=`<img src="${url}" alt=""><button class="retake">📷 تغيير</button>`;
+  if(!CFG.key || !(m.awaitPhoto || !m.photo) || !m.carbs) return;
+  $("eCmp").innerHTML=`<div class="alert info"><span class="spin" style="border-color:#8886;border-top-color:var(--text)"></span><div>Claude يقارن الصورة مع الوصف…</div></div>`;
+  try{
+    const sh=await shrink(blob);
+    const j=parseJson(await claude([{type:"text",text:"Meal photo:"},{type:"image",source:{type:"base64",media_type:"image/jpeg",data:sh.b64}},{type:"text",text:`Meal type: ${m.type}. Description from the person: ${m.desc||"(none)"}`}], CARB_SYSTEM));
+    const items=(j.items||[]).map(i=>({name:i.name, grams:Math.round(+i.grams||0), carbs:Math.round(+i.carbs||0)})), nc=Math.round(items.reduce((a,i)=>a+i.carbs,0)), diff=nc-m.carbs;
+    const big=Math.abs(diff)>=Math.max(10, m.carbs*0.15), mins=Math.round((Date.now()-m.time)/MIN), step=diary.settings.step;
+    const extra=roundStep(diff/(m.icrUsed||diary.settings.icr[m.type]), step);
+    let msg = !big ? `<div class="alert good"><span class="ai">✅</span><div>الصورة قريبة من الوصف (${nc} جم). جرعتك مناسبة.</div></div>`
+      : diff>0 ? `<div class="alert warn"><span class="ai">📈</span><div>الصورة فيها كارب <b>أكثر</b> بـ <b>${diff}</b> جم. ${extra>=step && mins<=120 ? `ممكن تحتاج قرابة <b>${extra}</b> وحدة إضافية${mins>=1?` (مرّ ${mins} دقيقة على الإبرة)`:""}. شيك على سكرك والسهم قبل.` : mins>120?"مرّ أكثر من ساعتين، الأفضل تعتمد على شاشة التصحيح.":""}</div></div>`
+      : `<div class="alert warn"><span class="ai">📉</span><div>الصورة فيها كارب <b>أقل</b> بـ <b>${-diff}</b> جم، يعني أخذت تقريباً <b>${r1(-diff/(m.icrUsed||6))}</b> وحدة زيادة. راقب سكرك بعد 2–4 ساعات.</div></div>`;
+    $("eCmp").innerHTML = `<div class="cmp"><div><span class="sub">الوصف</span><b>${m.carbs}</b></div><div>←</div><div><span class="sub">الصورة</span><b>${nc}</b></div></div>${msg}
+      <div class="grid2" style="margin-top:10px"><button class="btn sm" id="eUseNew" style="width:100%">اعتمد ${nc} جم</button>${big&&diff>0&&extra>=step&&mins<=120?`<button class="btn ghost sm" id="eExtra" style="width:100%">💉 سجّلت ${extra} إضافية</button>`:"<span></span>"}</div>`;
+    $("eUseNew").onclick=()=>{ $("eCarbs").value=nc; m._newItems=items; applyFat(m,j); editFat=m.fatty; eFatShow(); toast("تم، اضغط حفظ التعديل"); };
+    $("eExtra") && ($("eExtra").onclick=async()=>{ const u=num(prompt("كم وحدة إضافية أخذت؟", extra)); if(!u) return;
+      diary.doses.push({id:uid(), time:Date.now(), type:"extra", units:u, mealId:m.id, bg:null, note:"إضافية بعد صورة الطلب", tags:[]}); await saveDiary(); toast("تم تسجيل الجرعة الإضافية ✅"); });
+  }catch(e){ $("eCmp").innerHTML=`<div class="alert bad"><span class="ai">⚠️</span><div>ما قدرت أقارن: ${esc(e.message)}</div></div>`; }
+}
+$("eSave").onclick=async()=>{
+  const m=editM; if(!m) return; const btn=$("eSave"); btn.disabled=true; btn.innerHTML='<span class="spin"></span> يحفظ…';
+  try{
+    const time=fromLocalInput($("eTime").value), units=num($("eUnits").value)||0, carbs=num($("eCarbs").value);
+    if(editNew){ const sh=await shrink(editNew,640,0.7); m.photo=`log/photos/${m.id}.jpg`; await ghPut(m.photo,sh.b64,await ghSha(m.photo).catch(()=>null),"meal photo"); photoCache[m.photo]=sh.url; m.awaitPhoto=false; }
+    if(m._newItems){ m.items=m._newItems; delete m._newItems; }
+    const moved=time-m.time; m.time=time; m.type=segVal($("eType"))||m.type; m.desc=$("eDesc").value.trim();
+    if(carbs!=null && carbs!==m.carbs){ m.carbs=Math.round(carbs); m.carbsEdited=true; }
+    if(editFat!==!!m.fatty) m.fatAuto=false; m.bgBefore=num($("eBg").value); m.trend=trendVal($("eTrend"))||null; m.taken=units; m.tags=tagVals($("eTags")); m.fatty=editFat;
+    m.inj=segVal($("eInj"))||m.inj||null; m.preMin = m.inj==="pre" ? num($("ePre").value) : m.inj ? 0 : m.preMin;
+    if(m.fatPlan && moved) m.fatPlan.at+=moved;
+    let d=diary.doses.find(x=>x.id===m.doseId);
+    if(units>0){ if(d){ d.units=units; d.time=time; d.bg=m.bgBefore; d.tags=m.tags; } else { d={id:uid(), time, type:"meal", units, mealId:m.id, bg:m.bgBefore, note:"", tags:m.tags}; diary.doses.push(d); m.doseId=d.id; } }
+    else if(d){ diary.doses=diary.doses.filter(x=>x.id!==d.id); m.doseId=null; }
+    if(m.icrUsed && m.isfUsed && m.bgBefore!=null && m.carbs>0) m.expected3h=Math.round(m.bgBefore+((m.carbs/m.icrUsed)-units-(m.iobAtMeal||0))*m.isfUsed);
+    m.bg3h=null; m.curve=null; m.edited=Date.now(); fillFollowups();
+    await saveDiary(); toast("تم حفظ التعديل ✅"); show("log");
+  }catch(e){ toast("فشل الحفظ: "+e.message,6000); }
+  finally{ btn.disabled=false; btn.textContent="حفظ التعديل"; }
+};
+$("eFav").onclick=async()=>{ const m=editM; const name=prompt("اسم الوجبة المحفوظة:", m.desc||TYPES[m.type]); if(!name) return;
+  diary.favorites.push({id:uid(), name:name.trim(), desc:m.desc, items:structuredClone(m.items||[]), carbs:num($("eCarbs").value)??m.carbs, fat:m.fat, protein:m.protein, fatty:editFat}); await saveDiary(); toast("⭐ انحفظت في الوجبات المحفوظة"); };
+$("eDel").onclick=async()=>{ const m=editM; if(!confirm("حذف هذي الوجبة وكل جرعاتها؟")) return;
+  diary.meals=diary.meals.filter(x=>x.id!==m.id); diary.doses=diary.doses.filter(x=>x.id!==m.doseId && x.mealId!==m.id); await saveDiary(); toast("تم الحذف"); show("log"); };
 
 /* ================= ANALYSIS ================= */
+/* a dip under 75 followed by a quick rise of 40+ within the next 3h = probably a low treated with food that was not logged */
+function treatedLow(t0){
+  const pts=cgm.filter(p=>p.t>=t0+60*MIN && p.t<=t0+3*H); let lo=null;
+  for(const p of pts){ if(p.v<75 && (!lo||p.v<lo.v)) lo=p; if(lo && p.t>lo.t && p.t-lo.t<=45*MIN && p.v-lo.v>=40) return true; }
+  return false;
+}
 const median = a => { const s=[...a].sort((x,y)=>x-y), n=s.length; return n? (n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2) : null; };
 function analyze(){
   const s=diary.settings, dia=s.dia, rapid=diary.doses.filter(d=>d.type!=="basal"), tagged=o=>(o.tags||[]).length>0;
@@ -1008,13 +1468,16 @@ function analyze(){
     const food  = diary.meals.some(m=>m.time>d.time-2*H && m.time<d.time+3*H);
     const b0=bgAt(d.time), b3=bgAt(d.time+3*H);
     if(other||food||!b0||!b3||b0.v<140) continue;
+    if(Math.abs(adjOf(d.trend))>=60) continue;                       // BG changing fast at the time
+    if(treatedLow(d.time)) continue;                                 // a low that was treated with food (not logged)
     const isf=(b0.v-b3.v)/d.units; if(isf>5&&isf<300) isfCases.push(isf);
   }
   const isfNew = isfCases.length>=5 ? Math.round(median(isfCases)) : null, isfForIcr = isfNew || s.isf;
   const icr={}, icrN={};
   for(const type of Object.keys(TYPES)){
     const cases=[];
-    for(const m of diary.meals.filter(m=>m.type===type && !tagged(m) && m.carbs>=10 && m.taken>0)){
+    for(const m of diary.meals.filter(m=>m.type===type && !tagged(m) && !m.fatty && !m.awaitPhoto && m.carbs>=10 && m.taken>0)){
+      if(Math.abs(adjOf(m.trend))>=60 || treatedLow(m.time)) continue;
       const b0 = m.bgBefore ?? bgAt(m.time)?.v, b3 = m.bg3h ?? bgAt(m.time+3*H)?.v;
       if(b0==null||b3==null||b0<70||b0>250) continue;
       const extra = rapid.some(o=>o.id!==m.doseId && o.time>m.time-dia*H && o.time<m.time+3*H);
@@ -1061,8 +1524,9 @@ function renderAnalysis(){
   const list=suggestions(a);
   $("aOut").innerHTML = `<table><tr><th></th><th>الحالي</th><th>المحسوب</th><th>حالات</th></tr>${rows.join("")}</table>
     ${list.length?`<div style="margin-top:12px"><button class="btn ok sm" id="aApply" style="width:100%">اعتماد المحسوب</button></div>`:""}
-    <div class="sub" style="margin-top:10px">يحتاج كل رقم 5 حالات "نظيفة" على الأقل: بدون مرض أو توتر أو نوم قليل، وبدون أكل أو إنسولين ثاني خلال 3 ساعات.</div>`;
+    <div class="sub" style="margin-top:10px">يحتاج كل رقم 5 حالات "نظيفة" على الأقل. ينستبعد: المرض والتوتر والنوم القليل والرياضة، والوجبات الدسمة، والوجبات اللي بانتظار الصورة، وأي أكل أو إنسولين ثاني خلال 3 ساعات، والسكر اللي يتغير بسرعة (سهمين)، والهبوط اللي انعالج بأكل ما انسجّل.</div>`;
   if(list.length) $("aApply").onclick=async()=>{ if(!confirm("اعتماد الأرقام الجديدة؟")) return; applySug(list); await saveDiary(); renderAnalysis(); toast("تم ✅"); };
+  $("aPost").innerHTML = postMealHtml(Date.now()-30*DAY, Date.now(), true);
   const done=diary.meals.filter(m=>m.bg3h!=null&&m.expected3h!=null);
   if(done.length){ const byMonth={};
     for(const m of done){ const k=fmtD(m.time).slice(0,7); (byMonth[k]||=[]).push(Math.abs(m.bg3h-m.expected3h)); }
@@ -1071,6 +1535,36 @@ function renderAnalysis(){
       <div class="sub" style="margin-top:8px">كل ما قلّ الفرق، صارت تقديراتك وأرقامك أدق.</div>`; }
   else $("aAcc").innerHTML=`<div class="empty">تظهر بعد أول وجبة يمر عليها 3 ساعات</div>`;
   $("aHist").innerHTML = s.history.length ? s.history.slice().reverse().map(h=>`<div class="row"><div class="grow"><div class="s" style="white-space:normal">${h.changes.map(esc).join("، ")}</div></div><div class="r"><bdi dir="ltr">${fmtD(h.date)}</bdi></div></div>`).join("") : `<div class="empty">ما تغيّر شيء بعد</div>`;
+}
+/* ---- what happens after meals (5h curves) ---- */
+function postStats(t0,t1){
+  const ms=diary.meals.filter(m=>m.time>=t0&&m.time<=t1&&m.carbs>0).map(m=>({m, c:mealCurve(m), b0:m.bgBefore??bgAt(m.time)?.v})).filter(x=>x.c&&x.c.done&&x.b0!=null);
+  const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+  const early=ms.filter(x=>x.c.peakMin<=90 && x.c.peak-x.b0>=50);
+  const earlyLow=early.filter(x=>x.c.low<80 && x.c.lowMin>=150);
+  const late=ms.filter(x=>x.c.lowMin>=150 && x.c.low<70);
+  const at4=x=>bgAt(x.m.time+4*H,15*MIN)?.v;
+  const fat=ms.filter(x=>x.m.fatty), nf=ms.filter(x=>!x.m.fatty);
+  const pre=ms.filter(x=>x.m.inj==="pre"&&(x.m.preMin??0)>=10), npre=ms.filter(x=>!(x.m.inj==="pre"&&(x.m.preMin??0)>=10)&&x.m.inj);
+  const fd=diary.meals.filter(m=>m.time>=t0&&m.time<=t1&&m.fatDose&&["taken","skipped"].includes(m.fatDose.status));
+  return {ms, n:ms.length, early:early.length, earlyLow:earlyLow.length, late:late.length,
+    rise:avg(ms.map(x=>x.c.peak-x.b0)), fatN:fat.length, fat4:avg(fat.map(at4).filter(v=>v!=null)), nf4:avg(nf.map(at4).filter(v=>v!=null)),
+    fatPeakMin:avg(fat.map(x=>x.c.peakMin)), nfPeakMin:avg(nf.map(x=>x.c.peakMin)),
+    preN:pre.length, preRise:avg(pre.map(x=>x.c.peak-x.b0)), npreN:npre.length, npreRise:avg(npre.map(x=>x.c.peak-x.b0)),
+    fd, fdTaken:fd.filter(m=>m.fatDose.status==="taken").length, fdAfter:avg(fd.map(m=>bgAt(m.fatDose.time+2*H,15*MIN)?.v).filter(v=>v!=null))};
+}
+function postMealHtml(t0,t1,withList){
+  const p=postStats(t0,t1);
+  if(!p.n) return `<div class="empty">يظهر بعد أول وجبة يمر عليها 5 ساعات مع قراءات Dexcom</div>`;
+  const tips=[];
+  if(p.early>=2) tips.push(`<div class="alert info"><span class="ai">⏱️</span><div><b>${p.early} من ${p.n}</b> وجبات وصلت قمّتها خلال ساعة ونص${p.earlyLow?`، و<b>${p.earlyLow}</b> منها نزلت تحت 80 بعد 2.5 ساعة أو أكثر`:""}. هذا غالباً <b>توقيت الإبرة</b>: جرّب تاخذها قبل الأكل.</div></div>`);
+  if(p.fatN && p.fat4!=null && p.nf4!=null) tips.push(`<div class="alert fat"><span class="ai">🍔</span><div>الوجبات الدسمة (${p.fatN}): السكر بعد 4 ساعات <b>${p.fat4}</b> مقابل <b>${p.nf4}</b> للعادية، والقمة بعد ${dur(p.fatPeakMin)} مقابل ${dur(p.nfPeakMin)}.</div></div>`);
+  if(p.preN && p.npreN) tips.push(`<div class="alert good"><span class="ai">💉</span><div>لما أخذت الإبرة قبل الأكل بـ 10 دقائق أو أكثر (${p.preN}): الارتفاع <b>+${p.preRise}</b>، والباقي (${p.npreN}): <b>+${p.npreRise}</b>.</div></div>`);
+  if(p.fd.length) tips.push(`<div class="alert fat"><span class="ai">🍔</span><div>جرعات الدسم: أخذت ${p.fdTaken} وتخطيت ${p.fd.length-p.fdTaken}${p.fdAfter!=null?`. متوسط السكر بعد ساعتين منها <b>${p.fdAfter}</b>`:""}.</div></div>`);
+  if(p.late) tips.push(`<div class="alert bad"><span class="ai">🔻</span><div><b>${p.late}</b> وجبات نزل فيها السكر تحت 70 بعد 2.5 ساعة أو أكثر. اعرضها على طبيبك.</div></div>`);
+  const rows=withList? p.ms.slice(-8).reverse().map(x=>`<tr><td>${fmtT(x.m.time)}<br><span class="sub">${TYPES[x.m.type]}${x.m.fatty?" 🍔":""}</span></td><td>${x.b0}</td><td><b>${x.c.peak}</b><br><span class="sub">${dur(x.c.peakMin)}</span></td><td><b class="${x.c.low<70?"err":""}">${x.c.low}</b><br><span class="sub">${dur(x.c.lowMin)}</span></td></tr>`).join("") : "";
+  return `<div class="sub">${p.n} وجبة · متوسط الارتفاع بعد الأكل <b>+${p.rise}</b></div>${tips.join("")}
+    ${withList?`<table style="margin-top:12px"><tr><th>الوجبة</th><th>قبل</th><th>أعلى</th><th>أقل</th></tr>${rows}</table>`:""}`;
 }
 $("btnAnalyzeNow").onclick=()=>{ renderAnalysis(); toast("تم الحساب"); };
 $("btnExplain").onclick=async()=>{
@@ -1105,8 +1599,9 @@ $("btnReport").onclick=()=>{
       <tr><td>أعلى من 180 / أعلى من 250</td><td>${st.above}% / ${st.vhigh}%</td></tr><tr><td>التذبذب CV</td><td>${st.cv}%</td></tr><tr><td>عدد القراءات</td><td>${st.n}</td></tr></table>`:"<div class='empty'>لا توجد قراءات في هذه الفترة</div>"}
     <div class="section-h">الإنسولين (متوسط يومي)</div><table>
       <tr><td>وجبات</td><td>${sum(d=>d.type==="meal")} وحدة</td></tr><tr><td>تصحيح</td><td>${sum(d=>d.type==="correction")} وحدة</td></tr>
-      <tr><td>لانتوس</td><td>${sum(d=>d.type==="basal")} وحدة</td></tr><tr><td><b>المجموع</b></td><td><b>${sum(()=>true)} وحدة</b></td></tr>
+      <tr><td>لانتوس</td><td>${sum(d=>d.type==="basal")} وحدة</td></tr><tr><td>جرعات الدسم والإضافية</td><td>${sum(d=>d.type==="fat"||d.type==="extra")} وحدة</td></tr><tr><td><b>المجموع</b></td><td><b>${sum(()=>true)} وحدة</b></td></tr>
       <tr><td>الكارب اليومي</td><td>${Math.round(ms.reduce((x,m)=>x+m.carbs,0)/days)} جم (${ms.length} وجبة)</td></tr></table>
+    <div class="section-h">بعد الوجبات (5 ساعات)</div>${postMealHtml(t0,t1,true)}
     <div class="section-h">الأرقام</div><table><tr><th></th><th>الحالي</th><th>المحسوب من البيانات</th></tr>
       <tr><td>حساسية الإنسولين</td><td>${s.isf}</td><td>${a.isf??"—"} (${a.isfN} حالة)</td></tr>
       ${Object.keys(TYPES).map(t=>`<tr><td>كارب ${TYPES[t]}</td><td>${R(s.icr[t])}</td><td>${a.icr[t]?R(a.icr[t]):"—"} (${a.icrN[t]} حالة)</td></tr>`).join("")}
@@ -1124,11 +1619,11 @@ $("btnExport").onclick=async()=>{
       const r=await gh(p,{raw:true}); if(r.ok){ img[p]="data:image/jpeg;base64,"+b64FromBytes(new Uint8Array(await r.arrayBuffer())); } }
     const s=diary.settings;
     const mealsRows=diary.meals.slice().sort((a,b)=>b.time-a.time).map(m=>`<tr>
-      <td>${fmtT(m.time)}<br>${TYPES[m.type]}${(m.tags||[]).map(t=>" · "+TAGS[t]).join("")}</td>
+      <td>${fmtT(m.time)}<br>${TYPES[m.type]}${m.fatty?" · 🍔 دسمة":""}${(m.tags||[]).map(t=>" · "+TAGS[t]).join("")}${m.fat!=null?`<br><small>دهون ${m.fat} · بروتين ${m.protein??"-"}</small>`:""}</td>
       <td>${m.photo&&img[m.photo]?`<img src="${img[m.photo]}">`:""}${m.label&&img[m.label]?`<img src="${img[m.label]}">`:""}</td>
       <td>${esc(m.desc)}<ul>${m.items.map(i=>`<li>${esc(i.name)}: ${i.grams} جم ← ${i.carbs} كارب</li>`).join("")}</ul>${m.aiNotes?`<small>${esc(m.aiNotes)}</small>`:""}</td>
       <td><b>${m.carbs}</b>${m.carbsLow!=null?`<br><small>بين ${Math.round(m.carbsLow)} و ${Math.round(m.carbsHigh)}</small>`:""}<br><small>${esc(m.confidence||"")}</small></td>
-      <td>${m.bgBefore??"-"}</td><td>${m.suggested} / <b>${m.taken}</b></td><td>${m.bg3h??"-"}<br><small>متوقع ${m.expected3h??"-"}</small></td>
+      <td>${m.bgBefore??"-"}${m.trend?" "+TCHAR[m.trend]:""}</td><td>${m.suggested} / <b>${m.taken}</b>${m.inj?`<br><small>${m.inj==="pre"?`قبل الأكل ${m.preMin??"?"} د`:m.inj==="with"?"مع الأكل":"بعد الأكل"}</small>`:""}${m.fatDose&&m.fatDose.status==="taken"?`<br><small>🍔 دسم ${m.fatDose.taken} (مقترح ${m.fatDose.suggested??"-"})</small>`:m.fatDose?.status==="skipped"?"<br><small>🍔 تخطى جرعة الدسم</small>":""}</td><td>${m.bg3h??"-"}<br><small>متوقع ${m.expected3h??"-"}</small>${(()=>{const c=mealCurve(m);return c?`<br><small>أعلى ${c.peak} (${dur(c.peakMin)}) · أقل ${c.low} (${dur(c.lowMin)})</small>`:""})()}</td>
       <td>${R(m.icrUsed)}<br>حساسية الإنسولين ${m.isfUsed}<br>هدف ${m.targetUsed}</td><td>${m.iobAtMeal}</td></tr>`).join("");
     const doseRows=diary.doses.slice().sort((a,b)=>b.time-a.time).map(d=>`<tr><td>${fmtT(d.time)}</td><td>${DTYPES[d.type]}</td><td>${d.units}</td><td>${d.bg??"-"}</td><td>${(d.tags||[]).map(t=>TAGS[t]).join("، ")}</td><td>${esc(d.note||"")}</td></tr>`).join("");
     const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T1D ${fmtD(Date.now())}<\/title>
@@ -1148,12 +1643,16 @@ $("btnExport").onclick=async()=>{
 
 /* ================= SETTINGS ================= */
 function renderSettings(){
-  $("sWelcome").classList.toggle("hide", !!diary); $("sMedH").classList.toggle("hide", !diary); $("sFavBox").classList.toggle("hide", !diary);
+  $("sWelcome").classList.toggle("hide", !!diary); $("sMedH").classList.toggle("hide", !diary); $("sFavBox").classList.toggle("hide", !diary); $("sMore").classList.toggle("hide", !diary);
   $("sRepo").value=CFG.repo; $("sGh").value=CFG.gh?"••••••••":""; $("sKey").value=CFG.key?"••••••••":"";
   $("sMedical").classList.toggle("hide", !diary);
   if(!diary){ $("sFavs").innerHTML=`<div class="empty">اتصل أولاً</div>`; return; }
   const s=diary.settings;
   $("sIcrB").value=s.icr.breakfast; $("sIcrL").value=s.icr.lunch; $("sIcrD").value=s.icr.dinner; $("sIcrS").value=s.icr.snack;
+  $("sTrendAdj").innerHTML = TRENDS.map(([k,deg,lab])=>`<div style="text-align:center"><div style="color:var(--accent)">${arrowSvg(deg,22)}</div><div class="sub" style="font-size:10.5px">${lab}</div><input type="text" data-num lang="en" dir="ltr" data-ta="${k}" value="${s.trendAdj[k]}" style="padding:10px 4px;margin-top:4px"></div>`).join("");
+  $("sPreHiBg").value=s.pre.hiBg; $("sPreHiMin").value=s.pre.hiMin; $("sPreMidBg").value=s.pre.midBg; $("sPreMidMin").value=s.pre.midMin;
+  $("sScTimer").value=s.sc.timer; $("sScAlarm").value=s.sc.alarm;
+  $("sFatOn").checked=!!s.fat.on; $("sFatG").value=s.fat.g; $("sFatPct").value=s.fat.pct; $("sFatAfter").value=s.fat.after; $("sFatT1").value=s.fat.t1; $("sFatT2").value=s.fat.t2; $("sFatT3").value=s.fat.t3;
   $("sIsf").value=s.isf; $("sTarget").value=s.target; $("sDia").value=s.dia; $("sIns").value=s.insulin; $("sStep").value=String(s.step); $("sMax").value=s.maxDose??"";
   $("sFavs").innerHTML = diary.favorites.length ? diary.favorites.map(f=>`<div class="row"><span class="ico">⭐</span><div class="grow"><div class="t">${esc(f.name)}</div><div class="s">${Math.round(f.carbs)} جم كارب</div></div><button class="link" style="color:var(--low)" data-delf="${f.id}">حذف</button></div>`).join("") : `<div class="empty">احفظ وجبة من شاشة الوجبة</div>`;
 }
@@ -1167,6 +1666,17 @@ $("btnSaveSettings").onclick=async()=>{
   s.insulin=$("sIns").value.trim()||s.insulin; s.step=+$("sStep").value; s.maxDose=v("sMax");
   if(before!==JSON.stringify([s.icr,s.isf,s.target])) s.history.push({date:Date.now(), changes:["تعديل يدوي: حساسية الإنسولين "+s.isf+"، كارب "+Object.values(s.icr).map(R).join(" / ")+"، الهدف "+s.target]});
   await saveDiary(); toast("تم حفظ الأرقام ✅");
+};
+$("btnSaveMore").onclick=async()=>{
+  const s=diary.settings, v=id=>num($(id).value);
+  const ta={}; document.querySelectorAll("[data-ta]").forEach(i=>{ ta[i.dataset.ta]=num(i.value)??0; });
+  const pre={hiBg:v("sPreHiBg"),hiMin:v("sPreHiMin"),midBg:v("sPreMidBg"),midMin:v("sPreMidMin")};
+  const fat={on:$("sFatOn").checked,g:v("sFatG"),pct:v("sFatPct"),after:v("sFatAfter"),t1:v("sFatT1"),t2:v("sFatT2"),t3:v("sFatT3")};
+  if(Object.values(pre).some(x=>x==null||x<0) || ["g","pct","after","t1","t2","t3"].some(k=>fat[k]==null||fat[k]<0)) return toast("تأكد من الأرقام");
+  if(!(fat.t1<=fat.t2 && fat.t2<=fat.t3)) return toast("حدود جرعة الدسم لازم تكون بالترتيب: الأول ≤ الثاني ≤ الثالث");
+  if(pre.midBg>pre.hiBg) return toast("حد المؤقّت الأول لازم يكون أكبر من الثاني");
+  s.trendAdj=ta; s.pre=pre; s.fat=fat; s.sc={timer:$("sScTimer").value.trim()||"T1D مؤقت", alarm:$("sScAlarm").value.trim()||"T1D منبه"};
+  await saveDiary(); toast("تم الحفظ ✅");
 };
 $("btnConnect").onclick=async()=>{
   const repo=$("sRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,"");
