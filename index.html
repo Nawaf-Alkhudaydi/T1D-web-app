@@ -514,15 +514,15 @@ td b{font-variant-numeric:tabular-nums}
       <div><label class="l">انتظر (دقيقة)</label><input type="text" data-num lang="en" dir="ltr" id="sPreMidMin" inputmode="numeric"></div>
     </div>
     <div class="sub" style="margin-top:8px">أقل من ذلك: "كل الحين". وتحت 80 ينبّهك تفكّر تاخذ الإبرة مع الأكل أو بعده.</div>
-    <label class="l">اسم اختصار T1D في الآيفون (المؤقّت + منبّه جرعة الدسم)</label><input id="sScTimer" dir="auto">
-    <div class="sub" style="margin-top:6px">بعد حفظ الوجبة، الموقع يشغّله تلقائياً: يبدأ مؤقّت الأكل، ولو الوجبة دسمة يحط منبّه جرعة الدسم (بعد وقت المؤقّت + المدة).</div>
+    <label class="l">اسم اختصار T1D في الآيفون (مؤقّت الأكل + مؤقّت جرعة الدسم)</label><input id="sScTimer" dir="auto">
+    <div class="sub" style="margin-top:6px">بعد حفظ الوجبة، الموقع يشغّله تلقائياً: يبدأ مؤقّت الأكل، ولو الوجبة دسمة يبدأ مؤقّت ثاني لجرعة الدسم (وقت المؤقّت الأول + المدة).</div>
     <details style="margin-top:10px"><summary>كيف أسوي الاختصار في الآيفون؟ ›</summary>
       <ol class="helpsteps" dir="ltr" style="text-align:left">
         <li>Split Text: <b>Shortcut Input</b> by Custom <b>|</b></li>
         <li>Get <b>First Item</b> from <b>Split Text</b></li>
         <li>If <b>Item from List</b> is greater than <b>0</b> → Start a Timer for <b>Item from List</b> minutes → End If</li>
         <li>Get <b>Last Item</b> from <b>Split Text</b></li>
-        <li>If <b>Item from List</b> contains <b>:</b> → Get Dates from <b>Item from List</b> → Create Alarm at <b>Dates</b>, Label <b>جرعة الدسم</b> → End If</li>
+        <li>If <b>Item from List</b> is not <b>0</b> → Start a Timer for <b>Item from List</b> minutes → End If</li>
       </ol></details>
   </div>
   <div class="section-h">الوجبة الدسمة</div>
@@ -939,7 +939,7 @@ function renderTimer(){
     $("tAte").onclick=async()=>{ m.eatTime=Date.now(); m.preMin=Math.max(0,Math.round((m.eatTime-m.time)/MIN));
       if(m.fatPlan && m.fatDose?.status==="pending" && !m.fatPlan.alarmSet) m.fatPlan.at=m.eatTime+m.fatPlan.after*MIN;
       clearTimer(); renderTimer(); renderFat(true); await saveDiary(); toast(`تم: الإبرة قبل الأكل بـ ${m.preMin} دقيقة ✅`); };
-    $("tIos") && ($("tIos").onclick=()=>runShortcut(diary.settings.sc.timer, String(Math.max(1,Math.ceil((t.eatAt-Date.now())/MIN)))));
+    $("tIos") && ($("tIos").onclick=()=>runShortcut(diary.settings.sc.timer, Math.max(1,Math.ceil((t.eatAt-Date.now())/MIN))+"|0"));
   }
   const big=$("tBig"); if(big) big.textContent = due ? "+"+mmss(now-t.eatAt) : mmss(t.eatAt-now);
 }
@@ -955,7 +955,7 @@ function renderFat(force){
     if(!due) return `<div class="tcard fatc"><div class="tt"><span>🍔 جرعة الدسم · ${lab}</span><button class="x" data-fcancel="${m.id}" aria-label="إلغاء">×</button></div>
       <div class="sm" style="margin-top:6px;font-size:15px">الساعة <b>${fmtH(pl.at)}</b> · باقي <b id="fLeft_${m.id}" dir="ltr">${hms(pl.at-now)}</b></div>
       <div class="sm">المخطط ${pl.units} وحدة، وتتعدّل وقتها حسب سكرك والسهم</div>
-      <div class="acts" style="grid-template-columns:1fr"><button class="btn" data-falarm="${m.id}">${pl.alarmSet?`✅ منبّه الآيفون مضبوط ${fmtH(pl.at)} · اضبطه مرة ثانية`:`⏰ منبّه الآيفون ${fmtH(pl.at)}`}</button></div></div>`;
+      <div class="acts" style="grid-template-columns:1fr"><button class="btn" data-falarm="${m.id}">${pl.alarmSet?`✅ مؤقّت الآيفون شغّال · شغّله مرة ثانية`:`⏱️ مؤقّت الآيفون لجرعة الدسم`}</button></div></div>`;
     return `<div class="tcard fatc"><div class="tt"><span>🍔 حان وقت جرعة الدسم · ${lab}</span><button class="x" data-fcancel="${m.id}" aria-label="إلغاء">×</button></div>
       <div class="fatdue" data-fm="${m.id}">
         <div class="grid2"><div><label class="l" style="margin-top:0">🩸 سكرك الحين</label><input type="text" data-num lang="en" dir="ltr" class="fBg" inputmode="numeric" placeholder="مثال: 220"></div>
@@ -989,7 +989,7 @@ function renderFat(force){
       await saveDiary(); toast("تم التسجيل: تخطيت جرعة الدسم"); renderFat(true); };
   });
   el.querySelectorAll("[data-fcancel]").forEach(b=>b.onclick=async()=>{ if(!confirm("إلغاء تذكير جرعة الدسم لهذي الوجبة؟")) return; const m=diary.meals.find(x=>x.id===b.dataset.fcancel); m.fatDose={status:"cancelled"}; await saveDiary(); renderFat(true); });
-  el.querySelectorAll("[data-falarm]").forEach(b=>b.onclick=async()=>{ const m=diary.meals.find(x=>x.id===b.dataset.falarm); m.fatPlan.alarmSet=true; saveDiary(); runShortcut(diary.settings.sc.timer, "0|"+fmtH(m.fatPlan.at)); });
+  el.querySelectorAll("[data-falarm]").forEach(b=>b.onclick=async()=>{ const m=diary.meals.find(x=>x.id===b.dataset.falarm); m.fatPlan.alarmSet=true; saveDiary(); runShortcut(diary.settings.sc.timer, "0|"+Math.max(1,Math.ceil((m.fatPlan.at-Date.now())/MIN))); });
 }
 setInterval(()=>{ if(diary && curTab==="home"){ renderTimer(); renderFat(); } }, 1000);
 
@@ -1232,7 +1232,8 @@ $("btnSaveMeal").onclick = async () => {
     }
     // one iPhone shortcut does both: "minutes" or "minutes|HH:MM" (alarm for the fat dose)
     const tmin = (units>0 && inj==="pre" && pt && pt.min>0 && Math.abs(Date.now()-ms)<20*MIN) ? pt.min : 0;
-    const payload = m.fatPlan && m.fatPlan.at>Date.now() ? `${tmin}|${fmtH(m.fatPlan.at)}` : tmin ? String(tmin) : "";
+    const fmin = m.fatPlan && m.fatPlan.at>Date.now() ? Math.ceil((m.fatPlan.at-Date.now())/MIN) : 0;
+    const payload = (tmin||fmin) ? `${tmin}|${fmin}` : "";   // "eat-timer minutes | fat-dose timer minutes"
     if(payload && isIOS){ if(m.fatPlan) m.fatPlan.alarmSet=true; const t=getTimer(); if(tmin && t) { t.iosSet=true; setTimer(t); } }
     await saveDiary(); toast("تم حفظ الوجبة ✅"); meal=null; show("home");
     if(payload && isIOS) setTimeout(()=>runShortcut(diary.settings.sc.timer, payload), 400);
