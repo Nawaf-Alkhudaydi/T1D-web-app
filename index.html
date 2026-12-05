@@ -277,6 +277,25 @@ td b{font-variant-numeric:tabular-nums}
 .cmp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;margin:8px 0}
 .cmp b{font-size:26px;display:block}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pkpanel{background:var(--soft);border-radius:18px;padding:12px;margin-top:10px}
+.pkpanel .seg{background:var(--card)}
+.pk-search{display:flex;gap:8px;margin-top:10px}.pk-search input{flex:1;min-width:0;background:var(--card)}.pk-search .btn{width:auto;padding:0 16px;white-space:nowrap}
+.pkrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pkrow:first-child{border-top:0}
+.pkimg{width:52px;height:52px;border-radius:14px;object-fit:contain;background:var(--card);flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--line)}
+.pkrow .nm{font-weight:700;font-size:14px;line-height:1.4}.pkrow .mt{font-size:12px;color:var(--muted);margin-top:2px}
+.pkadd{width:40px;height:40px;border-radius:12px;border:0;background:var(--accent-soft);color:var(--accent);font-size:22px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.pkadd:disabled{opacity:.35}
+.pk-attr{margin-top:10px;font-size:11.5px}
+.pk-note{font-size:12.5px;color:var(--muted);padding:6px 0}
+.picked{margin-top:12px;border:1.5px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:18px;padding:4px 12px 10px}
+.picked .ph{display:flex;justify-content:space-between;align-items:center;padding:8px 0 2px;font-weight:700;font-size:14px}
+.pkq{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pkq button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;color:var(--text)}
+.pkq input{width:64px;padding:6px;text-align:center;font-size:15px}
+.pkq select{width:auto;padding:6px 10px;font-size:13px}
+.pkx{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;padding:4px}
+.pkstar{background:none;border:0;font-size:18px;cursor:pointer;padding:4px;opacity:.5}.pkstar.on{opacity:1}
 .helpsteps{font-size:13.5px;line-height:1.9;padding-inline-start:18px;margin:8px 0 0}
 
 @media print{
@@ -335,6 +354,15 @@ td b{font-variant-numeric:tabular-nums}
     <div class="seg" id="mType"><button data-v="breakfast">فطور</button><button data-v="lunch">غداء</button><button data-v="dinner">عشاء</button><button data-v="snack">وجبة خفيفة</button></div>
     <label class="l">وصف (اختياري)</label>
     <textarea id="mDesc" rows="1" placeholder="مثال: نص صحن رز ودجاج"></textarea>
+    <button class="order" id="mPickBtn"><span class="ic">📦</span><span><b>اختر من قائمة المنتجات</b><br><span class="sub">ابحث بالاسم أو رقم الباركود، أو من مكتبتك. أرقامها تنرسل لـ Claude كما هي</span></span></button>
+    <div id="mPickPanel" class="pkpanel hide">
+      <div class="seg" id="pkSrc"><button data-v="off" class="on">المنتجات</button><button data-v="lib">⭐ مكتبتي</button></div>
+      <div class="pk-search"><input id="pkQ" placeholder="مثال: حليب المراعي" enterkeyhint="search" autocomplete="off"><button class="btn sm" id="pkGo">🔎 بحث</button></div>
+      <label class="check" id="pkSaWrap"><input type="checkbox" id="pkSa" checked> منتجات السعودية أولاً</label>
+      <div id="pkRes"></div>
+      <div class="sub pk-attr" id="pkAttr">بيانات المنتجات من <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>، قاعدة بيانات مفتوحة يضيفها الناس، فراجع الرقم مع الملصق إذا تقدر.</div>
+    </div>
+    <div id="mPicked"></div>
     <label class="l">🩸 سكرك الحالي (mg/dL) — هذا اللي يعتمد عليه الحساب</label>
     <input type="text" data-num lang="en" dir="ltr" autocomplete="off" id="mBg" inputmode="numeric" class="bigin" placeholder="مثال: 150">
     <div class="sub" id="mBgNote" style="margin-top:6px"></div>
@@ -355,6 +383,7 @@ td b{font-variant-numeric:tabular-nums}
     </div>
     <div style="display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="chip fatchip" id="mFatChip">🍔 وجبة دسمة</button><span class="sub" id="mFatInfo"></span></div>
     <div class="note hide" id="mAiNote"></div>
+    <div id="mLabelSave"></div>
     <details id="mItemsDet"><summary>عرض وتعديل المكونات ›</summary>
       <div class="items"><div class="ihead"><span>الصنف</span><span>جرام</span><span>كارب</span><span></span></div><div id="mItems"></div>
       <button class="link" id="btnAddItem">+ إضافة صنف</button></div>
@@ -593,6 +622,7 @@ td b{font-variant-numeric:tabular-nums}
 "use strict";
 /* ================= constants ================= */
 const MODEL = "claude-sonnet-5-5";
+const MODEL_FAST = "claude-haiku-5-5";   // small, cheap model for translating search words
 const DIARY = "log/diary.json", CSV = "data/glucose.csv";
 const TYPES = {breakfast:"فطور",lunch:"غداء",dinner:"عشاء",snack:"وجبة خفيفة"};
 const DTYPES = {meal:"وجبة",correction:"تصحيح",basal:"لانتوس",fat:"جرعة الدسم",extra:"إضافية للوجبة"};
@@ -746,7 +776,7 @@ async function loadAll(){
   const saved = diary.settings||{};
   diary.settings = Object.assign(structuredClone(DEFAULT_SETTINGS), saved);
   for(const k of NESTED) diary.settings[k] = Object.assign(structuredClone(DEFAULT_SETTINGS[k]), saved[k]||{});
-  diary.meals ||= []; diary.doses ||= []; diary.favorites ||= [];
+  diary.meals ||= []; diary.doses ||= []; diary.favorites ||= []; diary.foods ||= [];
   cgm = parseCsv(csv||"");
   setSync("ok","متصل");
   if(!txt) await saveDiary();
@@ -810,10 +840,10 @@ function fatSuggest(plan, bg, trend){
 function fatPlanUnits(mealU){ const f=diary.settings.fat; if(!f.on) return 0; return roundStep(mealU*f.pct/100, diary.settings.step); }
 
 /* ================= Claude ================= */
-async function claude(content, system, maxTokens=1200){
+async function claude(content, system, maxTokens=1200, model=MODEL){
   const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",
     headers:{"x-api-key":CFG.key,"anthropic-version":"2023-06-01","content-type":"application/json","anthropic-dangerous-direct-browser-access":"true"},
-    body:JSON.stringify({model:MODEL,max_tokens:maxTokens,system,messages:[{role:"user",content}]})});
+    body:JSON.stringify({model,max_tokens:maxTokens,system,messages:[{role:"user",content}]})});
   const j = await res.json().catch(()=>({}));
   if(!res.ok) throw new Error(j.error?.message || ("Claude "+res.status));
   return j.content.filter(c=>c.type==="text").map(c=>c.text).join("\n");
@@ -831,8 +861,10 @@ const CARB_SYSTEM = `You are a precise nutrition estimator helping a person with
 Estimate available (net digestible) carbohydrates in grams. Use visible portion size, plate/utensil scale, and typical Saudi/Gulf and international recipes.
 If a nutrition label image is provided, read carbohydrates per serving/100g from it and use it as the primary source; use the description to know how much was eaten.
 Also estimate total fat and protein in grams (fatty meals such as fried food, cheese pastries, burgers, creamy pasta delay carb absorption).
+If the person lists items they SELECTED FROM A NUTRITION DATABASE, those values are exact and already counted: do NOT include them in "items" or in the totals. Return only OTHER foods visible in the photo or mentioned in the description that are not covered by the selected items (if nothing else is there, return an empty items list and totals of 0).
+If a nutrition label image is provided, also return "product" with the label's values per 100 g (or 100 ml).
 Reply with ONLY a JSON object, no markdown:
-{"items":[{"name":"<Arabic name>","grams":<number>,"carbs":<number>,"fat":<number>,"protein":<number>}],"total":<number>,"low":<number>,"high":<number>,"fat":<total fat g>,"protein":<total protein g>,"confidence":"high|medium|low","notes":"<one short Arabic sentence: assumptions or what to verify>"}`;
+{"items":[{"name":"<Arabic name>","grams":<number>,"carbs":<number>,"fat":<number>,"protein":<number>}],"total":<number>,"low":<number>,"high":<number>,"fat":<total fat g>,"protein":<total protein g>,"confidence":"high|medium|low","notes":"<one short Arabic sentence: assumptions or what to verify>","product":{"name":"<product name as on the pack>","brand":"<brand>","carbs100":<number>,"fat100":<number>,"protein100":<number>,"servingG":<number or null>} or null}`;
 function applyFat(o, j){ o.fat = j.fat!=null ? Math.round(+j.fat) : null; o.protein = j.protein!=null ? Math.round(+j.protein) : null;
   o.fatty = o.fat!=null && o.fat >= diary.settings.fat.g; o.fatAuto = true; }
 
@@ -1061,6 +1093,7 @@ function newMeal(){
   meal = {id:uid(), time:now, type:guessType(now), items:[], carbs:0, low:null, high:null, confidence:"", notes:"", photoFile:null, labelFile:null, tags:[], fat:null, protein:null, fatty:false, fatAuto:false, order:false, fatPlan:null};
   $("mOrderBtn").classList.remove("on"); $("mDesc").placeholder="مثال: نص صحن رز ودجاج";
   trendSet($("mTrend"),""); $("mTrend").dataset.touched=""; segSet($("mInj"),"pre");
+  meal.picked=[]; meal.product=null; $("mPickPanel").classList.add("hide"); $("pkQ").value=""; $("pkRes").innerHTML=""; renderPicked(); $("mLabelSave").innerHTML="";
   segSet($("mType"), meal.type); [...$("mTags").children].forEach(c=>c.classList.remove("on"));
   $("mShot").innerHTML=`<span class="big">📷</span><b>اضغط هنا لفتح الكاميرا</b><span class="sub">تنفتح الكاميرا داخل الموقع</span>`;
   $("mLabelThumb").classList.add("hide"); $("mLabelBtn").textContent="🏷️ أضف صورة ملصق القيمة الغذائية (اختياري)";
@@ -1095,7 +1128,7 @@ $("mOrderBtn").onclick = () => { meal.order=!meal.order; $("mOrderBtn").classLis
 $("mFatChip").onclick = () => { meal.fatty=!meal.fatty; meal.fatAuto=false; showFat(); updateMealDose(); };
 function showFat(){
   $("mFatChip").classList.toggle("on", !!meal.fatty);
-  $("mFatInfo").innerHTML = meal.fat!=null ? `دهون <b>${meal.fat}</b> جم · بروتين <b>${meal.protein??"–"}</b> جم${meal.fatAuto?" (من Claude)":""}` : "اضغطها إذا الأكل دسم (مقلي، جبن، صوصات)";
+  $("mFatInfo").innerHTML = meal.fat!=null ? `دهون <b>${meal.fat}</b> جم · بروتين <b>${meal.protein??"–"}</b> جم${meal.fatAuto?((meal.picked||[]).length?" (من القائمة + Claude)":" (من Claude)"):""}` : "اضغطها إذا الأكل دسم (مقلي، جبن، صوصات)";
 }
 $("mInj").addEventListener("change", updateMealDose);
 $("mType").addEventListener("change",()=>{ meal.type=segVal($("mType")); updateMealDose(); });
@@ -1106,25 +1139,175 @@ $("mFavs").onclick = e => { const c=e.target.closest(".chip"); if(!c) return; co
   meal.fat=f.fat??null; meal.protein=f.protein??null; meal.fatty=!!f.fatty; meal.fatAuto=false; meal.fatPlan=null; showItems(); };
 $("mSaveFav").onchange = e => $("mFavName").classList.toggle("hide", !e.target.checked);
 
+/* ================= product picker: Open Food Facts + my library ================= */
+const OFF="https://world.openfoodfacts.org", OFF_FIELDS="code,product_name,product_name_ar,brands,image_front_small_url,serving_size,serving_quantity,quantity,nutriments";
+let pkSearches=[];
+const nz = v => (v===""||v==null||isNaN(+v)) ? null : +v;
+const pickLang = v => !v ? "" : typeof v==="string" ? v : Array.isArray(v) ? pickLang(v[0]) : (v.ar||v.main||v.en||Object.values(v).find(x=>typeof x==="string")||"");
+function offNorm(p){
+  const n=p.nutriments||{}, sq=nz(p.serving_quantity), br=Array.isArray(p.brands)?p.brands.join(","):(p.brands||"");
+  return {src:"off", code:p.code, name:(pickLang(p.product_name_ar)||pickLang(p.product_name)||"").trim()||"منتج بدون اسم", brand:br.split(",")[0].trim(),
+    img:p.image_front_small_url||"", per100:{c:nz(n.carbohydrates_100g), f:nz(n.fat_100g), p:nz(n.proteins_100g)},
+    serving: sq&&sq>0 ? {g:sq, label:p.serving_size||`${sq} جم`} : null, size:p.quantity||""};
+}
+function pkThumb(f){
+  if(!f.img) return `<span class="pkimg">${f.src==="label"?"🏷️":"📦"}</span>`;
+  if(f.img.startsWith("log/")) return `<img class="pkimg" data-gp="${esc(f.img)}" alt="">`;   // photo stored in the private repo
+  return `<img class="pkimg" src="${esc(f.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+}
+function pkLoadImgs(root){ for(const im of root.querySelectorAll("img[data-gp]")) ghBlobUrl(im.dataset.gp).then(u=>{ if(u) im.src=u; }); }
+function pkLine(f){ return f.per100.c==null ? `<span class="err">ما فيه قيمة كارب</span>` : `كارب <b>${r1(f.per100.c)}</b> جم لكل 100${f.serving?` · الحصة ${esc(f.serving.label)}`:""}`; }
+let pkList=[];
+function pkRender(list, note){
+  pkList=list;
+  $("pkRes").innerHTML = (note?`<div class="pk-note">${note}</div>`:"") + (list.length ? list.map((f,i)=>`<div class="pkrow">${pkThumb(f)}
+    <div class="grow"><div class="nm">${esc(f.name)}</div><div class="mt">${esc(f.brand)}${f.size?` · ${esc(f.size)}`:""}</div><div class="mt">${pkLine(f)}</div></div>
+    ${f.src!=="off"?`<button class="pkx" data-libdel="${f.id}" aria-label="حذف من مكتبتي">🗑️</button>`:""}
+    <button class="pkadd" data-pk="${i}" ${f.per100.c==null?"disabled":""} aria-label="أضف">+</button></div>`).join("") : "");
+  pkLoadImgs($("pkRes"));
+}
+/* Arabic search words → English (Open Food Facts has far more English names). Cached so each phrase costs one call only. */
+const hasAr = t => /[\u0600-\u06FF]/.test(t);
+async function toEnglish(q){
+  const key="sd_tr", cache=(()=>{ try{ return JSON.parse(store.get(key)||"{}"); }catch{ return {}; } })();
+  if(cache[q]) return cache[q];
+  if(!CFG.key) return null;
+  const t=(await claude([{type:"text",text:q}], "Translate this food product search query from Arabic to the English words most likely used on the product's package in the Open Food Facts database. Keep brand names in their usual English spelling (e.g. المراعي → Almarai, نادك → Nadec, السعودية → Saudia, أبو ولد → Abu Walad). Reply with ONLY the English search words, nothing else.", 60, MODEL_FAST)).trim().replace(/^["']|["']$/g,"").slice(0,80);
+  if(t){ cache[q]=t; const ks=Object.keys(cache); if(ks.length>300) delete cache[ks[0]]; store.set(key, JSON.stringify(cache)); }
+  return t||null;
+}
+async function pkSearch(){
+  let q=$("pkQ").value.trim(); const lib=segVal($("pkSrc"))==="lib";
+  if(lib){ const w=q.toLowerCase(); const l=diary.foods.filter(f=>!w||(f.name+" "+f.brand).toLowerCase().includes(w)).sort((a,b)=>(b.used||0)-(a.used||0));
+    return pkRender(l, l.length?"":"مكتبتك فاضية. اضغط ⭐ على أي منتج تختاره، أو صوّر ملصق منتج وبعد التحليل اضغط \"احفظ في مكتبتي\"."); }
+  if(!q) return toast("اكتب اسم المنتج أو رقم الباركود");
+  const now=Date.now(); pkSearches=pkSearches.filter(t=>now-t<60000);
+  if(pkSearches.length>=9) return toast("انتظر دقيقة، Open Food Facts يسمح بـ 10 عمليات بحث في الدقيقة");
+  $("pkRes").innerHTML='<div class="pk-note"><span class="spin" style="border-color:#8886;border-top-color:var(--text)"></span> يبحث…</div>';
+  try{
+    if(/^\d{8,14}$/.test(q)){
+      const r=await fetch(`${OFF}/api/v2/product/${q}.json?fields=${OFF_FIELDS}`); const j=await r.json();
+      return pkRender(j.status===1&&j.product?[offNorm({...j.product, code:j.product.code||q})]:[], j.status===1?"":"ما لقيت هذا الباركود. صوّر ملصقه وأحفظه في مكتبتك.");
+    }
+    /* 1) new search service (search-a-licious); 2) old /cgi/search.pl as a fallback */
+    const fresh=async sa=>{
+      const qq = sa ? `${q} countries_tags:"en:saudi-arabia"` : q;
+      const r=await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(qq)}&langs=ar,en&page_size=20&fields=${OFF_FIELDS}`);
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      let hits=((await r.json()).hits||[]).filter(h=>h.code);
+      if(hits.length && !hits.some(h=>h.nutriments)){   // details missing: fetch them by barcode in one request
+        pkSearches.push(Date.now());
+        const d=await fetch(`${OFF}/api/v2/search?code=${hits.slice(0,20).map(h=>h.code).join(",")}&fields=${OFF_FIELDS}&page_size=20`);
+        if(d.ok){ const m=new Map(((await d.json()).products||[]).map(x=>[x.code,x])); hits=hits.map(h=>({...h, ...(m.get(h.code)||{})})); }
+      }
+      return hits.map(offNorm);
+    };
+    const legacy=async sa=>{
+      const r=await fetch(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&fields=${OFF_FIELDS}`+(sa?"&tagtype_0=countries&tag_contains_0=contains&tag_0=saudi-arabia":""));
+      if(!r.ok) throw new Error(r.status===429?"كثير طلبات، انتظر دقيقة":r.status>=500?"خوادمهم مضغوطة أو واقفة الحين (HTTP "+r.status+")، جرّب بعد شوي":"HTTP "+r.status);
+      return ((await r.json()).products||[]).map(offNorm);
+    };
+    const go=async sa=>{ pkSearches.push(Date.now()); try{ return await fresh(sa); }catch(e){ console.warn("search-a-licious:",e); return await legacy(sa); } };
+    const sa=$("pkSa").checked; let note="", en=null;
+    if(hasAr(q)){ try{ en=await toEnglish(q); }catch(e){ console.warn("translate:",e); } }
+    const run=async term=>{ q=term; let l=await go(sa); if(!l.length && sa){ l=await go(false); if(l.length) note="ما لقيت في منتجات السعودية، هذي من كل الدول:"; } return l; };
+    let list = en ? await run(en) : await run(q);
+    if(en){ note = `🔤 بحثت بالإنجليزي: <b dir="ltr">${esc(en)}</b>` + (note?`<br>${note}`:""); }
+    if(en && !list.length){ list=await run($("pkQ").value.trim()); note = list.length ? "ما لقيت بالإنجليزي، هذي نتائج البحث بالعربي:" : ""; }
+    list.sort((a,b)=>(a.per100.c==null)-(b.per100.c==null));
+    pkRender(list.slice(0,15), list.length?note:"ما لقيت شي. جرّب اسم ثاني بالإنجليزي أو العربي، أو رقم الباركود.");
+  }catch(e){ $("pkRes").innerHTML=`<div class="pk-note err">ما قدرت أوصل لـ Open Food Facts: ${esc(e.message)}<br><span class="sub">تقدر تختار من ⭐ مكتبتي، أو تكتب رقم الباركود، أو تصوّر الملصق.</span></div>`; }
+}
+$("mPickBtn").onclick=()=>{ const h=$("mPickPanel").classList.toggle("hide"); $("mPickBtn").classList.toggle("on",!h); if(!h) $("pkQ").focus(); };
+$("pkGo").onclick=pkSearch; $("pkQ").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); pkSearch(); } });
+$("pkSrc").addEventListener("change",()=>{ const lib=segVal($("pkSrc"))==="lib"; $("pkSaWrap").classList.toggle("hide",lib); $("pkAttr").classList.toggle("hide",lib); $("pkQ").placeholder=lib?"ابحث في مكتبتك":"مثال: حليب المراعي"; if(lib) pkSearch(); else $("pkRes").innerHTML=""; });
+$("pkRes").addEventListener("click", async e=>{
+  const a=e.target.closest("[data-pk]"), d=e.target.closest("[data-libdel]");
+  if(d){ if(!confirm("حذف المنتج من مكتبتك؟")) return; diary.foods=diary.foods.filter(f=>f.id!==d.dataset.libdel); await saveDiary(); pkSearch(); return; }
+  if(!a) return; const f=pkList[+a.dataset.pk]; if(!f||f.per100.c==null) return;
+  meal.picked.push({...structuredClone(f), unit:f.serving?"serving":"g", qty:f.serving?1:100});
+  renderPicked(); toast("انضاف ✅ عدّل الكمية تحت"); 
+});
+/* household measures (approximate: 1 ml ≈ 1 g) */
+const PK_UNITS = {tsp:{g:5, l:"ملعقة صغيرة"}, tbsp:{g:15, l:"ملعقة كبيرة"}, cupS:{g:150, l:"كاس صغير"}, cupL:{g:250, l:"كاس كبير"}};
+const pkGrams = x => x.unit==="serving" ? x.qty*(x.serving?.g||0) : PK_UNITS[x.unit] ? x.qty*PK_UNITS[x.unit].g : x.qty;
+const pkVal = (x,k) => x.per100[k]==null ? 0 : x.per100[k]*pkGrams(x)/100;
+const libHas = x => diary.foods.some(f=>(x.code&&f.code===x.code)||(f.name===x.name&&f.brand===x.brand));
+function renderPicked(){
+  const L=meal?.picked||[];
+  if(!L.length){ $("mPicked").innerHTML=""; return; }
+  const c=L.reduce((s,x)=>s+pkVal(x,"c"),0);
+  $("mPicked").innerHTML=`<div class="picked"><div class="ph"><span>📦 من القائمة</span><span><b>${c<10?r1(c):Math.round(c)}</b> جم كارب</span></div>`+
+    L.map((x,i)=>`<div class="pkrow">${pkThumb(x)}<div class="grow"><div class="nm">${esc(x.name)}</div><div class="mt">${esc(x.brand)} · كارب <b>${r1(pkVal(x,"c"))}</b> · دهون ${r1(pkVal(x,"f"))}</div>
+      <div class="pkq"><button type="button" data-q="${i}" data-d="-">−</button><input type="text" data-num lang="en" dir="ltr" inputmode="decimal" data-qi="${i}" value="${x.qty}"><button type="button" data-q="${i}" data-d="+">+</button>
+      <select data-u="${i}">${x.serving?`<option value="serving" ${x.unit==="serving"?"selected":""}>حصة (${esc(x.serving.label)})</option>`:""}${Object.entries(PK_UNITS).map(([k,u])=>`<option value="${k}" ${x.unit===k?"selected":""}>${u.l} (~${u.g})</option>`).join("")}<option value="g" ${x.unit==="g"?"selected":""}>جرام / مل</option></select></div>
+      <div class="mt">= ${Math.round(pkGrams(x))} جم تقريباً</div></div>
+      <button class="pkstar ${libHas(x)?"on":""}" data-star="${i}" aria-label="احفظ في مكتبتي">⭐</button><button class="pkx" data-rm="${i}" aria-label="حذف">×</button></div>`).join("")+`</div>`;
+  pkLoadImgs($("mPicked"));
+}
+$("mPicked").addEventListener("click", async e=>{
+  const t=e.target, L=meal.picked;
+  if(t.dataset.q!=null){ const x=L[+t.dataset.q], st=x.unit==="g"?10:0.5; x.qty=Math.max(st, r1(x.qty+(t.dataset.d==="+"?st:-st))); renderPicked(); pkChanged(); }
+  else if(t.dataset.rm!=null){ L.splice(+t.dataset.rm,1); renderPicked(); pkChanged(); }
+  else if(t.dataset.star!=null){ const x=L[+t.dataset.star]; if(libHas(x)) return toast("موجود في مكتبتك");
+    diary.foods.push({id:uid(), src:x.src==="off"?"off":x.src, code:x.code||null, name:x.name, brand:x.brand||"", img:x.img||"", per100:x.per100, serving:x.serving||null, size:x.size||"", added:Date.now(), used:1});
+    renderPicked(); await saveDiary(); toast("⭐ انحفظ في مكتبتك"); }
+});
+$("mPicked").addEventListener("change", e=>{ const u=e.target.dataset.u; if(u==null) return; const x=meal.picked[+u]; x.unit=e.target.value; x.qty=x.unit==="g"?Math.round(x.serving?.g||100):1; renderPicked(); pkChanged(); });
+$("mPicked").addEventListener("input", e=>{ const i=e.target.dataset.qi; if(i==null) return; const v=num(e.target.value); if(v!=null&&v>0){ meal.picked[+i].qty=v; pkChanged(true); } });
+$("mPicked").addEventListener("focusout", e=>{ if(e.target.dataset.qi!=null) renderPicked(); });
+/* if carbs were already calculated, keep the database items in the list in sync */
+function pkChanged(){ if($("mItemsCard").classList.contains("hide")) return; meal.items=meal.items.filter(i=>!i.db).concat([]); meal.items=pkItems().concat(meal.items); showItems(); }
+const pkItems = () => (meal.picked||[]).map(x=>({name:"📦 "+x.name+(x.brand?` (${x.brand})`:""), grams:Math.round(pkGrams(x)), carbs:r1(pkVal(x,"c")), fat:r1(pkVal(x,"f")), protein:r1(pkVal(x,"p")), db:true}));
+function pkPrompt(){
+  const L=meal.picked||[]; if(!L.length) return "";
+  return "Items the person SELECTED FROM A NUTRITION DATABASE (exact, already counted, do not repeat them):\n"+L.map(x=>`- ${x.name}${x.brand?` (${x.brand})`:""}: ${Math.round(pkGrams(x))} g → carbs ${r1(pkVal(x,"c"))} g, fat ${r1(pkVal(x,"f"))} g, protein ${r1(pkVal(x,"p"))} g`).join("\n");
+}
+/* label photo → "save to my library" */
+function offerLabelSave(prod){
+  meal.product=null; $("mLabelSave").innerHTML="";
+  if(!prod || nz(prod.carbs100)==null) return;
+  meal.product={name:prod.name||"منتج من ملصق", brand:prod.brand||"", per100:{c:nz(prod.carbs100), f:nz(prod.fat100), p:nz(prod.protein100)}, serving: nz(prod.servingG)?{g:nz(prod.servingG), label:`${nz(prod.servingG)} جم`}:null};
+  const exists=diary.foods.some(f=>f.name===meal.product.name&&f.brand===meal.product.brand);
+  $("mLabelSave").innerHTML=`<div class="alert info"><span class="ai">🏷️</span><div style="flex:1"><b>${esc(meal.product.name)}</b>${meal.product.brand?` · ${esc(meal.product.brand)}`:""}<br>كارب ${r1(meal.product.per100.c)} جم لكل 100 (من الملصق)
+    <div style="margin-top:8px"><button class="btn sm ${exists?"ghost":""}" id="btnLabelSave" style="width:auto;padding:8px 14px">${exists?"✓ موجود في مكتبتك":"⭐ احفظه في مكتبتي"}</button></div></div></div>`;
+  if(!exists) $("btnLabelSave").onclick=async()=>{ const b=$("btnLabelSave"); b.disabled=true;
+    try{ const id=uid(); let img="";
+      if(meal.labelFile){ const sh=await shrink(meal.labelFile,500,0.7); img=`log/photos/food_${id}.jpg`; await ghPut(img,sh.b64,null,"food label"); photoCache[img]=sh.url; }
+      diary.foods.push({id, src:"label", code:null, name:meal.product.name, brand:meal.product.brand, img, per100:meal.product.per100, serving:meal.product.serving, size:"", added:Date.now(), used:0});
+      await saveDiary(); b.textContent="✓ انحفظ في مكتبتك"; b.classList.add("ghost"); toast("⭐ انحفظ المنتج في مكتبتك");
+    }catch(e){ b.disabled=false; toast("ما انحفظ: "+e.message); } };
+}
+
 $("btnAnalyze").onclick = async () => {
-  if(!CFG.key) return toast("أضف مفتاح Claude من الإعدادات");
-  const desc=$("mDesc").value.trim();
-  if(!meal.photoFile && !meal.labelFile && !desc) return toast("صوّر الوجبة أو اكتب وصفها");
+  const desc=$("mDesc").value.trim(), hasPk=(meal.picked||[]).length>0;
+  if(!meal.photoFile && !meal.labelFile && !desc && !hasPk) return toast("صوّر الوجبة أو اكتب وصفها أو اختر من القائمة");
   if(num($("mBg").value)==null){ $("mBg").focus(); return toast("اكتب سكرك الحالي أولاً"); }
+  if(hasPk && !meal.photoFile && !meal.labelFile && !desc){   // only database items: no need to ask Claude
+    const it=pkItems(); meal.items=it; meal.low=meal.high=null; meal.confidence="من القائمة"; meal.notes="";
+    applyFat(meal,{fat:it.reduce((s,i)=>s+i.fat,0), protein:it.reduce((s,i)=>s+i.protein,0)}); meal.fatPlan=null; bumpUsed();
+    showItems(); $("mItemsCard").scrollIntoView({behavior:"smooth",block:"start"}); return;
+  }
+  if(!CFG.key) return toast("أضف مفتاح Claude من الإعدادات");
   const btn=$("btnAnalyze"); btn.disabled=true; btn.innerHTML='<span class="spin"></span> يحلل الوجبة…';
   try{
     const content=[];
     if(meal.photoFile){ const s=await shrink(meal.photoFile); content.push({type:"text",text:"Meal photo:"},{type:"image",source:{type:"base64",media_type:"image/jpeg",data:s.b64}}); }
     if(meal.labelFile){ const s=await shrink(meal.labelFile,1400,0.85); content.push({type:"text",text:"Nutrition label photo:"},{type:"image",source:{type:"base64",media_type:"image/jpeg",data:s.b64}}); }
     content.push({type:"text",text:`Meal type: ${meal.type}. Description from the person: ${desc||"(none)"}`});
+    if(hasPk) content.push({type:"text",text:pkPrompt()});
     const j = parseJson(await claude(content, CARB_SYSTEM));
-    meal.items = (j.items||[]).map(i=>({name:i.name, grams:Math.round(+i.grams||0), carbs:Math.round(+i.carbs||0)}));
-    meal.low=j.low; meal.high=j.high; meal.confidence={high:"عالية",medium:"متوسطة",low:"منخفضة"}[j.confidence]||j.confidence; meal.notes=j.notes||"";
-    applyFat(meal, j); meal.fatPlan=null;
+    const pi=pkItems(), ps=k=>pi.reduce((s,i)=>s+i[k],0);
+    meal.items = pi.concat((j.items||[]).map(i=>({name:i.name, grams:Math.round(+i.grams||0), carbs:Math.round(+i.carbs||0)})));
+    meal.low=j.low!=null?Math.round(+j.low+ps("carbs")):null; meal.high=j.high!=null?Math.round(+j.high+ps("carbs")):null;
+    meal.confidence={high:"عالية",medium:"متوسطة",low:"منخفضة"}[j.confidence]||j.confidence; meal.notes=j.notes||"";
+    applyFat(meal, {fat:j.fat!=null||hasPk?(+j.fat||0)+ps("fat"):null, protein:j.protein!=null||hasPk?(+j.protein||0)+ps("protein"):null}); meal.fatPlan=null;
+    if(meal.labelFile) offerLabelSave(j.product); bumpUsed();
     showItems(); $("mItemsCard").scrollIntoView({behavior:"smooth",block:"start"});
   }catch(e){ toast("خطأ من Claude: "+e.message,6000); }
   finally{ btn.disabled=false; btn.textContent="✨ احسب الكارب وجرعة الإنسولين المقترحة"; }
 };
+function bumpUsed(){ for(const x of meal.picked||[]){ const f=diary.foods.find(f=>(x.code&&f.code===x.code)||(f.name===x.name&&f.brand===x.brand)); if(f) f.used=(f.used||0)+1; } }
 $("btnManual").onclick = () => { if(!meal.items.length) meal.items=[{name:$("mDesc").value.trim()||"الوجبة",grams:0,carbs:0}]; meal.confidence="يدوي"; showItems(); $("mItemsDet").open=true; $("mCarbs").focus(); };
 $("btnAddItem").onclick = () => { meal.items.push({name:"",grams:0,carbs:0}); showItems(); };
 function showItems(){
@@ -1219,6 +1402,7 @@ $("btnSaveMeal").onclick = async () => {
       fatPlan: pl ? {units:pl.units, after:pl.after, at: ms + ((inj==="pre"&&pt?.min)||0)*MIN + pl.after*MIN} : null,
       fatDose: pl ? {status:"pending"} : null,
       awaitPhoto: !!meal.order && !meal.photoFile,
+      picked: (meal.picked||[]).map(x=>({name:x.name, brand:x.brand, code:x.code||null, unit:x.unit, qty:x.qty, grams:Math.round(pkGrams(x)), carbs:r1(pkVal(x,"c")), fat:r1(pkVal(x,"f"))})),
       bg3h:null, curve:null, photo:null, label:null, doseId:null};
     if(meal.photoFile){ const s=await shrink(meal.photoFile,640,0.7); m.photo=`log/photos/${m.id}.jpg`; await ghPut(m.photo,s.b64,null,"meal photo"); photoCache[m.photo]=s.url; }
     if(meal.labelFile){ const s=await shrink(meal.labelFile,900,0.75); m.label=`log/photos/${m.id}_label.jpg`; await ghPut(m.label,s.b64,null,"label photo"); photoCache[m.label]=s.url; }
